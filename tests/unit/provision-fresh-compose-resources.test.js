@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest';
-import {validateFreshResourcePolicy as validate,expectedFreshResources as expected,verifyProvisionedNetwork as network,verifyProvisionedVolume as volume} from '../../scripts/provision-fresh-compose-resources.mjs';
+import {validateFreshResourcePolicy as validate,expectedFreshResources as expected,verifyProvisionedNetwork as network,verifyProvisionedVolume as volume,provisionFreshComposeResources as execute} from '../../scripts/provision-fresh-compose-resources.mjs';
 const sha='a'.repeat(64),policy={confirmation:'PROVISION_EMPTY_COMPOSE_RESOURCES_ONLY_EXCLUSIVE_DAEMON_CUSTODY',project:'aaditech',lockRoot:'/private/lock',release:{confirmation:'INSPECT_SIGNED_OCI_RUNTIME_ONLY',stagedDirectory:'/private/stage',trustedManifestSha256:sha,trustedSignerSpkiSha256:'b'.repeat(64),trustedPublicKeyPem:'fixture',architecture:'amd64'}};
 it('pins candidate input and release',()=>{const p=validate(policy);expect(Object.isFrozen(p.release)).toBe(true);expect(p.release.trustedManifestSha256).toBe(sha)});
 it.each([{project:'../x'},{lockRoot:'relative'},{confirmation:'yes'},{extra:true},{release:{...policy.release,architecture:'386'}},{release:{...policy.release,trustedManifestSha256:'0'.repeat(64)}},{release:{...policy.release,endpoint:'tcp://x'}}])('rejects unsafe policy %j',patch=>expect(()=>validate({...policy,...patch})).toThrow());
@@ -11,3 +11,6 @@ it.each([{Internal:false},{Attachable:true},{Ingress:true},{Driver:'host'},{Scop
 const v={Name:plan.volumes[0].name,Driver:'local',Scope:'local',Labels:plan.volumes[0].labels,Options:null};
 it('verifies local default volume driver and exact ownership labels',()=>expect(volume(v,plan.volumes[0])).toBe(v.Name));
 it.each([{Driver:'remote'},{Scope:'global'},{Options:{device:'/host'}},{Labels:{}},{Name:'foreign'}])('rejects volume drift %j',patch=>expect(()=>volume({...v,...patch},plan.volumes[0])).toThrow());
+
+it.each(['C:/private/lock','C:\\private\\lock','\\\\server\\share','/private/../lock','/private/lock/','/private/mixed\\child'])('rejects noncanonical or Windows resource path %s',lockRoot=>expect(()=>validate({...policy,lockRoot})).toThrow());
+it.skipIf(process.platform==='linux')('refuses resource mutation on non-Linux before lock or Docker access',async()=>{await expect(execute(policy)).rejects.toThrow('FRESH_COMPOSE_RESOURCE_PROVISIONING_UNCONFIRMED')});

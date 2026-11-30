@@ -4,7 +4,8 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {lstat,realpath} from 'node:fs/promises';
-import {isAbsolute,resolve} from 'node:path';
+import {posix} from 'node:path';
+const {isAbsolute,resolve}=posix; // Linux target contract, independent of validation host.
 import {inspectBoundOfflineRuntime,selectReleaseStoreIdentity} from './inspect-offline-oci-runtime.mjs';
 import {inspectFreshComposeResources} from './fresh-compose-resource-inventory.mjs';
 import {socketIdentity,requestLocalDockerJson} from './local-docker-runtime-preflight.mjs';
@@ -14,7 +15,7 @@ const exec=promisify(execFile),binary='/usr/bin/docker',socket='/run/docker.sock
 const fail=()=>{throw Error('FRESH_COMPOSE_RESOURCE_PROVISIONING_UNCONFIRMED')};
 const exact=(x,ks)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===ks.length&&ks.every(k=>Object.hasOwn(Object.getOwnPropertyDescriptor(x,k)??{},'value'));
 const projectOk=x=>typeof x==='string'&&x.length>=1&&x.length<=48&&/^[a-z0-9][a-z0-9_-]*$/.test(x)&&!/[\r\n]/.test(x);
-const pathOk=x=>typeof x==='string'&&x.length<=4096&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f]/.test(x);
+const pathOk=x=>typeof x==='string'&&x.length<=4096&&!x.includes('\\')&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f]/.test(x);
 const hex=x=>typeof x==='string'&&x.length===64&&/^[a-f0-9]{64}$/.test(x)&&!/^0+$/.test(x);
 const volumeRoles=['mysqldata','api_data','caddy_data','caddy_config','agent_artifacts'];
 const roles=['api','database','ingress'];
@@ -40,6 +41,7 @@ export function verifyProvisionedVolume(doc,expected){
 }
 async function binaryIdentity(){const s=await lstat(binary);if(!s.isFile()||s.uid!==0||(s.mode&0o022)!==0||(s.mode&0o111)===0||await realpath(binary)!==binary)fail();return [s.dev,s.ino,s.uid,s.mode,s.size,s.mtimeMs,s.ctimeMs]}
 export async function provisionFreshComposeResources(input){
+ if(process.platform!=='linux'||typeof process.geteuid!=='function')fail();
  const p=validateFreshResourcePolicy(input);
  return withLocalSetupLock({confirmation:'ACQUIRE_LOCAL_SETUP_LOCK_ONLY',lockRoot:p.lockRoot},async({assertHeld})=>{
   const b=await binaryIdentity(),s=await socketIdentity(),initial=await requestLocalDockerJson(socket,'/info'),daemon=initial.value?.ID;

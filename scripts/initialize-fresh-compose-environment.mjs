@@ -3,7 +3,10 @@
 // secret, provision TLS, start services, or authorize production installation.
 import {constants} from 'node:fs';
 import {open,lstat,realpath,readdir,link,unlink} from 'node:fs/promises';
-import {isAbsolute,resolve,join,relative} from 'node:path';
+import {posix} from 'node:path';
+// These contracts describe Linux targets regardless of the validation host.
+// Mutating entry points below remain Linux-only.
+const {isAbsolute,resolve,join,relative}=posix;
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {withLocalSetupLock} from './local-setup-lock.mjs';
 import {validateFreshResourcePolicy} from './provision-fresh-compose-resources.mjs';
@@ -14,7 +17,7 @@ const fail=()=>{throw Error('FRESH_COMPOSE_ENVIRONMENT_UNCONFIRMED')};
 const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>Object.hasOwn(Object.getOwnPropertyDescriptor(x,k)??{},'value'));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const secretKeys=Object.freeze(['MYSQL_PASSWORD','MYSQL_ROOT_PASSWORD','API_TOKEN','JWT_SECRET','BOOTSTRAP_SECRET','HMAC_SECRET','COMMAND_SIGNING_KEY','SETUP_TOKEN','SESSION_SECRET']);
-const pathOk=x=>typeof x==='string'&&x.length<=4096&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f]/.test(x);
+const pathOk=x=>typeof x==='string'&&x.length<=4096&&!x.includes('\\')&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f]/.test(x);
 const dns=x=>typeof x==='string'&&x.length<=253&&x.includes('.')&&!/^[0-9.]+$/.test(x)&&x.split('.').every(y=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(y))&&!/\.(localhost|local|test|example|invalid)$/.test(x);
 const projectOk=x=>typeof x==='string'&&x.length>=1&&x.length<=48&&/^[a-z0-9][a-z0-9_-]*$/.test(x)&&!/[\r\n]/.test(x);
 const nested=(a,b)=>{const q=relative(a,b);return q===''||(!isAbsolute(q)&&q!=='..'&&!q.startsWith('../'))};

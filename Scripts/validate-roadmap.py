@@ -63,7 +63,15 @@ def main():
     check(all(f"DEC-{i:03}" in decisions for i in range(1, 6)), "Missing legacy decision")
     provenance = read_json("docs/roadmap/PROVENANCE.json")
     check(provenance["requirement_rows"] == len(rows), "Count drift")
+    with (ROOT / "docs/roadmap/FOUNDATION-ATOMIC-CONTRACTS.csv").open(encoding="utf-8", newline="") as stream:
+        contracts = list(csv.DictReader(stream))
+    check(len({x["id"] for x in contracts}) == len(contracts) == 38, "Atomic contract ID drift")
+    for contract in contracts:
+        check(all(parent in by_id for parent in contract["parent_ids"].split()), "Unknown atomic parent")
+        check(contract["status"] == "PLANNED" and contract["accepted_environment"] == "NONE", "Unevidenced atomic acceptance")
+        check((ROOT / contract["source_or_evidence"]).is_file(), "Missing atomic source")
     print(f"PASS: {len(rows)} requirement rows; 50 parent / 158 troubleshooting / 268 source / 5 directive mappings; priorities, phases, aliases and links.")
+    print("PASS: 38 atomic foundation contracts; source parents and unaccepted status preserved.")
 
 
 if __name__ == "__main__":

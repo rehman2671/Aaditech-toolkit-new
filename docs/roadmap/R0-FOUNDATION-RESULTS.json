@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-30",
+  "runner": "Node v24.19.0 / Windows / existing AadiTech-source dependencies",
+  "scope": "Six targeted source-matched suites after Linux target path fixes; not fresh-server or live database acceptance",
+  "files": [
+    {
+      "path": "tests/unit/fresh-runtime-storage.test.js",
+      "sha256_normalized": "2b59af5c414c982c501e5aff08a278caa721e11b7f18b091cc58f61c1a8dfb3f",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "tests/unit/initialize-fresh-compose-environment.test.js",
+      "sha256_normalized": "1bf9cc0d92fcbde9be660713167a2678fbaceeea582af90eafb5660e6481658f",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "tests/unit/initialize-fresh-mysql-schema.test.js",
+      "sha256_normalized": "c970154ad25b9082c97b684d6e32b218b97d3154d7c161d3ed766cf49977bb37",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "tests/unit/installation-identity.test.js",
+      "sha256_normalized": "66b8a699bfca1023104d32f89698abda11d3befdb2f816db6a55fc698f114659",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "tests/unit/lan-host-preflight.test.js",
+      "sha256_normalized": "f79fbcb2f1e8872ecd6f92db7f786d03cccd870610e86c85668a48c1a9bd392e",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/initialize-fresh-mysql-schema.mjs",
+      "sha256_normalized": "021e6647911810b25e1724d492da77cd753c65b2b4b347e4f073b820ca3619d7",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/initialize-fresh-compose-environment.mjs",
+      "sha256_normalized": "58620eac8eb04084c71e565c7592ea38a66119fd1ed303dee3c7513a547178e1",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/installation-identity.mjs",
+      "sha256_normalized": "dae079ef5a8ef214e7e2665da1ddbfd28c2d5765ea18150bb73dc2cea43874b5",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/installation-identity-store-posix.mjs",
+      "sha256_normalized": "21f7a42f1a2ddbd0e7ba17cae76ae221439ef990550624364d75751a19afe0c9",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/lan-host-preflight.mjs",
+      "sha256_normalized": "88a3bf2c99a5edd0ef4eceec19bc0c814cc219588470c6d80c9712616a72196a",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/fresh-runtime-storage.mjs",
+      "sha256_normalized": "d8464e759ebfde0dcae7bf1efad5fe396a34b4b25b4aef674b3368f35c3546b8",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "tests/unit/provision-fresh-compose-resources.test.js",
+      "sha256_normalized": "2e0069f2adb4316cd6b50319a07c75a0521dcafd34abe2562ee142e7c656408e",
+      "handoff_matches_tested_source": true
+    },
+    {
+      "path": "scripts/provision-fresh-compose-resources.mjs",
+      "sha256_normalized": "f0ae37f708c6d7d0781723433cfb14c3109da19b2c98e383cfc2ae76fe0db857",
+      "handoff_matches_tested_source": true
+    }
+  ],
+  "defects": [
+    {
+      "id": "R0-BUG-01",
+      "test": "fresh-runtime-storage: independent identity paths",
+      "cause": "Linux absolute path fixture rejected by host-native Windows path semantics",
+      "status": "FIXED_TARGETED_TESTS",
+      "remaining": "Linux filesystem/custody acceptance and physical fresh deployment still required"
+    },
+    {
+      "id": "R0-BUG-02",
+      "test": "fresh-runtime-storage: volume mountpoint",
+      "cause": "Linux mountpoint contract constructed using host-native Windows join",
+      "status": "FIXED_TARGETED_TESTS",
+      "remaining": "Linux filesystem/custody acceptance and physical fresh deployment still required"
+    },
+    {
+      "id": "R0-BUG-03",
+      "test": "initialize-fresh-compose-environment: private nonoverlapping paths",
+      "cause": "Linux path policy fixture rejected on Windows",
+      "status": "FIXED_TARGETED_TESTS",
+      "remaining": "Linux filesystem/custody acceptance and physical fresh deployment still required"
+    }
+  ],
+  "interpretation": "Pure Linux target contracts use POSIX paths on every validation host; Windows/UNC/mixed/noncanonical paths rejected. Mutating entrypoints remain Linux-only. Skipped tests are not accepted.",
+  "initial_result": {
+    "numTotalTests": 197,
+    "numPassedTests": 164,
+    "numFailedTests": 3,
+    "numPendingTests": 30,
+    "success": false
+  },
+  "result": {
+    "numTotalTests": 243,
+    "numPassedTests": 213,
+    "numFailedTests": 0,
+    "numPendingTests": 30,
+    "success": true
+  }
+}

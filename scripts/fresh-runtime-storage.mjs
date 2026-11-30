@@ -3,7 +3,10 @@
 // database initialization or recovery. Caller holds the cooperative lock.
 import {constants} from 'node:fs';
 import {lstat,realpath,open,readdir,mkdir} from 'node:fs/promises';
-import {join,resolve,isAbsolute,relative} from 'node:path';
+import {posix} from 'node:path';
+// These contracts describe Linux targets regardless of the validation host.
+// Mutating entry points below remain Linux-only.
+const {join,resolve,isAbsolute,relative}=posix;
 import {createHash} from 'node:crypto';
 import {inspectLocalInstallationIdentity} from './installation-identity-store-posix.mjs';
 import {validateInstallationIdentity} from './installation-identity.mjs';
@@ -15,7 +18,7 @@ const dirFields=['dev','ino','uid','gid','mode'],fields=[...dirFields,'nlink','s
 const same=(a,b,k=fields)=>k.every(x=>a[x]===b[x]);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const exact=(x,ks)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===ks.length&&ks.every(k=>Object.hasOwn(Object.getOwnPropertyDescriptor(x,k)??{},'value'));
-const pathOk=x=>typeof x==='string'&&x.length<=4096&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f,]/.test(x);
+const pathOk=x=>typeof x==='string'&&x.length<=4096&&!x.includes('\\')&&isAbsolute(x)&&resolve(x)===x&&!/[\x00-\x1f\x7f,]/.test(x);
 const within=(a,b)=>{const q=relative(a,b);return q===''||!isAbsolute(q)&&q!=='..'&&!q.startsWith('../')};
 const overlap=(a,b)=>within(a,b)||within(b,a);
 export function validateRuntimeStoragePolicy(input,protectedPaths){

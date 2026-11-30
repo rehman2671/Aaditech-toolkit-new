@@ -143,11 +143,15 @@
     },
     {
       "path": "backend/internal/foundation/cli_integration_linux_test.go",
-      "sha256_lf": "eb0aa96ae5342a046e83a7d074ddb8cee8c3815b0f42de7a9618adf063135397"
+      "sha256_lf": "7eaca0a3462564b8ecb9956591f1094db824ec4a5e008787f612b03d0fbad8dd"
     },
     {
       "path": "backend/internal/foundation/cli_integration_windows_test.go",
-      "sha256_lf": "d965f321daa6dd84ad7932d75f9850112d702869a1b826048e02d37db56d8241"
+      "sha256_lf": "417808391e7f334a83c89569e7f0a4aa025fc30085dfef1ad26fcc16fa1f675d"
+    },
+    {
+      "path": "backend/internal/foundation/cli_process_integration_test.go",
+      "sha256_lf": "9c39c32c2531706fa381131f827819be14f235d18ac75597f4fdb0f8f4637ee8"
     },
     {
       "path": "backend/internal/foundation/config.go",
@@ -223,7 +227,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "3ae982b0184bf6d5c1b8154e382fe674228d2e3e9975edf183b80ee5d9357712"
+      "sha256_lf": "dac30cbc5ee59245b560ab492d29cc799dcc1e85b4069e9372b830c89164014c"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -587,6 +591,43 @@
       "Windows actual process/service signals and supported service account",
       "Combined real-process active request drain acceptance",
       "Production installer/PKI/secret provisioning and product API parity"
+    ]
+  },
+  "windows_cli_process_followup": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "platform": "Native Windows current interactive account; isolated PostgreSQL 16 SCRAM/TLS fixture",
+    "pass_events_including_parent_subtests": 3,
+    "failed": 0,
+    "skipped": 0,
+    "race_enabled": false,
+    "checks": [
+      "Actual CLI initialization of exclusive empty random database with private ACL JSON and pinned TLS",
+      "Wrong identity refusal and correct identity preserved",
+      "Restricted runtime initialization denied; HTTP 200/404/405",
+      "Occupied port refusal",
+      "Real HTTP readiness SELECT revocation 503 and restoration 200",
+      "Owned child forced termination; expected failure exit and listener closure; post-stop identity verification"
+    ],
+    "shutdown_limit": "Forced cleanup only; Windows graceful signals, SCM service and service-account acceptance pending",
+    "harness_correction": "Initial relative evidence path failed before execution; corrected absolute paths and fail-fast handling used for passing rerun",
+    "child_environment": "AADITECH variable filtering is case-insensitive on both platforms",
+    "raw_log_sha256": "7b6ec17c8179495a81949cf1ee51af7f494fc132061c2ae38570083bc48cfb68",
+    "linux_regression": {
+      "race_enabled_parent": true,
+      "race_enabled_child": false,
+      "pass_events": 3,
+      "failed": 0,
+      "skipped": 0,
+      "shutdown": "Actual SIGTERM and clean exit",
+      "raw_log_sha256": "d20334b954c078bd5789ba7471f85b7071aefda4d506e7007c5ef9625f19dcf0"
+    },
+    "vet_each_platform_exit": 0,
+    "windows_build_exit": 0,
+    "cleanup": "Verified exact fixture container/network removed; generated passwords/key removed; existing MySQL preserved",
+    "remaining": [
+      "Windows graceful service shutdown and supported service account",
+      "Signed installer and production secret/PKI provisioning",
+      "Product API parity and production acceptance"
     ]
   }
 }

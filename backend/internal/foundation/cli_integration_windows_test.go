@@ -2,11 +2,7 @@
 
 package foundation
 
-import "testing"
+import "os/exec"
 
-func cliInitialize(t *testing.T, c Config) {
-	t.Skip("actual CLI process rehearsal currently Linux-only")
-}
-func cliLifecycle(t *testing.T, operator, runtime Config) {
-	t.Skip("Windows process signal/service acceptance pending")
-}
+// Forced stop proves only child ownership/cleanup, not graceful service shutdown.
+func cliStopProcess(cmd *exec.Cmd) (bool, error) { return false, cmd.Process.Kill() }

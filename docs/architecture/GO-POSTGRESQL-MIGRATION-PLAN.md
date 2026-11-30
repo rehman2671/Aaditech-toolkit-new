@@ -52,3 +52,5 @@ Fresh target rollback never restores the previous office's database or identitie
 ## Current status and next concrete slice
 
 Owner direction selected; **G1 partial foundation is implemented but not accepted for production**. See [backend scope and dependency baseline](../../backend/README.md) and [targeted results](G1-FOUNDATION-RESULTS.json). The Go toolchain runs in a pinned isolated container; Windows host installation and live routing are unchanged. Real disposable PostgreSQL tests, race checks, vet and Linux/Windows builds passed. Authenticated G2 enrollment/telemetry, full G1 migration/restore/security/service custody and portal parity remain open.
+
+G1 TLS follow-up: verified private-CA PostgreSQL TLS is implemented and tested in an isolated real database, including hostname, unknown/expired chain and trust-bundle negative cases. Production PKI issuance/rotation, independent trust configuration custody and supported-host acceptance remain open. No G2 API or live routing change is implied.

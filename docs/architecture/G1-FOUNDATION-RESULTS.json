@@ -11,7 +11,7 @@
   "tests": {
     "race_enabled": true,
     "real_postgresql": true,
-    "passed_test_events_including_parent_and_subtests": 27,
+    "passed_test_events_including_parent_and_subtests": 42,
     "failed": 0,
     "test_names": [
       "TestMigrationChecksumPortable",
@@ -29,6 +29,12 @@
       "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&sslmode=disable",
       "TestConfig",
       "TestLabTLSBoundary",
+      "TestCAConfiguration/missing_pin",
+      "TestCAConfiguration/missing_file",
+      "TestCAConfiguration/relative_file",
+      "TestCAConfiguration/bad_digest",
+      "TestCAConfiguration/zero_digest",
+      "TestCAConfiguration",
       "TestHealthResponseContract//health/live200",
       "TestHealthResponseContract//health/ready200",
       "TestHealthResponseContract//health/ready503",
@@ -40,13 +46,25 @@
       "TestPostgreSQLFoundation/checksum_tamper_refuses_readiness_and_rerun",
       "TestPostgreSQLFoundation/concurrent_initialization_creates_one_identity",
       "TestPostgreSQLFoundation/restricted_runtime_role_and_privilege_drift",
-      "TestPostgreSQLFoundation"
+      "TestPostgreSQLFoundation",
+      "TestPostgreSQLTLS/trusted_CA_and_matching_IP_SAN",
+      "TestPostgreSQLTLS/wrong_hostname_rejected",
+      "TestPostgreSQLTLS/untrusted_CA_rejected",
+      "TestPostgreSQLTLS/expired_CA_chain_rejected",
+      "TestPostgreSQLTLS/CA_pin_mismatch_fails_before_connecting",
+      "TestPostgreSQLTLS/leaf_certificate_not_accepted_as_CA",
+      "TestPostgreSQLTLS/symlink_bundle_rejected",
+      "TestPostgreSQLTLS",
+      "TestOpenEnforcesConfig"
     ],
     "vet_exit": 0,
     "linux_build_exit": 0,
     "windows_cross_build_exit": 0,
     "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance.",
-    "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation"
+    "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation",
+    "skipped_test_cases": 0,
+    "package_without_tests": "backend/cmd/aaditech (Go JSON package skip; no skipped assertions)",
+    "raw_log_sha256": "7fabc543bef4fe64d5d335bd229cc848c432055ab5133fe5adc9315bee157345"
   },
   "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
   "source_files": [
@@ -80,11 +98,11 @@
     },
     {
       "path": "backend/internal/foundation/config.go",
-      "sha256_lf": "82f37d392014eb4be0f14184370ecc78c4e2693402b47308315811f0a5344925"
+      "sha256_lf": "68dd0d75a96cc3cdd324b4716629fb2ae05376c24494f62ecade7ebdc273cec8"
     },
     {
       "path": "backend/internal/foundation/config_test.go",
-      "sha256_lf": "14d32b6457d646db6d080d0616f7e77e8792c74c045a4d507994954cd41f8212"
+      "sha256_lf": "80e18bfaaf1b5d6441ea60799d9b8327289ccaab9910b494e28cf3098111ad93"
     },
     {
       "path": "backend/internal/foundation/contract_test.go",
@@ -100,15 +118,27 @@
     },
     {
       "path": "backend/internal/foundation/store.go",
-      "sha256_lf": "e91319a87b074e56674a8abd06552e2954fcdc0185df98b8340b92c706502bc2"
+      "sha256_lf": "b872f4345bce9cf7466dd37c50cd5d1c3016cb46e16684c199354a93e5ed16bf"
     },
     {
       "path": "backend/internal/foundation/store_integration_test.go",
-      "sha256_lf": "a4b3dc4adfe399ca735c2e3912670c1fd3c1b648e2e79446638d88128e4c542d"
+      "sha256_lf": "dbd94c6837f629104f1abc7f224750aac799d71e0a16aecf0af8541fdc6b125e"
+    },
+    {
+      "path": "backend/internal/foundation/tls.go",
+      "sha256_lf": "e3fa99b6c543b02253a3fe019b88f11724f8f5511014542691cb5aa1d84d9e0e"
+    },
+    {
+      "path": "backend/internal/foundation/tls_integration_test.go",
+      "sha256_lf": "3993aa865f542dfbf5477b97094fcdcb6c7594c0e38a41414176e7480f1249da"
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "57aab6f5eb7f4cb54855faa987a9ef81d035d31010b954f6c2b67e37e813f120"
+      "sha256_lf": "2cc97ebb371c8d302d2000f295c107f15ea0acc8cb9f54c8abb3b5bfec82773e"
+    },
+    {
+      "path": "backend/testdata/tls-fixtures/main.go",
+      "sha256_lf": "adecd47743d5d2c132c90266a3f67191ddd2dc9cacc948c7fcc191398218b904"
     },
     {
       "path": "contracts/openapi/go-foundation.json",
@@ -121,7 +151,7 @@
     "No trusted production TLS/role provisioning, secret custody, supported OS matrix or independent security approval",
     "Initial migration only; full G1 migration/restore lifecycle still open"
   ],
-  "previous_test_note": "Initial foundation run had 21 parent/subtest pass events; follow-up adds restricted runtime role and health response contract coverage.",
+  "previous_test_note": "Prior restricted-role/contract run had 27 overlapping parent/subtest pass events. Current TLS run supersedes it; counts are not additive.",
   "runtime_policy": {
     "version": "foundation_readonly_v1",
     "checks": [
@@ -164,11 +194,39 @@
       "parent": "SUP-02",
       "requirement": "Health response contract subset checked in tests",
       "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-TLS-01",
+      "parent": "NFR-01 PR-006",
+      "requirement": "Verified PostgreSQL TLS with no fallback and pinned private-CA option",
+      "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
   "migration_digest_policy": {
     "normalization": "CRLF to LF before execution/checksum",
     "canonical_version_1_sha256": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a",
     "regression": "TestMigrationChecksumPortable"
+  },
+  "tls_policy": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "minimum": "TLS 1.2",
+    "chain_and_hostname_verification": true,
+    "driver_fallbacks": 0,
+    "roots": "System roots or explicit CA-only regular bundle with independently supplied SHA-256; no host trust mutation",
+    "real_postgresql_cases": [
+      "Trusted CA and IP SAN connection, pg_stat_ssl confirmation",
+      "Wrong hostname rejected with x509.HostnameError",
+      "Unknown CA rejected with x509.UnknownAuthorityError",
+      "Expired CA chain rejected with x509.Expired",
+      "Wrong pin rejected before connect",
+      "Leaf as CA rejected",
+      "Symlink CA rejected"
+    ],
+    "remaining": [
+      "Production PKI issuance/rotation and independent trust-input custody",
+      "Expired leaf and protocol-version matrix",
+      "Plaintext-only server negative test",
+      "Windows runtime/file custody acceptance"
+    ]
   }
 }

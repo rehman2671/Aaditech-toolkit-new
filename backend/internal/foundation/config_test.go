@@ -44,3 +44,20 @@ func TestLabTLSBoundary(t *testing.T) {
 		t.Fatal("remote insecure lab database accepted")
 	}
 }
+
+func TestCAConfiguration(t *testing.T) {
+	for _, tc := range []struct{ name, path, pin string }{
+		{"missing pin", "/ca.crt", ""}, {"missing file", "", strings.Repeat("a", 64)},
+		{"relative file", "ca.crt", strings.Repeat("a", 64)}, {"bad digest", "/ca.crt", "xyz"},
+		{"zero digest", "/ca.crt", strings.Repeat("0", 64)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			v := env()
+			v["AADITECH_GO_DATABASE_CA_FILE"] = tc.path
+			v["AADITECH_GO_DATABASE_CA_SHA256"] = tc.pin
+			if _, e := LoadConfig(func(k string) string { return v[k] }); e == nil {
+				t.Fatal("invalid CA configuration accepted")
+			}
+		})
+	}
+}

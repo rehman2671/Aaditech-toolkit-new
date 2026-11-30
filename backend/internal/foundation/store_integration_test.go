@@ -40,7 +40,7 @@ func TestPostgreSQLFoundation(t *testing.T) {
 			t.Fatal(e)
 		}
 		u.Path = "/" + name
-		store, e := Open(ctx, Config{DatabaseURL: u.String(), InstallationID: testID})
+		store, e := Open(ctx, Config{DatabaseURL: u.String(), InstallationID: testID, Lab: true})
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -171,7 +171,7 @@ func TestPostgreSQLFoundation(t *testing.T) {
 		u, _ := url.Parse(raw)
 		u.Path = "/" + s.pool.Config().ConnConfig.Database
 		u.User = url.UserPassword(role, password)
-		runtime, e := Open(ctx, Config{DatabaseURL: u.String(), InstallationID: testID})
+		runtime, e := Open(ctx, Config{DatabaseURL: u.String(), InstallationID: testID, Lab: true})
 		if e != nil {
 			t.Fatal(e)
 		}

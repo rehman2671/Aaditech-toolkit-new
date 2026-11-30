@@ -23,10 +23,21 @@ type Store struct {
 }
 
 func Open(ctx context.Context, c Config) (*Store, error) {
+	validated, e := validateConfig(c)
+	if e != nil {
+		return nil, e
+	}
+	c = validated
 	pc, e := pgxpool.ParseConfig(c.DatabaseURL)
 	if e != nil {
 		return nil, errors.New("database_configuration_rejected")
 	}
+	tlsConfig, e := databaseTLS(c)
+	if e != nil {
+		return nil, e
+	}
+	pc.ConnConfig.TLSConfig = tlsConfig
+	pc.ConnConfig.Fallbacks = nil
 	pc.MaxConns = 4
 	pc.MinConns = 0
 	// Ambient PG* options must not select a schema or role for this connection.

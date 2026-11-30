@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.8 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.9 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -149,3 +149,7 @@ Actual PostgreSQL 16 dump/restore of only the version-1 foundation schema passed
 ### G1 private configuration — 1 December 2026
 
 Linux private-file input now enforces strict configuration, service-UID/private-mode custody, no-symlink descriptor traversal, single-link regular files and bounded reads. Root/non-root isolated tests pass. [Contract and limitations](../backend/PRIVATE-CONFIGURATION.md) separate access-controlled plaintext from pending encryption, Windows ACL, rotation and service/launcher acceptance. Three DB integration suites were not rerun for this focused offline slice; prior results remain historical. No source requirement is accepted or removed.
+
+### G1 native Windows configuration custody — 1 December 2026
+
+Windows private-file input now uses native handles and protected-DACL/current-account ownership checks, with reparse/hardlink/public-grant/null-DACL rejection and concurrent-writer refusal/retry. Native Windows tests passed on disposable current-account fixtures; Linux regression/race and both platform vet/build pass. [Custody contract](../backend/PRIVATE-CONFIGURATION.md) records strict path/ACL limits and test context. This supersedes the earlier Windows-file-mode unsupported boundary, without claiming encryption, a production provisioner or service-account acceptance. DB suites were explicitly skipped in these focused runs.

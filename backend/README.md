@@ -34,7 +34,7 @@ Configuration environment (file mode is an alternative to the six value inputs):
 
 | Variable | Contract |
 |---|---|
-| AADITECH_GO_CONFIG_FILE | Optional Linux private JSON configuration; exclusive of the six environment inputs below; other OS file mode fails closed. See [custody contract](PRIVATE-CONFIGURATION.md) |
+| AADITECH_GO_CONFIG_FILE | Optional Linux/Windows private JSON configuration; exclusive of the six environment inputs below; other OS file mode fails closed. See [custody contract](PRIVATE-CONFIGURATION.md) |
 | AADITECH_GO_DATABASE_URL | `postgresql://<user>:<password>@<host>:<port>/<dedicated_db>?sslmode=verify-full`; protect this value |
 | AADITECH_GO_INSTALLATION_ID | Fresh lowercase UUIDv4; persist independently, reuse only for the same installation |
 | AADITECH_GO_LISTEN | Optional numeric loopback address/port; default 127.0.0.1:8081; no direct LAN exposure |
@@ -58,4 +58,4 @@ Migration recovery regressions use real isolated PostgreSQL: a held advisory loc
 
 The [foundation restore rehearsal](database/postgresql/RESTORE-REHEARSAL.md) documents a real PostgreSQL version-1 same-install dump/restore test, isolated CLI verification and their limits. `TestFoundationRestore` requires a protected disposable `AADITECH_RESTORE_TEST_DATABASE_URL` plus matching PostgreSQL tools; other runs explicitly skip it. Do not feed it live credentials. No production backup/restore command or archive-admission workflow is supplied.
 
-Linux access-controlled private-file configuration is implemented with strict JSON, descriptor-relative no-symlink traversal, service-UID ownership, private file/directory modes, hardlink refusal and bounded reads. [PRIVATE-CONFIGURATION.md](PRIVATE-CONFIGURATION.md) defines inputs and limits. This narrows the custody gap but does not provide encrypted secret storage, Windows ACL custody or a protected production launcher.
+Linux access-controlled private-file configuration uses strict JSON, descriptor-relative no-symlink traversal, service-UID ownership, private modes, hardlink refusal and bounded reads. Windows adds native held-handle/reparse checks and current-account ownership with protected private DACLs. [PRIVATE-CONFIGURATION.md](PRIVATE-CONFIGURATION.md) defines inputs and limits. This narrows the custody gap but does not provide encrypted secret storage, a production ACL provisioner, accepted service-account custody or a protected production launcher.

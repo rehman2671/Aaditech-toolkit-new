@@ -139,7 +139,15 @@
     },
     {
       "path": "backend/internal/foundation/private_config_other.go",
-      "sha256_lf": "6e271c77b0cf20a1201b06bc839701c6e5f40c76f3f3505ea6d11ea666d8bb9d"
+      "sha256_lf": "0b2ba55869b4aec18cfce916712201c28f24f0b0224a734c0dbb6a63554bee09"
+    },
+    {
+      "path": "backend/internal/foundation/private_config_windows.go",
+      "sha256_lf": "1aaeab51ce235201791387ba1a199ead0d673edd9d1a7b0522c15c8d762234d6"
+    },
+    {
+      "path": "backend/internal/foundation/private_config_windows_test.go",
+      "sha256_lf": "482c6ba93226c2d13dc74c1808dbafb54173ebe1a6f542780d6d41da32ef935c"
     },
     {
       "path": "backend/internal/foundation/restore_integration_test.go",
@@ -163,11 +171,11 @@
     },
     {
       "path": "backend/PRIVATE-CONFIGURATION.md",
-      "sha256_lf": "e8aff9f082e52c5ded8a7d63e1f846b5033bc1677aa126701c4abade0d6f460c"
+      "sha256_lf": "cc075460dc2e24a98bada63b14b143dc974e131483c381a8df0c6101dc476c53"
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "9201231e36ef8e725f9d3176ef8cb077acac7b600ee972fe7439762840bae604"
+      "sha256_lf": "a49cbfe7eac66cfd4212cb1be9b7bad823f87d56f7ff807e9d3433606f4602e0"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -251,6 +259,12 @@
       "parent": "NFR-01 PR-006",
       "requirement": "Linux private-file configuration custody and ambiguous-input refusal",
       "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-SEC-04",
+      "parent": "NFR-01 PR-006",
+      "requirement": "Native Windows protected-DACL configuration input with held-handle and reparse defenses",
+      "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
   "migration_digest_policy": {
@@ -331,7 +345,7 @@
   },
   "private_configuration": {
     "status": "IMPLEMENTED_UNACCEPTED",
-    "platform": "Linux only; other OS file input refuses",
+    "platform": "Linux and Windows native custody profiles; other OS file input refuses",
     "scope": "Access-controlled plaintext, exclusive of environment value inputs; no encrypted vault or production launcher",
     "checks": [
       "Absolute canonical path; no symlink path component",
@@ -339,7 +353,8 @@
       "Single link; bounded read; before/after metadata checks",
       "Trusted root/current-UID ancestors; only root-owned sticky writable ancestor exception",
       "Strict version-1 lowercase JSON; duplicate/unknown/null/trailing/invalid UTF8 refusal",
-      "No secret command flags or content in errors"
+      "No secret command flags or content in errors",
+      "Windows: local canonical drive path, held no-delete ancestor handles, no reparse points; current-process SID owner and protected non-null explicit private DACL on file/parent; no file write sharing"
     ],
     "latest_targeted_tests": {
       "race_enabled": true,
@@ -357,13 +372,42 @@
       "nonroot_uid": 10001,
       "nonroot_custody_suite_passed": true,
       "nonroot_log_sha256": "b7a65c34dba011636a5cf8346d77ca7cca133ab97ddbfe0566e6845470e7a268",
-      "note": "Root/non-root cases overlap; not additive feature counts. PostgreSQL suites were not rerun in this targeted slice."
+      "note": "Root/non-root cases overlap; not additive feature counts. PostgreSQL suites were not rerun in this targeted slice.",
+      "scope_note": "Historical Linux private-input slice; Windows follow-up below contains current cross-platform results."
     },
     "limits": [
       "Plaintext; no encrypted storage, DPAPI or keyring",
       "Root and service UID trusted; no same-UID compromise defense",
       "No rotation/protected launcher/installer or service acceptance",
-      "No Windows ACL/runtime acceptance or secure memory-erasure guarantee"
-    ]
+      "No production Windows ACL provisioner/service-account acceptance or secure memory-erasure guarantee"
+    ],
+    "windows_followup_tests": {
+      "status": "IMPLEMENTED_UNACCEPTED",
+      "linux_pass_events_including_parent_subtests": 54,
+      "windows_pass_events_including_parent_subtests": 44,
+      "linux_race_enabled": true,
+      "windows_race_enabled": false,
+      "failed": 0,
+      "skipped_suites_each_os": [
+        "TestFoundationRestore",
+        "TestPostgreSQLFoundation",
+        "TestPostgreSQLTLS"
+      ],
+      "linux_raw_log_sha256": "28c2eed8239efe7391df97cd5c3f5cc5b89fd294bfcb0d0ec8d373af7361ed11",
+      "windows_raw_log_sha256": "0cd1f8dee10ae7126e2395c5a84b1b7d3c322d4fed92dde535e921a0568cf3a6",
+      "vet_each_platform_exit": 0,
+      "build_each_platform_exit": 0,
+      "windows_context": "Normal host execution; only newly created workspace fixture ACLs changed; no production service-account or signed-release acceptance",
+      "checks": [
+        "Valid private ACL loads",
+        "Public file/parent grant rejected",
+        "Unprotected/null DACL rejected",
+        "Concurrent writer rejected then retry succeeds",
+        "Hardlink/junction rejected",
+        "Ambiguous JSON and environment conflict rejected",
+        "Oversized and ambiguous/UNC/stream/device paths rejected"
+      ],
+      "note": "OS/parent/subtest events overlap; not additive acceptance counts. Earlier sandbox fixture attempt failed; strict reader policy unchanged."
+    }
   }
 }

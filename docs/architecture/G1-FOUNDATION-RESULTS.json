@@ -103,7 +103,11 @@
   "source_files": [
     {
       "path": "backend/cmd/aaditech/main.go",
-      "sha256_lf": "51c89c28847961bf0f3ee333b49aa6b62837589ed01e150197c20a2f958aa555"
+      "sha256_lf": "c2fbccd55d068e06961d517f0592e74c9b8c8c00bd70d3d42ab6513e6447fde4"
+    },
+    {
+      "path": "backend/cmd/aaditech/main_test.go",
+      "sha256_lf": "9b6e35866874cee603fdb88150502cd89b2a3f71ef2f46c460e25f364fc575ae"
     },
     {
       "path": "backend/database/postgresql/001_foundation.sql",
@@ -211,7 +215,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "7037ccde8e0a8c55e2ffea833bb121cd83db20e653b9543f670a11aae3fa95a5"
+      "sha256_lf": "bcf14f1dbcaeb3e8303e28bc5fdde081b7989f96b103adb8482757e317d4783e"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -530,5 +534,23 @@
       "Encryption/key custody/rotation and product API parity"
     ],
     "note": "OS/parent/subtest events overlap; no acceptance promotion or policy bypass"
+  },
+  "cli_http_lifecycle": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "checks": [
+      "Bind before listening announcement; occupied port categorically refused",
+      "Active request drained before returning to dependency cleanup",
+      "Shutdown budget expiry closes connections and returns categorical failure"
+    ],
+    "linux_race_pass_events": 4,
+    "native_windows_pass_events": 4,
+    "vet_exit": 0,
+    "windows_crosscompile_exit": 0,
+    "windows_log_sha256": "7f1e384199f7a52150be2afb172aa9d9fdf0db37daa3a73216620785936ab450",
+    "limits": [
+      "Helper-level actual loopback HTTP tests, not child-process signal tests",
+      "Combined private configuration/CLI/PostgreSQL listener not executed in this follow-up",
+      "No Windows service or production acceptance"
+    ]
   }
 }

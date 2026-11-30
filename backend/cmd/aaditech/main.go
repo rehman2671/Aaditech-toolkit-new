@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/rehman2671/Aaditech-toolkit-new/backend/internal/foundation"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -64,15 +65,38 @@ func run() error {
 	server := &http.Server{Addr: c.Address, Handler: foundation.Handler(store), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 * 1024}
 	shutdown, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	go func() {
-		<-shutdown.Done()
-		end, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		defer cancel()
-		server.Shutdown(end)
-	}()
-	slog.Info("foundation_listening", "address", c.Address, "lab", c.Lab, "scope", "foundation_only")
-	if e = server.ListenAndServe(); e != nil && e != http.ErrServerClosed {
+	return serve(shutdown, server, 5*time.Second, func() {
+		slog.Info("foundation_listening", "address", c.Address, "lab", c.Lab, "scope", "foundation_only")
+	})
+}
+
+// Bind before announcing readiness, and finish draining before the caller closes dependencies.
+func serve(ctx context.Context, server *http.Server, grace time.Duration, listening func()) error {
+	listener, err := net.Listen("tcp", server.Addr)
+	if err != nil {
 		return fmt.Errorf("listener_failed")
 	}
-	return nil
+	defer listener.Close()
+	listening()
+	result := make(chan error, 1)
+	go func() { result <- server.Serve(listener) }()
+	select {
+	case err = <-result:
+		if err != nil {
+			return fmt.Errorf("listener_failed")
+		}
+		return nil
+	case <-ctx.Done():
+		end, cancel := context.WithTimeout(context.Background(), grace)
+		defer cancel()
+		err = server.Shutdown(end)
+		if err != nil {
+			_ = server.Close()
+		}
+		<-result
+		if err != nil {
+			return fmt.Errorf("shutdown_drain_failed")
+		}
+		return nil
+	}
 }

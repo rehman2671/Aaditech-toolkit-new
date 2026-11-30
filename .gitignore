@@ -56,3 +56,5 @@ Enterprise/agent/wix/stage/
 *.pem
 .env.*
 !.env.example
+
+certs/

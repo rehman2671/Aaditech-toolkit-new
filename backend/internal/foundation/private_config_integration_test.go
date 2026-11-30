@@ -100,6 +100,7 @@ func TestPrivateConfigurationPostgreSQL(t *testing.T) {
 		return config
 	}
 	operatorConfig := load(u.String(), testID, hex.EncodeToString(pin[:]))
+	t.Run("CLI_empty_initialization", func(t *testing.T) { cliInitialize(t, operatorConfig) })
 	operator, e := Open(ctx, operatorConfig)
 	if e != nil {
 		t.Fatal(e)
@@ -179,4 +180,5 @@ func TestPrivateConfigurationPostgreSQL(t *testing.T) {
 	if e := runtimeStore.Ready(ctx); e != nil {
 		t.Fatal(fmt.Errorf("readiness did not recover: %w", e))
 	}
+	t.Run("CLI_process_lifecycle", func(t *testing.T) { cliLifecycle(t, operatorConfig, runtimeConfig) })
 }

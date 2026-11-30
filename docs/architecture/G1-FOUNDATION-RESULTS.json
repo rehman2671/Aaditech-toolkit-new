@@ -142,6 +142,14 @@
       "sha256_lf": "7556bbf2ecaac2602ce4562797618550daa343aaad9a0fa4fd2de95181183cd1"
     },
     {
+      "path": "backend/internal/foundation/cli_integration_linux_test.go",
+      "sha256_lf": "eb0aa96ae5342a046e83a7d074ddb8cee8c3815b0f42de7a9618adf063135397"
+    },
+    {
+      "path": "backend/internal/foundation/cli_integration_windows_test.go",
+      "sha256_lf": "d965f321daa6dd84ad7932d75f9850112d702869a1b826048e02d37db56d8241"
+    },
+    {
       "path": "backend/internal/foundation/config.go",
       "sha256_lf": "96f7c379096b5594add42e89d00c8f7ee19bae75c609eff24fd0154258c8c07d"
     },
@@ -167,7 +175,7 @@
     },
     {
       "path": "backend/internal/foundation/private_config_integration_test.go",
-      "sha256_lf": "06232ccde12d9131a422450d6e23b3f557d67f18d3a961e1534fa21142c38b19"
+      "sha256_lf": "c31815ea05b82a07e4fd8ed9c49aef4b0021739c15f14ccf89cd45821522f856"
     },
     {
       "path": "backend/internal/foundation/private_config_linux.go",
@@ -215,7 +223,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "bcf14f1dbcaeb3e8303e28bc5fdde081b7989f96b103adb8482757e317d4783e"
+      "sha256_lf": "3ae982b0184bf6d5c1b8154e382fe674228d2e3e9975edf183b80ee5d9357712"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -551,6 +559,34 @@
       "Helper-level actual loopback HTTP tests, not child-process signal tests",
       "Combined private configuration/CLI/PostgreSQL listener not executed in this follow-up",
       "No Windows service or production acceptance"
+    ]
+  },
+  "linux_cli_process_followup": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "parent_race_enabled": true,
+    "child_race_enabled": false,
+    "pass_events_including_parent_subtests": 74,
+    "failed": 0,
+    "skips": [
+      "TestFoundationRestore"
+    ],
+    "skip_reason": "No restore fixture supplied to this Go runner; prior PostgreSQL-tools restore evidence retained separately",
+    "checks": [
+      "Actual CLI init-empty on exclusive empty random database over pinned TLS/private JSON",
+      "Same identity verification and wrong identity initialization refusal",
+      "Runtime initialization denial and real HTTP 200/404/405",
+      "Occupied port refused without touching listener owner",
+      "Actual listener readiness SELECT revocation 503 and restoration 200",
+      "Actual child SIGTERM clean exit; listener closed and identity still verifies"
+    ],
+    "isolation": "No-network tmpfs PostgreSQL with explicit loopback SCRAM; separate runner shares fixture loopback only; all fixture containers and generated secrets removed",
+    "raw_log_sha256": "5ce20cd6ae0fe23394b0d31633537bd1f0314abcfd3fd568eaa832d1ec2d322d",
+    "vet_exit": 0,
+    "windows_test_crosscompile_exit": 0,
+    "remaining": [
+      "Windows actual process/service signals and supported service account",
+      "Combined real-process active request drain acceptance",
+      "Production installer/PKI/secret provisioning and product API parity"
     ]
   }
 }

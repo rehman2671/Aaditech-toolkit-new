@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.12 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.13 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -165,3 +165,7 @@ Windows private configuration → real SCRAM/TLS PostgreSQL → initialization/v
 ### CLI lifecycle follow-up — 1 December 2026
 
 Fixed premature listening logs and dependency closure during HTTP drain. Focused Linux race/native Windows tests cover bind refusal, drain waiting and timeout closure. G1 remains partial and unaccepted; actual child-process/DB startup, OS signal delivery and service shutdown acceptance remain pending. See the backend README and machine-readable foundation results.
+
+### Actual CLI process follow-up — 1 December 2026
+
+A fresh isolated Linux PostgreSQL SCRAM/TLS fixture now exercises private-file CLI initialization, runtime HTTP readiness, permission-loss/recovery and actual SIGTERM clean exit/listener closure. Broader foundation run: 74 parent/subtest pass events, zero failures, one explicit restore-fixture skip. This supplements prior restore evidence; Windows process/service lifecycle and production acceptance remain pending.

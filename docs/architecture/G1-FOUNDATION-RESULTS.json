@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "stage": "G1_PARTIAL_IMPLEMENTED_UNACCEPTED",
+  "scope": "Loopback foundation HTTP/config and explicit empty PostgreSQL initialization only",
+  "toolchain": {
+    "go": "1.27.4",
+    "go_image_digest": "sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34",
+    "postgres_image_id": "sha256:e17e86066e5ef83e0952a9347f5c792b7ece00972e2aa787a6986f471b3dd3d5",
+    "pgx": "v5.13.0"
+  },
+  "tests": {
+    "race_enabled": true,
+    "real_postgresql": true,
+    "passed_test_events_including_parent_and_subtests": 21,
+    "failed": 0,
+    "test_names": [
+      "TestConfig/AADITECH_GO_INSTALLATION_IDbad",
+      "TestConfig/AADITECH_GO_INSTALLATION_ID12345678-1234-4234-8234-123456789abc_",
+      "TestConfig/AADITECH_GO_LISTEN0.0.0.0:8081",
+      "TestConfig/AADITECH_GO_LISTEN127.0.0.1:0",
+      "TestConfig/AADITECH_GO_LISTEN127.0.0.1:00000",
+      "TestConfig/AADITECH_GO_LISTEN127.0.0.1:99999",
+      "TestConfig/AADITECH_GO_LAByes",
+      "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=disable",
+      "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app@127.0.0.1/db?sslmode=verify-full",
+      "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:pw@127.0.0.1/postgres?sslmode=verify-full",
+      "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&options=x",
+      "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&sslmode=disable",
+      "TestConfig",
+      "TestLabTLSBoundary",
+      "TestHealthBoundary",
+      "TestPostgreSQLFoundation/empty_initialization_and_identity_fencing",
+      "TestPostgreSQLFoundation/refuse_occupied_database_without_mutation",
+      "TestPostgreSQLFoundation/refuse_non-system_pg-prefixed_schema",
+      "TestPostgreSQLFoundation/checksum_tamper_refuses_readiness_and_rerun",
+      "TestPostgreSQLFoundation/concurrent_initialization_creates_one_identity",
+      "TestPostgreSQLFoundation"
+    ],
+    "vet_exit": 0,
+    "linux_build_exit": 0,
+    "windows_cross_build_exit": 0,
+    "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance."
+  },
+  "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
+  "source_files": [
+    {
+      "path": "backend/cmd/aaditech/main.go",
+      "sha256_lf": "31d4f1bb10663caeb231aecdb603574c030eb775cda7d3e9c260a7fddccfb7ab"
+    },
+    {
+      "path": "backend/database/postgresql/001_foundation.sql",
+      "sha256_lf": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a"
+    },
+    {
+      "path": "backend/database/postgresql/schema.go",
+      "sha256_lf": "b7fe8d4b7859152df8b1eb43239d38300ea0b62958aa3d5c518ac1863497b363"
+    },
+    {
+      "path": "backend/go.mod",
+      "sha256_lf": "9df62920a04cb69926861b59f46ea7d4db1d2882ec61af49995bbbd3535a40c0"
+    },
+    {
+      "path": "backend/go.sum",
+      "sha256_lf": "7556bbf2ecaac2602ce4562797618550daa343aaad9a0fa4fd2de95181183cd1"
+    },
+    {
+      "path": "backend/internal/foundation/config.go",
+      "sha256_lf": "82f37d392014eb4be0f14184370ecc78c4e2693402b47308315811f0a5344925"
+    },
+    {
+      "path": "backend/internal/foundation/config_test.go",
+      "sha256_lf": "14d32b6457d646db6d080d0616f7e77e8792c74c045a4d507994954cd41f8212"
+    },
+    {
+      "path": "backend/internal/foundation/http.go",
+      "sha256_lf": "214a788177ecd89e5466cc949d275cc440e0f627fafadf38ba92b2d3efddd365"
+    },
+    {
+      "path": "backend/internal/foundation/http_test.go",
+      "sha256_lf": "8c1001c644cf0ea426997547284462278972dd9f8a58cd8fb813a1a718fbabed"
+    },
+    {
+      "path": "backend/internal/foundation/store.go",
+      "sha256_lf": "3ebfd95d12c60b7788c6c3699f05145703fe6c87a6a94b2bd75347d9433eaef8"
+    },
+    {
+      "path": "backend/internal/foundation/store_integration_test.go",
+      "sha256_lf": "f168fb0418bda90f8281db94987cdcabc57a044e1c578a8a6ef051df0813c5c4"
+    },
+    {
+      "path": "backend/README.md",
+      "sha256_lf": "4b3fb3e9aaa85c3add96dfa2647d61b8a276bc5cb4d153d9855be3b47ef8d23a"
+    }
+  ],
+  "limits": [
+    "No authenticated enroll/heartbeat/telemetry or portal parity",
+    "No signed installer, native endpoint agent or Windows runtime acceptance",
+    "No trusted production TLS/role provisioning, secret custody, supported OS matrix or independent security approval",
+    "Initial migration only; full G1 migration/restore lifecycle still open"
+  ]
+}

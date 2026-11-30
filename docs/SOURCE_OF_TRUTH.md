@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.2 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.3 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -65,7 +65,7 @@ Every capability below has a row in REQUIREMENTS.csv. Original PR-001–027 and 
 | FR-11 | Typed least-privilege repair catalog, policy/approval/expiry, idempotency, rollback and independent post-check |
 | FR-12 | Boot/crash/restart and change timelines; preserve time gaps, missing sources and contradictory evidence |
 | FR-13 | Automatic diagnostic cases and evidence dossiers with ranked hypotheses, blast radius and safe verification |
-| FR-14 | Adaptive baselines/anomalies and evaluated forecasts with horizon, uncertainty, freshness and actionable lead time|
+| FR-14 | Adaptive baselines/anomalies and evaluated forecasts with horizon, uncertainty, freshness and actionable lead time |
 | FR-15 | Driver/KB/software/config cohort regression, unaffected controls and dependency grouping; correlation distinguished from cause |
 | FR-16 | Local AI with scoped retrieval, redaction, verified-resolution memory, evidence citations and deterministic fallback |
 | FR-17 | Case lifecycle, ticket/email links, bounded read-only diagnostic jobs, recovery/reopen and evidence exports |
@@ -129,3 +129,5 @@ For every release, reconcile all rows including deferred ones, review negative/s
 ## 9. Selected migration direction
 
 The [Go/PostgreSQL migration plan](architecture/GO-POSTGRESQL-MIGRATION-PLAN.md) defines G0–G6, compatibility and rollback. [Static route inventory](architecture/GO-MIGRATION-STATIC-ROUTES.csv) and [schema/source inventory](architecture/GO-MIGRATION-INVENTORY.json) are discovery aids, not complete contract coverage. Fresh target defaults to no old-data import. Native agent, topology, OS/phasing, ancillary engines and cutover acceptance are separate decisions.
+
+G1 progress, 1 December 2026: [Go foundation](../backend/README.md) implements loopback health/config and explicit empty PostgreSQL identity/schema initialization. [Results](architecture/G1-FOUNDATION-RESULTS.json) record race-enabled real-PostgreSQL tests and cross-builds. This does not implement enrollment, telemetry parity, native agent or production deployment. Node/MySQL remains the active platform.

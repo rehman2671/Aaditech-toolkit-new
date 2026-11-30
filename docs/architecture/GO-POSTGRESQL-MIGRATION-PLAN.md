@@ -51,4 +51,4 @@ Fresh target rollback never restores the previous office's database or identitie
 
 ## Current status and next concrete slice
 
-Owner direction selected; **Go backend/PostgreSQL implementation not started**. Local Go toolchain was not found during this review. No toolchain was installed, network dependency fetched, DB provisioned or live routing changed by this planning step. Select a supported pinned Go/PostgreSQL toolchain and approved dependencies, then implement G1 with disposable test storage. This is an implementation prerequisite, not another request to approve the already selected stack.
+Owner direction selected; **G1 partial foundation is implemented but not accepted for production**. See [backend scope and dependency baseline](../../backend/README.md) and [targeted results](G1-FOUNDATION-RESULTS.json). The Go toolchain runs in a pinned isolated container; Windows host installation and live routing are unchanged. Real disposable PostgreSQL tests, race checks, vet and Linux/Windows builds passed. Authenticated G2 enrollment/telemetry, full G1 migration/restore/security/service custody and portal parity remain open.

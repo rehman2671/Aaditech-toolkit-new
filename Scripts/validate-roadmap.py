@@ -87,6 +87,11 @@ def main():
     tracker = read_json("docs/product/DELIVERY-TRACKER.json")
     check(tracker["architecture_selection"]["option"] == "DEC-001B", "Owner stack selection drift")
     check(tracker["architecture_selection"]["production_cutover"] == "NOT_APPROVED", "No cutover acceptance evidence")
+    foundation = read_json("docs/architecture/G1-FOUNDATION-RESULTS.json")
+    check(foundation["stage"] == "G1_PARTIAL_IMPLEMENTED_UNACCEPTED", "Foundation is not product acceptance")
+    for source in foundation["source_files"]:
+        content = (ROOT / source["path"]).read_bytes().replace(b"\r\n", b"\n")
+        check(hashlib.sha256(content).hexdigest() == source["sha256_lf"], "Go evidence source drift: " + source["path"])
     print(f"PASS: {len(rows)} requirement rows; 50 parent / 158 troubleshooting / 268 source / 5 directive mappings; priorities, phases, aliases and links.")
     print("PASS: 38 atomic foundation contracts; source parents and unaccepted status preserved.")
     print(f"PASS: DEC-001B owner selection; {len(route_rows)} static route anchors; 30 unchanged MySQL migration digests.")

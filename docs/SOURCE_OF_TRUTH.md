@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.10 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.11 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -157,3 +157,7 @@ Windows private-file input now uses native handles and protected-DACL/current-ac
 ### G1 combined private-file/database evidence — 1 December 2026
 
 Private operator/runtime inputs are now tested together with real verified TLS, restricted readiness, incorrect credentials/identity/CA and privilege-loss recovery. An initial negative-password test exposed loopback trust in the fixture; a fresh explicit-SCRAM fixture passed the unchanged assertion and all 73 foundation parent/subtest events without skips, including migration and actual restore. [Scope and reproduction](../backend/database/postgresql/PRIVATE-CONFIG-INTEGRATION.md) separate latest Linux integration from Windows unit/ACL coverage and pending Windows DB/service acceptance. This is validation of existing boundaries, not new product API acceptance.
+
+### G1 native Windows database integration — 1 December 2026
+
+Windows private configuration → real SCRAM/TLS PostgreSQL → initialization/verification/restricted readiness and negative/recovery checks now pass, alongside native ACL and migration regression. Latest Windows run has 62 overlapping parent/subtest pass events, zero failures and two explicit fixture skips: absent host restore tools and unavailable CA-file symlink privilege. Linux TLS negatives remain fully exercised. [Evidence scope](../backend/database/postgresql/PRIVATE-CONFIG-INTEGRATION.md) records localhost-only isolation, both TMP/TEMP harness correction, skipped coverage and remaining service/encryption/release obligations. No policy bypass or production acceptance follows.

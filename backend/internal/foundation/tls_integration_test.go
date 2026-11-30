@@ -10,7 +10,9 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -107,6 +109,10 @@ func TestPostgreSQLTLS(t *testing.T) {
 		c := config("ca.crt")
 		link := filepath.Join(t.TempDir(), "ca-link")
 		if e := os.Symlink(c.DatabaseCAFile, link); e != nil {
+			// ERROR_PRIVILEGE_NOT_HELD is a fixture prerequisite, not permission to change policy.
+			if runtime.GOOS == "windows" && errors.Is(e, syscall.Errno(1314)) {
+				t.Skip("Windows symlink fixture privilege unavailable; no policy change")
+			}
 			t.Fatal(e)
 		}
 		c.DatabaseCAFile = link

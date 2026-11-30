@@ -95,7 +95,7 @@
     "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation",
     "skipped_test_cases": 0,
     "raw_log_sha256": "f0b4f3faa238e6ac4ae23788f98a96f88f82c9e5956fc935420f6871b645488e",
-    "skip_note": "No skipped cases in latest Linux combined run. Windows unit run explicitly skips four database-dependent suites.",
+    "skip_note": "Latest Linux full run has no skips. Earlier Windows unit-only run skipped four DB suites; current Windows DB follow-up has two explicit fixture skips.",
     "scope_note": "Latest Linux foundation package race-enabled binary, all fixture inputs supplied; 73 overlapping parent/subtest events, no skips. Separate SQL package checksum test passed. Windows database coverage is not implied.",
     "raw_log_format": "Go test binary verbose text"
   },
@@ -111,7 +111,7 @@
     },
     {
       "path": "backend/database/postgresql/PRIVATE-CONFIG-INTEGRATION.md",
-      "sha256_lf": "2d672b5ede2f691235d8aa3303e94737a09875c97676f35e2072200c112673df"
+      "sha256_lf": "564951ad86dccfe3e0dfcec3157fb285f7cae8b2410a2589e02dbfde7351628a"
     },
     {
       "path": "backend/database/postgresql/RESTORE-REHEARSAL.md",
@@ -203,15 +203,15 @@
     },
     {
       "path": "backend/internal/foundation/tls_integration_test.go",
-      "sha256_lf": "3993aa865f542dfbf5477b97094fcdcb6c7594c0e38a41414176e7480f1249da"
+      "sha256_lf": "1bfa3fabd16939a277389f407c3fd381818c513697f964a862f6222a92e1f975"
     },
     {
       "path": "backend/PRIVATE-CONFIGURATION.md",
-      "sha256_lf": "cc075460dc2e24a98bada63b14b143dc974e131483c381a8df0c6101dc476c53"
+      "sha256_lf": "9d8105e81aba0eb697b1332e6242b23b9746569dad6c92724a7d6b2ad92efc2e"
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "d579742a92739eb8347d51d9e5f0b85ad3cca2f5be1bfcf114069b554ec7b69d"
+      "sha256_lf": "7037ccde8e0a8c55e2ffea833bb121cd83db20e653b9543f670a11aae3fa95a5"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -306,6 +306,12 @@
       "id": "G1-SEC-05",
       "parent": "NFR-01 NFR-03 PR-006 PR-007",
       "requirement": "Combined private-input/TLS/authenticated runtime readiness and recovery validation",
+      "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-SEC-06",
+      "parent": "NFR-01 NFR-03 PR-006 PR-007",
+      "requirement": "Native Windows private-input/TLS/runtime integration validation with explicit fixture limitations",
       "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
@@ -439,7 +445,7 @@
       "windows_raw_log_sha256": "0cd1f8dee10ae7126e2395c5a84b1b7d3c322d4fed92dde535e921a0568cf3a6",
       "vet_each_platform_exit": 0,
       "build_each_platform_exit": 0,
-      "windows_context": "Normal host execution; only newly created workspace fixture ACLs changed; no production service-account or signed-release acceptance",
+      "windows_context": "Historical normal-host ACL fixtures; only new temporary files changed. TEMP-only harness could resolve via TMP outside workspace; latest Windows DB run explicitly anchors both.",
       "checks": [
         "Valid private ACL loads",
         "Public file/parent grant rejected",
@@ -482,7 +488,47 @@
         "In-process readiness handler, not a deployed listener or portal",
         "Windows private-file/database integration not executed",
         "No encryption/production provisioning/service account acceptance"
-      ]
+      ],
+      "scope_note": "Historical Linux full integration plus earlier Windows unit-only coverage; latest Windows DB follow-up below supersedes its Windows-unexecuted limitation."
     }
+  },
+  "windows_database_followup": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "platform": "Native Windows current interactive account; real PostgreSQL 16 SCRAM/TLS in disposable Docker fixture",
+    "pass_events_including_parent_subtests": 62,
+    "failed": 0,
+    "skips": [
+      "TestFoundationRestore",
+      "TestPostgreSQLTLS/symlink_bundle_rejected"
+    ],
+    "skip_reasons": [
+      "Matching Windows pg_dump/pg_restore unavailable; no host installation performed",
+      "TLS CA-file symlink fixture lacks Windows privilege; only errno 1314 triggers that test skip; policy unchanged"
+    ],
+    "race_enabled": false,
+    "scope": [
+      "Private operator/runtime file inputs with native ACL custody",
+      "Real TLS, incorrect password/identity/CA rejection",
+      "Restricted readiness and privilege revocation/recovery",
+      "Migration atomic rollback, bounded contention, history fencing",
+      "Native ACL/junction/hardlink cases"
+    ],
+    "isolation": "New dedicated Docker bridge with one verified 127.0.0.1 random port; no existing network/container/data modified",
+    "temporary_paths": "Both TMP/TEMP anchored for final child run; earlier TEMP-only harness ambiguity corrected",
+    "raw_log_sha256": "e1cbac630afbde2bca4ad121a623e594d28c488e1ed4ee8ea35dff5bac65307d",
+    "first_fixture_limitation_log_sha256": "0b6da3a59db5fe25f1b3cac0ec3fb0034847e870504e134b977299c7832bc938",
+    "linux_tls_rerun": {
+      "race_enabled": true,
+      "passed_events": 8,
+      "skipped": 0,
+      "raw_log_sha256": "7595cac19cc26a2d588955b88bb263877a5a7fb87008c9850ba9ab5451f3573d"
+    },
+    "vet_build_each_platform_exit": 0,
+    "remaining": [
+      "Windows host restore and TLS CA-file symlink negative acceptance",
+      "Production service-account/launcher and signed installer",
+      "Encryption/key custody/rotation and product API parity"
+    ],
+    "note": "OS/parent/subtest events overlap; no acceptance promotion or policy bypass"
   }
 }

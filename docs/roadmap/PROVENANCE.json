@@ -7,7 +7,7 @@
   "requirement_rows": 97,
   "accepted_rows": 0,
   "atomic_decomposition": "Required per implementation slice; original lossless line register retained",
-  "baseline_revision": "1.10",
+  "baseline_revision": "1.11",
   "legacy_parent_entries": 50,
   "legacy_troubleshooting_tasks": 158,
   "original_source_lines": 268,

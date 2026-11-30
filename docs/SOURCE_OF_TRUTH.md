@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.7 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.8 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -145,3 +145,7 @@ Initialization and verification now enforce internal deadlines; transaction-loca
 ### G1 foundation restore rehearsal — 1 December 2026
 
 Actual PostgreSQL 16 dump/restore of only the version-1 foundation schema passed in isolated temporary databases, preserving same-install identity and journal metadata. Wrong identity, tampered journal and truncated archive were refused; the metadata-only CLI was tested separately. [Rehearsal scope](../backend/database/postgresql/RESTORE-REHEARSAL.md) and [G1 results](architecture/G1-FOUNDATION-RESULTS.json) preserve limits. Full-platform encrypted backup, role/ACL recovery, archive admission, RPO/RTO, protected secret custody and production acceptance remain pending. No old installation data is imported for fresh deployment.
+
+### G1 private configuration — 1 December 2026
+
+Linux private-file input now enforces strict configuration, service-UID/private-mode custody, no-symlink descriptor traversal, single-link regular files and bounded reads. Root/non-root isolated tests pass. [Contract and limitations](../backend/PRIVATE-CONFIGURATION.md) separate access-controlled plaintext from pending encryption, Windows ACL, rotation and service/launcher acceptance. Three DB integration suites were not rerun for this focused offline slice; prior results remain historical. No source requirement is accepted or removed.

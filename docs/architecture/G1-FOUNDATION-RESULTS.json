@@ -68,7 +68,8 @@
     "skipped_test_cases": 1,
     "package_without_tests": "backend/cmd/aaditech (Go JSON package skip; no skipped assertions)",
     "raw_log_sha256": "d7761293bb2176bcfd8ab18e8f5b52b78adcbe184840250501322f9f00e954bf",
-    "skip_note": "TestFoundationRestore skips in Go-only container; executed separately from race-enabled binary in PostgreSQL-tools fixture and passed. No test remains unexecuted across these two runs."
+    "skip_note": "TestFoundationRestore skips in Go-only container; executed separately from race-enabled binary in PostgreSQL-tools fixture and passed. No test remains unexecuted across these two runs.",
+    "scope_note": "Historical real-PostgreSQL results from the restore slice before optional private-file input. Current source adds private input; see private_configuration.latest_targeted_tests for the latest offline run and explicit integration skips."
   },
   "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
   "source_files": [
@@ -106,7 +107,7 @@
     },
     {
       "path": "backend/internal/foundation/config.go",
-      "sha256_lf": "68dd0d75a96cc3cdd324b4716629fb2ae05376c24494f62ecade7ebdc273cec8"
+      "sha256_lf": "96f7c379096b5594add42e89d00c8f7ee19bae75c609eff24fd0154258c8c07d"
     },
     {
       "path": "backend/internal/foundation/config_test.go",
@@ -123,6 +124,22 @@
     {
       "path": "backend/internal/foundation/http_test.go",
       "sha256_lf": "8c1001c644cf0ea426997547284462278972dd9f8a58cd8fb813a1a718fbabed"
+    },
+    {
+      "path": "backend/internal/foundation/private_config.go",
+      "sha256_lf": "5124cb0266fb032113d4bc5943192921e56f757728a1eeb461757f4d5adfcd29"
+    },
+    {
+      "path": "backend/internal/foundation/private_config_linux.go",
+      "sha256_lf": "ecbd5b51bd72901505f8e3d68f0c04ca6bff44f5beec429ceb3bcd313beab46b"
+    },
+    {
+      "path": "backend/internal/foundation/private_config_linux_test.go",
+      "sha256_lf": "73f5d5f1538568b3808afebb4ee5f504da04a56d90852959be5eb0a5c852b8dc"
+    },
+    {
+      "path": "backend/internal/foundation/private_config_other.go",
+      "sha256_lf": "6e271c77b0cf20a1201b06bc839701c6e5f40c76f3f3505ea6d11ea666d8bb9d"
     },
     {
       "path": "backend/internal/foundation/restore_integration_test.go",
@@ -145,8 +162,12 @@
       "sha256_lf": "3993aa865f542dfbf5477b97094fcdcb6c7594c0e38a41414176e7480f1249da"
     },
     {
+      "path": "backend/PRIVATE-CONFIGURATION.md",
+      "sha256_lf": "e8aff9f082e52c5ded8a7d63e1f846b5033bc1677aa126701c4abade0d6f460c"
+    },
+    {
       "path": "backend/README.md",
-      "sha256_lf": "1af45f502072759007fa944572758b061efddb9a18b35807e6a7bda96a5a7a3a"
+      "sha256_lf": "9201231e36ef8e725f9d3176ef8cb077acac7b600ee972fe7439762840bae604"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -224,6 +245,12 @@
       "parent": "NFR-03 PR-007",
       "requirement": "Isolated same-install foundation restore rehearsal and read-only metadata verification CLI",
       "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-SEC-03",
+      "parent": "NFR-01 PR-006",
+      "requirement": "Linux private-file configuration custody and ambiguous-input refusal",
+      "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
   "migration_digest_policy": {
@@ -300,6 +327,43 @@
       "No encrypted full-platform backup/key custody/RPO/RTO",
       "No role/ACL reconstruction or business schema parity",
       "Metadata verification is not full schema fingerprint or readiness"
+    ]
+  },
+  "private_configuration": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "platform": "Linux only; other OS file input refuses",
+    "scope": "Access-controlled plaintext, exclusive of environment value inputs; no encrypted vault or production launcher",
+    "checks": [
+      "Absolute canonical path; no symlink path component",
+      "Current effective UID owns private 0700 parent and 0600 regular file",
+      "Single link; bounded read; before/after metadata checks",
+      "Trusted root/current-UID ancestors; only root-owned sticky writable ancestor exception",
+      "Strict version-1 lowercase JSON; duplicate/unknown/null/trailing/invalid UTF8 refusal",
+      "No secret command flags or content in errors"
+    ],
+    "latest_targeted_tests": {
+      "race_enabled": true,
+      "pass_events_including_parent_and_subtests": 54,
+      "failed": 0,
+      "skipped_test_cases": [
+        "TestFoundationRestore",
+        "TestPostgreSQLFoundation",
+        "TestPostgreSQLTLS"
+      ],
+      "raw_log_sha256": "02fdc7b15948c3d7240f68929c89ba0f79e12c00efb992bfbd88fb15e2a4fe57",
+      "vet_exit": 0,
+      "linux_build_exit": 0,
+      "windows_cross_build_exit": 0,
+      "nonroot_uid": 10001,
+      "nonroot_custody_suite_passed": true,
+      "nonroot_log_sha256": "b7a65c34dba011636a5cf8346d77ca7cca133ab97ddbfe0566e6845470e7a268",
+      "note": "Root/non-root cases overlap; not additive feature counts. PostgreSQL suites were not rerun in this targeted slice."
+    },
+    "limits": [
+      "Plaintext; no encrypted storage, DPAPI or keyring",
+      "Root and service UID trusted; no same-UID compromise defense",
+      "No rotation/protected launcher/installer or service acceptance",
+      "No Windows ACL/runtime acceptance or secure memory-erasure guarantee"
     ]
   }
 }

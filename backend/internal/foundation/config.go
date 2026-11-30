@@ -20,6 +20,9 @@ type Config struct {
 
 // Errors are categorical: database credentials never appear in diagnostics.
 func LoadConfig(get func(string) string) (Config, error) {
+	if path := get("AADITECH_GO_CONFIG_FILE"); path != "" {
+		return loadPrivateConfig(path, get)
+	}
 	c := Config{Address: get("AADITECH_GO_LISTEN"), DatabaseURL: get("AADITECH_GO_DATABASE_URL"), InstallationID: get("AADITECH_GO_INSTALLATION_ID"), DatabaseCAFile: get("AADITECH_GO_DATABASE_CA_FILE"), DatabaseCASHA256: get("AADITECH_GO_DATABASE_CA_SHA256")}
 	lab := get("AADITECH_GO_LAB")
 	if lab != "" && lab != "true" {

@@ -30,10 +30,11 @@ Version metadata sources: [official Go downloads](https://go.dev/dl/?mode=json),
 
 Use a separately provisioned **empty dedicated PostgreSQL 16 database** under operator custody; never the old lab database or PostgreSQL system database. Set secrets through the protected process environment or future protected launcher, never CLI flags/logs. This slice does not yet implement an encrypted secret store, guided installer, operator artifact custody or production role provisioning. The runtime role requirements and manual operator boundaries are in [RUNTIME-ROLE.md](database/postgresql/RUNTIME-ROLE.md).
 
-Required environment:
+Configuration environment (file mode is an alternative to the six value inputs):
 
 | Variable | Contract |
 |---|---|
+| AADITECH_GO_CONFIG_FILE | Optional Linux private JSON configuration; exclusive of the six environment inputs below; other OS file mode fails closed. See [custody contract](PRIVATE-CONFIGURATION.md) |
 | AADITECH_GO_DATABASE_URL | `postgresql://<user>:<password>@<host>:<port>/<dedicated_db>?sslmode=verify-full`; protect this value |
 | AADITECH_GO_INSTALLATION_ID | Fresh lowercase UUIDv4; persist independently, reuse only for the same installation |
 | AADITECH_GO_LISTEN | Optional numeric loopback address/port; default 127.0.0.1:8081; no direct LAN exposure |
@@ -56,3 +57,5 @@ Remaining G1: production TLS/PKI and least-privilege production roles, protected
 Migration recovery regressions use real isolated PostgreSQL: a held advisory lock must fail within the lock budget and allow retry; a disposable DDL event trigger faults the second table creation, proving the first DDL/schema rolled back before successful retry; unknown journal versions are refused without automatic repair. These are not backup/restore, process-kill, disk-full, lost commit-response or full upgrade-framework acceptance.
 
 The [foundation restore rehearsal](database/postgresql/RESTORE-REHEARSAL.md) documents a real PostgreSQL version-1 same-install dump/restore test, isolated CLI verification and their limits. `TestFoundationRestore` requires a protected disposable `AADITECH_RESTORE_TEST_DATABASE_URL` plus matching PostgreSQL tools; other runs explicitly skip it. Do not feed it live credentials. No production backup/restore command or archive-admission workflow is supplied.
+
+Linux access-controlled private-file configuration is implemented with strict JSON, descriptor-relative no-symlink traversal, service-UID ownership, private file/directory modes, hardlink refusal and bounded reads. [PRIVATE-CONFIGURATION.md](PRIVATE-CONFIGURATION.md) defines inputs and limits. This narrows the custody gap but does not provide encrypted secret storage, Windows ACL custody or a protected production launcher.

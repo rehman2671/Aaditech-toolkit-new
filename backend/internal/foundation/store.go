@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -62,11 +63,17 @@ func serverVersion(ctx context.Context, tx pgx.Tx) error {
 // Initialize is an explicit operator action, never invoked by HTTP or serve.
 // All checks and DDL are in one transaction protected by a transaction lock.
 func (s *Store) Initialize(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
 	tx, e := s.pool.BeginTx(ctx, pgx.TxOptions{})
 	if e != nil {
 		return errors.New("database_unavailable")
 	}
-	defer tx.Rollback(ctx)
+	defer rollback(tx)
+	// Transaction-local limits cannot leak into pooled runtime connections.
+	if _, e = tx.Exec(ctx, "SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='5s'"); e != nil {
+		return errors.New("initialization_limits_failed")
+	}
 	if e = serverVersion(ctx, tx); e != nil {
 		return e
 	}
@@ -141,11 +148,13 @@ func (s *Store) Verify(ctx context.Context) error {
 func (s *Store) Ready(ctx context.Context) error { return s.check(ctx, true) }
 
 func (s *Store) check(ctx context.Context, runtime bool) error {
-	tx, e := s.pool.BeginTx(ctx, pgx.TxOptions{AccessMode: pgx.ReadOnly})
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	tx, e := s.pool.BeginTx(ctx, pgx.TxOptions{AccessMode: pgx.ReadOnly, IsoLevel: pgx.RepeatableRead})
 	if e != nil {
 		return errors.New("database_unavailable")
 	}
-	defer tx.Rollback(ctx)
+	defer rollback(tx)
 	if e = serverVersion(ctx, tx); e != nil {
 		return e
 	}
@@ -179,4 +188,12 @@ func verifyRuntimeRole(ctx context.Context, tx pgx.Tx) error {
 		}
 	}
 	return nil
+}
+
+// Cleanup must still run after the request context expires. A bounded rollback
+// returns a clean connection or causes pgx to discard it; never reuse an open tx.
+func rollback(tx pgx.Tx) {
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	_ = tx.Rollback(ctx)
 }

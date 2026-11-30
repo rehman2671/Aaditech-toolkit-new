@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.5 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.6 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -137,3 +137,7 @@ G1 runtime-role follow-up: readiness now additionally requires the [restricted f
 ### G1 TLS evidence update — 1 December 2026
 
 The isolated Go foundation now verifies PostgreSQL TLS using system roots or an independently digest-pinned private CA bundle, with TLS 1.2 minimum and driver fallbacks removed. Real disposable PostgreSQL positive/negative tests passed; [G1 evidence](architecture/G1-FOUNDATION-RESULTS.json) records exact scope and source digests. This does not accept production PKI, secret/file custody, Windows service startup, G2 APIs or platform parity. Live Node/MySQL is unchanged.
+
+### G1 bounded migration recovery — 1 December 2026
+
+Initialization and verification now enforce internal deadlines; transaction-local lock/statement limits bound initialization waits, and cancelled operations use independently bounded rollback cleanup. Real PostgreSQL contention, mid-DDL failure/atomic rollback/retry and unknown-version refusal passed. [G1 evidence](architecture/G1-FOUNDATION-RESULTS.json) records this narrow recovery contract; protected secret storage, actual backup/restore, crash/disk/commit-uncertainty drills, future migrations and production acceptance remain pending.

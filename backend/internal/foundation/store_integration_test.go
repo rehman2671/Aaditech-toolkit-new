@@ -139,6 +139,75 @@ func TestPostgreSQLFoundation(t *testing.T) {
 			t.Fatal(e)
 		}
 	})
+
+	t.Run("contended migration lock is bounded and retryable", func(t *testing.T) {
+		s := fresh(t)
+		holder, e := s.pool.Begin(ctx)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer holder.Rollback(context.Background())
+		if _, e = holder.Exec(ctx, "SELECT pg_advisory_xact_lock(1647329011)"); e != nil {
+			t.Fatal(e)
+		}
+		started := time.Now()
+		e = s.Initialize(ctx)
+		elapsed := time.Since(started)
+		if e == nil || e.Error() != "migration_lock_unavailable" || elapsed > 4*time.Second {
+			t.Fatal("lock deadline not enforced", e, elapsed)
+		}
+		if e = holder.Rollback(ctx); e != nil {
+			t.Fatal(e)
+		}
+		var exists bool
+		if e = s.pool.QueryRow(ctx, "SELECT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='aaditech')").Scan(&exists); e != nil || exists {
+			t.Fatal("lock failure left partial schema")
+		}
+		if e = s.Initialize(ctx); e != nil {
+			t.Fatal("retry failed", e)
+		}
+	})
+	t.Run("DDL failure rolls back whole migration then retry succeeds", func(t *testing.T) {
+		s := fresh(t)
+		// Fault injection is confined to this random disposable test DB. A catalog
+		// function avoids making public occupied before the migration starts.
+		_, e := s.pool.Exec(ctx, `CREATE FUNCTION pg_catalog.aaditech_test_fail_ddl() RETURNS event_trigger LANGUAGE plpgsql AS $$ BEGIN IF EXISTS(SELECT 1 FROM pg_event_trigger_ddl_commands() WHERE object_identity='aaditech.installation_identity') THEN RAISE EXCEPTION 'disposable injected DDL failure'; END IF; END $$; CREATE EVENT TRIGGER aaditech_test_fail_ddl ON ddl_command_end EXECUTE FUNCTION pg_catalog.aaditech_test_fail_ddl()`)
+		if e != nil {
+			t.Fatal("fault fixture failed", e)
+		}
+		if e = s.Initialize(ctx); e == nil || e.Error() != "migration_failed" {
+			t.Fatal("fault not rejected", e)
+		}
+		var exists bool
+		if e = s.pool.QueryRow(ctx, "SELECT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname='aaditech')").Scan(&exists); e != nil || exists {
+			t.Fatal("failed DDL left partial migration")
+		}
+		if _, e = s.pool.Exec(ctx, "DROP EVENT TRIGGER aaditech_test_fail_ddl; DROP FUNCTION pg_catalog.aaditech_test_fail_ddl()"); e != nil {
+			t.Fatal(e)
+		}
+		if e = s.Initialize(ctx); e != nil {
+			t.Fatal("retry after rollback failed", e)
+		}
+		if e = s.Verify(ctx); e != nil {
+			t.Fatal(e)
+		}
+	})
+	t.Run("unknown migration version refused without repair", func(t *testing.T) {
+		s := fresh(t)
+		if e := s.Initialize(ctx); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := s.pool.Exec(ctx, "INSERT INTO aaditech.schema_migrations(version,checksum) VALUES(2,'unknown')"); e != nil {
+			t.Fatal(e)
+		}
+		if s.Verify(ctx) == nil || s.Initialize(ctx) == nil {
+			t.Fatal("future version accepted")
+		}
+		var n int
+		if e := s.pool.QueryRow(ctx, "SELECT count(*) FROM aaditech.schema_migrations").Scan(&n); e != nil || n != 2 {
+			t.Fatal("unknown history was modified")
+		}
+	})
 	t.Run("restricted runtime role and privilege drift", func(t *testing.T) {
 		b := make([]byte, 12)
 		if _, e := rand.Read(b); e != nil {

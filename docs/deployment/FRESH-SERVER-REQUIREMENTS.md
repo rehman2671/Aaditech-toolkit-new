@@ -71,3 +71,7 @@ Prior-machine evidence only: full Vitest 4039 tests/158 files; historical Node w
 ## Agent completion report
 
 Record branch/commit, host and domain policy, dependency versions, new installation/workspace identity (no secrets), count evidence, executed commands, passed/failed/not-run tests, retained artifact paths, service ownership/startup, recovery plan and concrete outstanding requirements. Do not state that everything is complete while native-agent, signed release, remote actions or independent repair verification are still absent.
+
+## Go/PostgreSQL target: authentication preflight lesson
+
+The G1 combined integration found that a disposable PostgreSQL image could retain loopback TCP trust rules even with POSTGRES_PASSWORD set. Future target preflight must inspect the effective authentication profile and prove that correct scoped credentials connect while wrong credentials fail. Never infer authentication from an environment variable or password-bearing URL. The tested fixture explicitly initializes host rules with SCRAM; production pg_hba, service-account custody and TLS/PKI policy still require review. No automatic edit to an existing host authentication policy is authorized by this note. [Combined rehearsal](../../backend/database/postgresql/PRIVATE-CONFIG-INTEGRATION.md) records the failed fixture, correction and zero-skipped Linux regression.

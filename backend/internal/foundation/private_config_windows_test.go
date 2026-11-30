@@ -188,3 +188,12 @@ func TestWindowsPrivateConfiguration(t *testing.T) {
 		})
 	}
 }
+
+func integrationPrivateFile(t *testing.T, body []byte) string {
+	t.Helper()
+	p, _ := windowsPrivateFixture(t)
+	if e := os.WriteFile(p, body, 0600); e != nil {
+		t.Fatal(e)
+	}
+	return p
+}

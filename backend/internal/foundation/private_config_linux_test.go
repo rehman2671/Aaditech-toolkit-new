@@ -129,3 +129,12 @@ func TestPrivateConfigFIFO(t *testing.T) {
 		t.Fatal("FIFO accepted")
 	}
 }
+
+func integrationPrivateFile(t *testing.T, body []byte) string {
+	t.Helper()
+	p, _ := privateFixture(t)
+	if e := os.WriteFile(p, body, 0600); e != nil {
+		t.Fatal(e)
+	}
+	return p
+}

@@ -11,10 +11,10 @@
   "tests": {
     "race_enabled": true,
     "real_postgresql": true,
-    "passed_test_events_including_parent_and_subtests": 45,
+    "passed_test_events_including_parent_and_subtests": 73,
     "failed": 0,
     "test_names": [
-      "TestMigrationChecksumPortable",
+      "TestConfig",
       "TestConfig/AADITECH_GO_INSTALLATION_IDbad",
       "TestConfig/AADITECH_GO_INSTALLATION_ID12345678-1234-4234-8234-123456789abc_",
       "TestConfig/AADITECH_GO_LISTEN0.0.0.0:8081",
@@ -27,19 +27,48 @@
       "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:pw@127.0.0.1/postgres?sslmode=verify-full",
       "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&options=x",
       "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&sslmode=disable",
-      "TestConfig",
       "TestLabTLSBoundary",
+      "TestCAConfiguration",
       "TestCAConfiguration/missing_pin",
       "TestCAConfiguration/missing_file",
       "TestCAConfiguration/relative_file",
       "TestCAConfiguration/bad_digest",
       "TestCAConfiguration/zero_digest",
-      "TestCAConfiguration",
+      "TestHealthResponseContract",
       "TestHealthResponseContract//health/live200",
       "TestHealthResponseContract//health/ready200",
       "TestHealthResponseContract//health/ready503",
-      "TestHealthResponseContract",
       "TestHealthBoundary",
+      "TestPrivateConfigurationPostgreSQL",
+      "TestPrivateConfiguration",
+      "TestPrivateConfiguration/private_file_loads",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_LISTEN",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_DATABASE_URL",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_INSTALLATION_ID",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_DATABASE_CA_FILE",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_DATABASE_CA_SHA256",
+      "TestPrivateConfiguration/conflicting_AADITECH_GO_LAB",
+      "TestPrivateConfiguration/null_option",
+      "TestPrivateConfiguration/duplicate",
+      "TestPrivateConfiguration/unknown",
+      "TestPrivateConfiguration/case_alias",
+      "TestPrivateConfiguration/trailing",
+      "TestPrivateConfiguration/wrong_type",
+      "TestPrivateConfiguration/wrong_version",
+      "TestPrivateConfiguration/missing_identity",
+      "TestPrivateConfiguration/invalid_JSON",
+      "TestPrivateConfiguration/oversized",
+      "TestPrivateConfiguration/empty",
+      "TestPrivateConfiguration/invalid_UTF8",
+      "TestPrivateConfiguration/file_permissions",
+      "TestPrivateConfiguration/parent_permissions",
+      "TestPrivateConfiguration/symlink_file",
+      "TestPrivateConfiguration/symlink_ancestor",
+      "TestPrivateConfiguration/hardlink",
+      "TestPrivateConfiguration/relative_path",
+      "TestPrivateConfigFIFO",
+      "TestFoundationRestore",
+      "TestPostgreSQLFoundation",
       "TestPostgreSQLFoundation/empty_initialization_and_identity_fencing",
       "TestPostgreSQLFoundation/refuse_occupied_database_without_mutation",
       "TestPostgreSQLFoundation/refuse_non-system_pg-prefixed_schema",
@@ -49,7 +78,7 @@
       "TestPostgreSQLFoundation/DDL_failure_rolls_back_whole_migration_then_retry_succeeds",
       "TestPostgreSQLFoundation/unknown_migration_version_refused_without_repair",
       "TestPostgreSQLFoundation/restricted_runtime_role_and_privilege_drift",
-      "TestPostgreSQLFoundation",
+      "TestPostgreSQLTLS",
       "TestPostgreSQLTLS/trusted_CA_and_matching_IP_SAN",
       "TestPostgreSQLTLS/wrong_hostname_rejected",
       "TestPostgreSQLTLS/untrusted_CA_rejected",
@@ -57,7 +86,6 @@
       "TestPostgreSQLTLS/CA_pin_mismatch_fails_before_connecting",
       "TestPostgreSQLTLS/leaf_certificate_not_accepted_as_CA",
       "TestPostgreSQLTLS/symlink_bundle_rejected",
-      "TestPostgreSQLTLS",
       "TestOpenEnforcesConfig"
     ],
     "vet_exit": 0,
@@ -65,11 +93,11 @@
     "windows_cross_build_exit": 0,
     "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance.",
     "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation",
-    "skipped_test_cases": 1,
-    "package_without_tests": "backend/cmd/aaditech (Go JSON package skip; no skipped assertions)",
-    "raw_log_sha256": "d7761293bb2176bcfd8ab18e8f5b52b78adcbe184840250501322f9f00e954bf",
-    "skip_note": "TestFoundationRestore skips in Go-only container; executed separately from race-enabled binary in PostgreSQL-tools fixture and passed. No test remains unexecuted across these two runs.",
-    "scope_note": "Historical real-PostgreSQL results from the restore slice before optional private-file input. Current source adds private input; see private_configuration.latest_targeted_tests for the latest offline run and explicit integration skips."
+    "skipped_test_cases": 0,
+    "raw_log_sha256": "f0b4f3faa238e6ac4ae23788f98a96f88f82c9e5956fc935420f6871b645488e",
+    "skip_note": "No skipped cases in latest Linux combined run. Windows unit run explicitly skips four database-dependent suites.",
+    "scope_note": "Latest Linux foundation package race-enabled binary, all fixture inputs supplied; 73 overlapping parent/subtest events, no skips. Separate SQL package checksum test passed. Windows database coverage is not implied.",
+    "raw_log_format": "Go test binary verbose text"
   },
   "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
   "source_files": [
@@ -80,6 +108,10 @@
     {
       "path": "backend/database/postgresql/001_foundation.sql",
       "sha256_lf": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a"
+    },
+    {
+      "path": "backend/database/postgresql/PRIVATE-CONFIG-INTEGRATION.md",
+      "sha256_lf": "2d672b5ede2f691235d8aa3303e94737a09875c97676f35e2072200c112673df"
     },
     {
       "path": "backend/database/postgresql/RESTORE-REHEARSAL.md",
@@ -130,12 +162,16 @@
       "sha256_lf": "5124cb0266fb032113d4bc5943192921e56f757728a1eeb461757f4d5adfcd29"
     },
     {
+      "path": "backend/internal/foundation/private_config_integration_test.go",
+      "sha256_lf": "06232ccde12d9131a422450d6e23b3f557d67f18d3a961e1534fa21142c38b19"
+    },
+    {
       "path": "backend/internal/foundation/private_config_linux.go",
       "sha256_lf": "ecbd5b51bd72901505f8e3d68f0c04ca6bff44f5beec429ceb3bcd313beab46b"
     },
     {
       "path": "backend/internal/foundation/private_config_linux_test.go",
-      "sha256_lf": "73f5d5f1538568b3808afebb4ee5f504da04a56d90852959be5eb0a5c852b8dc"
+      "sha256_lf": "547e9682f6778943d5160559da42a5e2c7524391aaae03b4d392cbd167ec6905"
     },
     {
       "path": "backend/internal/foundation/private_config_other.go",
@@ -147,7 +183,7 @@
     },
     {
       "path": "backend/internal/foundation/private_config_windows_test.go",
-      "sha256_lf": "482c6ba93226c2d13dc74c1808dbafb54173ebe1a6f542780d6d41da32ef935c"
+      "sha256_lf": "a63c2a93ad242635984892583d649ca5c955a3a2ed4f6ae9dcdc7fbe42b62202"
     },
     {
       "path": "backend/internal/foundation/restore_integration_test.go",
@@ -175,7 +211,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "a49cbfe7eac66cfd4212cb1be9b7bad823f87d56f7ff807e9d3433606f4602e0"
+      "sha256_lf": "d579742a92739eb8347d51d9e5f0b85ad3cca2f5be1bfcf114069b554ec7b69d"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -192,7 +228,7 @@
     "No trusted production TLS/role provisioning, secret custody, supported OS matrix or independent security approval",
     "Initial migration only; full G1 migration/restore lifecycle still open"
   ],
-  "previous_test_note": "Prior recovery run had 45 overlapping parent/subtest pass events. Current regression repeats those 45; restore is one separately executed test case, not additive platform acceptance.",
+  "previous_test_note": "Prior isolated slices retained as history. Latest combined Linux run supersedes earlier integration-skip limitations; event/OS counts are not additive acceptance.",
   "runtime_policy": {
     "version": "foundation_readonly_v1",
     "checks": [
@@ -264,6 +300,12 @@
       "id": "G1-SEC-04",
       "parent": "NFR-01 PR-006",
       "requirement": "Native Windows protected-DACL configuration input with held-handle and reparse defenses",
+      "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-SEC-05",
+      "parent": "NFR-01 NFR-03 PR-006 PR-007",
+      "requirement": "Combined private-input/TLS/authenticated runtime readiness and recovery validation",
       "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
@@ -408,6 +450,39 @@
         "Oversized and ambiguous/UNC/stream/device paths rejected"
       ],
       "note": "OS/parent/subtest events overlap; not additive acceptance counts. Earlier sandbox fixture attempt failed; strict reader policy unchanged."
+    },
+    "combined_database_validation": {
+      "status": "IMPLEMENTED_UNACCEPTED",
+      "platform": "Linux real PostgreSQL TLS; Windows native unit/ACL only",
+      "linux_foundation_events": 73,
+      "linux_failed": 0,
+      "linux_skipped": 0,
+      "race_enabled": true,
+      "checks": [
+        "Private operator file initializes/verifies over pinned TLS",
+        "Owner not runtime-ready; separate private runtime file is ready over TLS",
+        "Runtime cannot initialize",
+        "Wrong identity, CA pin and actual password rejected",
+        "SELECT revocation yields health 503; restored privilege recovers readiness"
+      ],
+      "authentication_fixture": {
+        "initial_failure": "Wrong-password assertion failed under default loopback TCP trust; not accepted",
+        "correction": "Fresh container with POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256; unchanged assertion passed",
+        "host_rules": "IPv4/IPv6 loopback SCRAM confirmed; fixture Unix socket trust not a production profile",
+        "rule_summary_sha256": "1875705e25d376789f786930bea3322d24d456922bab95c3daa97df80f46bd4f",
+        "initial_failure_log_sha256": "c91be7fed943df888a5cf8c739d22d4861935af03cc6385106bba694a3710ba5"
+      },
+      "raw_log_sha256": "f0b4f3faa238e6ac4ae23788f98a96f88f82c9e5956fc935420f6871b645488e",
+      "windows_unit_pass_events": 44,
+      "windows_database_suites_skipped": 4,
+      "windows_raw_log_sha256": "f9f914bb874c4058bd93ba598bd36254362a1047b0de6b8fb6ea091279bc239a",
+      "schema_test_raw_log_sha256": "14c093e2692078202b169abf017a2c4f228f41cd4710b46d4c4e751eef60709a",
+      "vet_and_build_each_platform_exit": 0,
+      "limits": [
+        "In-process readiness handler, not a deployed listener or portal",
+        "Windows private-file/database integration not executed",
+        "No encryption/production provisioning/service account acceptance"
+      ]
     }
   }
 }

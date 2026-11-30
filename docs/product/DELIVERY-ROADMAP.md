@@ -625,3 +625,53 @@ All existing requirement IDs and dependency edges retained; no acceptance promot
 2026-11-26 — MASS-52: MASS-50 exact CI 45720411048: 3635/3635 tests, 148/148 files, statements 69.67% below unchanged 70% threshold; API skipped; other jobs cancelled. MASS-51 exact CI 45720676688 observed running. Harden all four server CSV generators (software, license, fleet, device events) and their aliases with shared quoting, doubled quote escaping, formula-prefix fencing after leading whitespace/control/format characters, fullwidth formula prefix protection and bounded ASCII device-event download filename. Preserve existing JSON, tenant authorization and CSV schema. Existing software version/publisher placeholders are unchanged and remain a data-provenance concern. 61/61 isolated JavaScript helper cases executed; 12 real Express route regression definitions added, not locally run. No measured coverage improvement claimed; unchanged coverage gate, real MySQL/API/Redis/Caddy recovery and DEC-001 pending. No acceptance promotion.
 
 All existing requirement IDs and dependency edges retained; no acceptance promotion.
+
+## MC-LOCAL-01 — Implementation pending full integration
+
+MC-LOCAL-01 — Historical installed-software evidence (tenant-scoped latest event, source/status/receipt, bounded search and CSV, portal pagination) and SQLite atomic batch acknowledgement with pending-event preservation and bounded new event admission. 63 isolated Node tests and 12 real SQLite test methods executed locally; full repository Vitest/MySQL/API, Windows PowerShell and signed MSI acceptance NOT RUN. No production acceptance promotion. Base bca2b9d864d77edca5216d29928b5d6d6cb85272.
+
+## MC-LOCAL-02 — License evidence pending integrated acceptance
+
+MC-LOCAL-02 — Historical SPP activation observations with strict aggregate status counts, no product keys, explicit unknown/partial/legacy evidence, tenant-scoped admin-only license endpoints, bounded pages/export and portal integration. Existing license feature remains opt-in/elevation-gated; no privileged execution added. 103 isolated Node tests and 8 SQLite execution tests of the exact license SQL passed; real Windows collector, approved collection transport, entitlement attestation, MySQL/Express and signed MSI acceptance remain pending. MC-LOCAL-01 63 Node and 12 SQLite checks rerun. No acceptance promotion.
+
+## MC-LOCAL-03 — Local helpdesk lifecycle
+
+MC-LOCAL-03 — Local ticket lifecycle: validated creation, tenant-bound detail, server-side list filtering/pagination, bounded formula-safe CSV, role-gated compare-and-set status changes and portal controls. Existing schema retained; nonempty descriptions explicitly rejected pending a reviewed migration. External ITSM stays disconnected. Existing audit is asynchronous; no atomic audit, ABA-proof versioning, or production acceptance claimed. Local tests recorded in MC-LOCAL-03 validation; full MySQL/Express and physical acceptance pending.
+
+## MC-LOCAL-04 — Fleet evidence
+
+MC-LOCAL-04 — Tenant/device-ID-scoped historical fleet evidence across hardware, disk/SMART, Windows updates and system health; paginated API and CSV plus escaped portal display and separate recent check-in. Windows hardware probe preserves unknown values, pairs capacity only for the same battery, and omits raw serials pending privacy-reviewed asset identity access. Windows update collector uses bounded QFE and offline cached WUA search; no installation, online scan, coverage or compliance guarantee. Existing approvals remain metadata. Generic event and device-report JSON suppress recognized legacy license payloads. Real Windows, MySQL, full Express, maintenance approval and post-install acceptance pending. Local checks recorded in MC-LOCAL-04-VALIDATION.md; no acceptance promotion.
+
+## MC-LOCAL-05 — Patch maintenance planning
+
+MC-LOCAL-05 — Durable per-device KB maintenance planning, strict tenant scope and local-catalog evidence receipt checks, UTC windows, idempotent draft requests, separate administrator review, revision-checked cancellation, history and portal. Uses isolated system_settings records without schema migration; planning never authorizes execution. Local SQLite dialect-adapted SQL and Node checks only; actual MySQL, Express, Windows, installation, maintenance conflict policy and independent review remain pending. No acceptance promotion.
+
+## MC-LOCAL-06 — Advisory health and maintenance observations
+
+MC-LOCAL-06 — Six-component configurable advisory health scores (SRC1-L097), workspace policy with revision-checked writes, 1h/24h/7d/30d historical receipt charts and per-metric counts, role-scoped portal and read-only maintenance KB receipt observations. 82 new health checks plus 16 patch observation checks executed on Node 22; full Node 24/MySQL/Express/browser/Windows validation pending. No installation authority, actual postcondition, current credential attestation, automated remediation or production acceptance. No migration introduced; owner decisions and signed patch execution remain blocked.
+
+## MC-LOCAL-07 — Alert operations
+
+MC-LOCAL-07 — Workspace alert operations: cursor-paginated queue with literal search, state/severity/device filters, separate workspace totals, details, formula-safe page CSV, guarded acknowledgement/closure and retry semantics, operational portal and admin notification queue status. No verified technical remediation or delivery claim. Local Node/SQLite validation only; full Node 24/MySQL/Express/browser acceptance, atomic audit and maintenance suppression remain pending.
+
+## MC-LOCAL-08 — Asset registry and desired assignments
+
+MC-LOCAL-08 — Tenant/device-scoped administrative asset profiles, one group per device, desired group and device override policy references, site/department/tag filters, assignment revision history, group/policy catalog creation, portal and CSV page export. Existing schema retained; no verified agent configuration, retirement, user identity, organization default policy, or production acceptance. Local Node/SQLite validation only; full repository transform and MySQL/Express/Windows acceptance pending.
+
+## MC-LOCAL-09 — Workspace report center
+
+MC-LOCAL-09 — On-demand workspace report center: thirteen report types using existing tenant-scoped asset, alert, health, fleet, software and activation stores; page/range metadata, role-gated CSV/XLSX/PDF downloads, JSON previews, authenticated portal and existing event-report access. Personal assignment labels, alert free text and historical product keys excluded from new exports. No scheduled execution, delivery, report retention, full fleet snapshot, or acceptance promotion. Local Node/SQLite and independent format-reader evidence; Node 24/MySQL/Express/browser/Windows acceptance remains pending.
+
+## MC-LOCAL-10 — Recurring workspace report materialization
+
+MC-LOCAL-10 — Durable daily/weekly in-workspace scheduled report generation, bounded first-page snapshots, current persisted owner authorization, expiring leases, revision and generation fences, pause/resume/remove, seven-day snapshot access expiry, guarded server worker startup/drain and authenticated portal downloads. External delivery, full fleet snapshots, retention owner approval, live MySQL and production scheduler acceptance pending. No acceptance promotion.
+
+
+## MC10 integrated workspace verification
+
+MC10-INTEGRATION — Exact pinned archive tree reconstructed by restoring LF in five archive-converted batch/command files; original integration tool applied 49 files; corrected one standalone test fixture reference; 809 Node (267 Vitest-import-adapted), 12 queue and 4 independent format tests passed on Node 22.16.0; full Node 24 dependency installation, Vitest, MySQL/Express, browser, Windows and signed MSI gates remain blocked. No new product task or acceptance promotion, no Git push. See `docs/product/MC10-INTEGRATED-WORKSPACE.md`.
+
+
+## MC-LOCAL-11 — Integrated local ticket context
+
+MC-LOCAL-11 — Two new functional deliverables: durable multiline technician-only ticket descriptions and tenant-scoped append-only technician notes with actor attribution, bounded history and idempotent per-ticket retries; actual portal entry/detail/notes controls. Additive 025/026 migrations with the exact 26-migration signed bundle gate updated, original 24 migrations untouched. 568 native Node + 267 adapted Node + 12 SQLite queue + 4 report readback + 3 Chromium DOM component checks = 854 fresh local checks; no Git push, CI trigger, owner approval or acceptance promotion. Node 24, locked npm access, live MySQL/Express/browser, Windows and signed MSI gates remain blocked. See `docs/product/MC-LOCAL-11-VALIDATION.md`.

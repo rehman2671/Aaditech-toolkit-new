@@ -8515,7 +8515,285 @@
       "limitations": [
         "No verified latest CI coverage or live infrastructure recovery",
         "Existing software metadata placeholders unchanged"
+      ],
+      "exact_head_ci": {
+        "head": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+        "run": 45720939861,
+        "status": "SUCCESS_WITH_SKIPPED_MSI_JOBS",
+        "tests_passed": 3759,
+        "tests_total": 3759,
+        "test_files_passed": 152,
+        "statement_coverage": 71.49,
+        "required_statement_coverage": 70,
+        "api_suite": "success",
+        "powershell": "success",
+        "offline_docker": "success",
+        "msi_build": "skipped",
+        "windows_msi_rehearsal": "skipped",
+        "scope": "Previously verified exact-head CI; not local package acceptance"
+      }
+    },
+    {
+      "id": "MC-LOCAL-01",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "software-inventory.js",
+        "server.js",
+        "db.js",
+        "Enterprise/portal/index.html",
+        "Enterprise/agent/Agent-Collect.ps1",
+        "tests/unit/software-inventory-completion.test.js",
+        "tests/agent-queue-completion.test.py"
+      ],
+      "local_verification": "63 isolated Node tests and 12 real SQLite test methods passed in source package; full CI pending",
+      "limitations": [
+        "No physical Windows, MySQL/Express integration or installer validation",
+        "No owner decision or production acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-02",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "license-evidence.js",
+        "db.js",
+        "server.js",
+        "Enterprise/agent/collectors/Get-LicenseInfo.ps1",
+        "Enterprise/portal/index.html",
+        "tests/unit/license-evidence-completion.test.js",
+        "tests/license-evidence-query.test.mjs",
+        "tests/unit/export-route-security.test.js"
+      ],
+      "local_verification": "103 isolated Node cases and 8 SQLite license SQL execution tests passed; MC-LOCAL-01 75 checks passed on rerun",
+      "limitations": [
+        "No actual Windows CIM or approved elevated collection, no legal entitlement attestation",
+        "No full repository Vitest/MySQL/API or signed MSI acceptance",
+        "No owner decision or acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-03",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "ticket-workflow.js",
+        "db.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/unit/ticket-workflow-completion.test.js",
+        "tests/ticket-workflow-sql.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-03-VALIDATION.md for executed local test evidence",
+      "limitations": [
+        "No real MySQL/Express integration or physical acceptance",
+        "Descriptions require reviewed migration; async audit; status CAS is not version-based ABA protection",
+        "No owner decision or acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-04",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "fleet-evidence.js",
+        "db.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "Enterprise/agent/collectors/Get-HardwareInventory.ps1",
+        "Enterprise/agent/collectors/Get-WindowsUpdateStatus.ps1",
+        "tests/fleet-evidence-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-04-VALIDATION.md for executed local evidence",
+      "limitations": [
+        "QFE and offline local catalog are not complete patch coverage; no installation or postcheck",
+        "No actual Windows CIM/WUA or MySQL/Express integration",
+        "Serial identity privacy review and owner decisions remain open",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-05",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "patch-maintenance.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/patch-maintenance-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-05-VALIDATION.md for executed local evidence",
+      "limitations": [
+        "Planning review only; not execution authorization or post-install verification",
+        "MySQL dialect/locking and full Express/Windows acceptance untested",
+        "No migration or complete patch deployment; owner decision and overlap/scheduling policy pending",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-06",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "health-policy.js",
+        "patch-maintenance.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/health-policy-local.test.mjs",
+        "tests/patch-maintenance-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-06-VALIDATION.md for executed local checks",
+      "limitations": [
+        "Historical receipts are not verified current measurements or installation postconditions",
+        "No Node 24/MySQL/Express/browser/Windows acceptance",
+        "No signed dispatch or owner approval",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-07",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "alert-operations.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/alert-operations-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-07-VALIDATION.md",
+      "limitations": [
+        "No verified repair or actual end-user notification delivery",
+        "No full Node 24/MySQL/Express/browser acceptance",
+        "No atomic audit or maintenance suppression",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-08",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "asset-registry.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/asset-registry-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-08-VALIDATION.md",
+      "limitations": [
+        "Administrative metadata only, no rollout or lifecycle transitions",
+        "Single group and bounded 100 revision history; retention/privacy policy pending",
+        "No full MySQL/Express/browser/Node 24 acceptance",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-09",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "report-center.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/report-center-local.test.mjs",
+        "tests/report-format-readback.py"
+      ],
+      "local_verification": "See MC-LOCAL-09-VALIDATION.md",
+      "limitations": [
+        "Requested page or history range only, not a consistent fleet snapshot",
+        "No automatic scheduling or delivery; report retention and finer privacy permissions pending",
+        "PDF uses visible Unicode codepoint escapes; large exports capped",
+        "No full Node 24/MySQL/Express/browser acceptance",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-10",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "LOCAL_SOURCE_IMPLEMENTED_PENDING_FULL_CI",
+      "evidence": [
+        "report-schedules.js",
+        "server.js",
+        "Enterprise/portal/index.html",
+        "tests/report-schedules-local.test.mjs"
+      ],
+      "local_verification": "See MC-LOCAL-10-VALIDATION.md",
+      "limitations": [
+        "No external delivery or complete fleet report",
+        "Latest snapshot only; seven-day access expiry and asynchronous cleanup; owner policy approval pending",
+        "No live MySQL/Node 24/Express/browser/Windows acceptance",
+        "No acceptance promotion"
+      ]
+    },
+    {
+      "id": "MC-LOCAL-11",
+      "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+      "status": "INTEGRATED_LOCAL_COMPONENT_VERIFICATION_PASSED_FULL_ACCEPTANCE_BLOCKED",
+      "new_product_tasks": 2,
+      "evidence": [
+        "ticket-workflow.js",
+        "db.js",
+        "validation.js",
+        "database/migrations/025_ticket_description.sql",
+        "database/migrations/026_ticket_notes.sql",
+        "Enterprise/portal/index.html",
+        "tests/ticket-context-local.test.mjs",
+        "tests/ticket-context-browser.py",
+        "docs/product/MC-LOCAL-11-VALIDATION.md"
+      ],
+      "local_verification": "854 fresh component checks; see MC-LOCAL-11-VALIDATION.md and companion regression-evidence/mc11",
+      "limitations": [
+        "No full Node 24, Vitest, live MySQL, Express or full portal acceptance",
+        "No production signing, deployment or acceptance promotion",
+        "No note erasure/retention policy, assignment, atomic audit, complete status history or ABA-proof state revision",
+        "50–100 development task target not reached"
       ]
     }
-  ]
+  ],
+  "mc10_integrated_workspace": {
+    "status": "INTEGRATED_LOCAL_REGRESSION_PASSED_FULL_ACCEPTANCE_BLOCKED",
+    "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+    "verified_base_tree": "f42e371fa291be8a393db934899be48e58d96390",
+    "applied_files": 49,
+    "new_product_tasks": 0,
+    "node_checks_passed": 809,
+    "queue_checks_passed": 12,
+    "format_checks_passed": 4,
+    "node_version": "22.16.0",
+    "vitest_import_adapted_checks": 267,
+    "acceptance_promotions": 0,
+    "git_push": false,
+    "evidence": "docs/product/MC10-INTEGRATED-WORKSPACE.md"
+  },
+  "mc11_integrated_workspace": {
+    "status": "INTEGRATED_LOCAL_COMPONENT_VERIFICATION_PASSED_FULL_ACCEPTANCE_BLOCKED",
+    "base_commit": "bca2b9d864d77edca5216d29928b5d6d6cb85272",
+    "predecessor": "MC10-INTEGRATION",
+    "new_product_tasks": 2,
+    "development_deliverables": [
+      "Durable local ticket description (FE-23)",
+      "Durable technician notes (FE-23)"
+    ],
+    "migrations_added": [
+      "025_ticket_description.sql",
+      "026_ticket_notes.sql"
+    ],
+    "original_24_migrations_unchanged": true,
+    "node_checks_passed": 835,
+    "vitest_import_adapted_checks": 267,
+    "queue_checks_passed": 12,
+    "format_checks_passed": 4,
+    "browser_component_checks_passed": 3,
+    "total_checks_passed": 854,
+    "node_version": "22.16.0",
+    "acceptance_promotions": 0,
+    "git_push": false,
+    "evidence": "docs/product/MC-LOCAL-11-VALIDATION.md",
+    "blocked_by": [
+      "Node 24 and locked dependency access",
+      "Real MySQL 8 and Express acceptance",
+      "Full portal, Windows, signed MSI, LAN and deployment acceptance",
+      "DEC-001 through DEC-005"
+    ]
+  }
 }

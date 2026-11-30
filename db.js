@@ -1,4 +1,8 @@
 import mysql from 'mysql2/promise';
+import {FLEET_EVIDENCE_SQL} from './fleet-evidence.js';
+import {createTicketStore,createTestTicketQuery} from './ticket-workflow.js';
+import {SOFTWARE_INVENTORY_SQL} from './software-inventory.js';
+import {LICENSE_EVIDENCE_SQL} from './license-evidence.js';
 import Redis from 'ioredis';
 import fs from 'fs';
 import path from 'path';
@@ -129,6 +133,8 @@ async function connectDatabase() {
       user,
       password,
       database,
+      // DATETIME values are UTC; never reinterpret them in the host timezone.
+      timezone: 'Z',
       waitForConnections: true,
       connectionLimit: poolSize,
       queueLimit: 0,
@@ -284,7 +290,7 @@ export async function runDatabaseMigrations() {
       memAppliedMigrations.add('019');
       memAppliedMigrations.add('020');
     }
-    return { applied: [], skipped: ['001_init_schema.sql', '002_partitioning.sql', '003_rbac_and_audit.sql', '004_workspace_memberships.sql', '005_remediation_tenant_logs.sql', '006_notification_outbox.sql', '007_scrub_legacy_github_pat.sql', '008_scrub_legacy_ticket_keys.sql', '009_notification_destination_binding.sql', '010_events_tenant_device_identity.sql', '011_security_posture_provenance.sql', '012_measured_device_telemetry.sql', '013_events_idempotency.sql', '014_telemetry_batches.sql', '015_batch_receipt_retention_index.sql', '016_app_usage_snapshot.sql', '017_device_recovery_reviews.sql', '018_troubleshooting_incidents.sql', '019_troubleshooting_diagnostic_plans.sql', '020_troubleshooting_employee_bindings.sql', '021_installation_database_identity.sql', '022_troubleshooting_incident_reviews.sql', '023_troubleshooting_diagnostic_consent.sql', '024_troubleshooting_hazard_assessments.sql'], status: 'FALLBACK_MODE' };
+    return { applied: [], skipped: ['001_init_schema.sql', '002_partitioning.sql', '003_rbac_and_audit.sql', '004_workspace_memberships.sql', '005_remediation_tenant_logs.sql', '006_notification_outbox.sql', '007_scrub_legacy_github_pat.sql', '008_scrub_legacy_ticket_keys.sql', '009_notification_destination_binding.sql', '010_events_tenant_device_identity.sql', '011_security_posture_provenance.sql', '012_measured_device_telemetry.sql', '013_events_idempotency.sql', '014_telemetry_batches.sql', '015_batch_receipt_retention_index.sql', '016_app_usage_snapshot.sql', '017_device_recovery_reviews.sql', '018_troubleshooting_incidents.sql', '019_troubleshooting_diagnostic_plans.sql', '020_troubleshooting_employee_bindings.sql', '021_installation_database_identity.sql', '022_troubleshooting_incident_reviews.sql', '023_troubleshooting_diagnostic_consent.sql', '024_troubleshooting_hazard_assessments.sql', '025_ticket_description.sql', '026_ticket_notes.sql'], status: 'FALLBACK_MODE' };
   }
 
   return runDatabaseMigrationsOnPool(pool);
@@ -543,6 +549,7 @@ const memRevokedTokens = new Set();
 const memBootstrapTokens = new Set();
 const memAppliedMigrations = new Set();
 const memTickets = [];
+const memTicketNotes = [];
 const memSettings = new Map();
 
 let monotonicInsertId = Date.now() * 1000;
@@ -1860,7 +1867,7 @@ export async function ingestTelemetryBatchOnce(batch, credential = undefined) {
     }
 
     const safeColumns = new Set(['status','os_version','ip_address','cpu_usage',
-      'memory_usage','disk_free','disk_free_gb','telemetry_reported_at',
+      'memory_usage','disk_free','disk_free_gb','disk_total_gb','telemetry_reported_at',
       'bitlocker_status','antivirus_status','firewall_status','antivirus_name',
       'security_score','posture_reported_at']);
     const fields = [], values = [];
@@ -2265,6 +2272,51 @@ export async function syncDeviceProcesses(deviceId, processes) {
   // In-memory fallback tracking
   updateMemoryProcesses();
   return true;
+}
+
+// Tenant-scoped, latest historical collector evidence; no process inference.
+export async function getSoftwareInventoryRows(tenantId, limit, offset) {
+  if (typeof tenantId !== 'string' || !tenantId.trim() || tenantId.length > 36 ||
+      !Number.isSafeInteger(limit) || limit < 1 || limit > 501 ||
+      !Number.isSafeInteger(offset) || offset < 0 || offset > 1000000) {
+    throw Error('INVALID_SOFTWARE_INVENTORY_SCOPE');
+  }
+  if (!isMysqlConnected() || !pool?.query) {
+    if (process.env.NODE_ENV !== 'test') throw Error('SOFTWARE_INVENTORY_DATABASE_UNAVAILABLE');
+    const devices = await getDevices({tenant_id:tenantId});
+    return devices.slice(offset,offset+limit).map(d=>({device_id:String(d.id),tenant_id:d.tenant_id,hostname:d.hostname,agent_token_revoked:d.agent_token_revoked??0,event_id:null}));
+  }
+  const observedPool=pool;
+  const [rows]=await observedPool.query(SOFTWARE_INVENTORY_SQL,[tenantId,limit,offset]);
+  if(pool!==observedPool||!isMysqlConnected()||!Array.isArray(rows))throw Error('SOFTWARE_INVENTORY_UNCONFIRMED');
+  return rows;
+}
+
+// Historical license activation evidence; no secret or process inference.
+export async function getLicenseEvidenceRows(tenantId,limit,offset) {
+  if(typeof tenantId!=='string'||!tenantId.trim()||tenantId.length>36||!Number.isSafeInteger(limit)||limit<1||limit>501||!Number.isSafeInteger(offset)||offset<0||offset>1000000)throw Error('INVALID_LICENSE_SCOPE');
+  if(!isMysqlConnected()||!pool?.query){
+    if(process.env.NODE_ENV!=='test')throw Error('LICENSE_EVIDENCE_DATABASE_UNAVAILABLE');
+    const devices=await getDevices({tenant_id:tenantId});
+    return devices.slice(offset,offset+limit).map(d=>({device_id:String(d.id),tenant_id:d.tenant_id,hostname:d.hostname,agent_token_revoked:d.agent_token_revoked??0,event_id:null}));
+  }
+  const observedPool=pool;
+  const [rows]=await observedPool.query(LICENSE_EVIDENCE_SQL,[tenantId,limit,offset]);
+  if(pool!==observedPool||!isMysqlConnected()||!Array.isArray(rows))throw Error('LICENSE_EVIDENCE_UNCONFIRMED');
+  return rows;
+}
+
+// Page of tenant-scoped historical collector reports. Never serve a deployed memory fallback.
+export async function getFleetEvidenceRows(tenant,limit,offset) {
+  if(typeof tenant!=='string'||!tenant.trim()||tenant.length>36||!Number.isSafeInteger(limit)||limit<1||limit>51||!Number.isSafeInteger(offset)||offset<0||offset>1000000)throw Error('INVALID_FLEET_SCOPE');
+  if(!isMysqlConnected()||!pool?.query){
+    if(process.env.NODE_ENV!=='test')throw Error('FLEET_DATABASE_UNAVAILABLE');
+    return (await getDevices({tenant_id:tenant})).slice(offset,offset+limit).map(d=>({device_id:String(d.id),tenant_id:d.tenant_id,hostname:d.hostname,last_seen_at:d.last_seen_at??null,agent_token_revoked:d.agent_token_revoked??0}));
+  }
+  const observed=pool;
+  const [rows]=await observed.query(FLEET_EVIDENCE_SQL,[tenant,limit,offset]);
+  if(observed!==pool||!isMysqlConnected()||!Array.isArray(rows))throw Error('FLEET_UNCONFIRMED');
+  return rows;
 }
 
 export async function getDeviceProcesses(deviceId) {
@@ -3200,6 +3252,24 @@ export async function markBootstrapTokenUsed(token, tokenHash, hostname, tenantI
 }
 
 // ---------------- TICKETS ----------------
+// New local helpdesk API uses a single observed pool and fails closed on rotation.
+function localTicketStore(){
+  if(process.env.NODE_ENV==='test'&&!isMysqlConnected())return createTicketStore(createTestTicketQuery(memTickets,memTicketNotes));
+  const observed=pool;
+  return createTicketStore(async(sql,args)=>{
+    if(databaseStopping||!isMysqlConnected()||!observed?.query||pool!==observed)throw Error('TICKET_DATABASE_UNCONFIRMED');
+    const [result]=await observed.query(sql,args);
+    if(databaseStopping||!isMysqlConnected()||pool!==observed)throw Error('TICKET_DATABASE_UNCONFIRMED');
+    return result;
+  });
+}
+export async function getLocalTicketPage(tenant,page){return localTicketStore().page(tenant,page)}
+export async function getLocalTicket(tenant,id){return localTicketStore().detail(tenant,id)}
+export async function getLocalTicketNotes(tenant,id,page){return localTicketStore().notes(tenant,id,page)}
+export async function addLocalTicketNote(tenant,id,actor,input){return localTicketStore().addNote(tenant,id,actor,input)}
+export async function createLocalTicket(tenant,input,project){return localTicketStore().create(tenant,input,project)}
+export async function changeLocalTicketStatus(tenant,id,input){return localTicketStore().transition(tenant,id,input)}
+
 export async function getTickets(tenantId = null) {
   const rows = tenantId
     ? await executeQuery('SELECT * FROM tickets WHERE tenant_id = ? ORDER BY created_at DESC', [tenantId])

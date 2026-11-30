@@ -819,8 +819,10 @@ describe('Server & API Integration Test Suite', () => {
           action_type: 'clean_temp_files',
           hostname: agentHostname
         });
-      expect(trigRes.status).toBe(200);
-      expect(trigRes.body.ok).toBe(true);
+      expect(trigRes.status).toBe(503);
+      expect(trigRes.body.error).toBe('REMEDIATION_EXECUTOR_NOT_IMPLEMENTED');
+      expect(trigRes.body.queued).toBe(false);
+      expect(trigRes.body.repair_verified).toBe(false);
 
       const foreignOrMissing = await request(app)
         .post('/api/v1/remediation/trigger')

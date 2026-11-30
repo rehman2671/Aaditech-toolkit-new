@@ -16,13 +16,13 @@ async function renderAudit(cloud, tickets = []) {
   const stats = { innerHTML: '' };
   const api = async (url) => {
     if (url === '/api/tickets/config') return { system: 'none', url: '', project: '' };
-    if (url === '/api/tickets/list') return tickets;
+    if (url.startsWith('/api/tickets/list?')) return {items:tickets,pagination:{total:tickets.length,has_more:false}};
     if (url === '/api/compliance/cloud-audit') return cloud;
     throw new Error('Unexpected API route: ' + url);
   };
   const context = vm.createContext({
     app, api, document: { getElementById: id => id === 'statcards' ? stats : null },
-    Date, Math
+    Date, Math, URLSearchParams, window:{user:{role:'MONITORING'}}
   });
   vm.runInContext([escapeDeclaration, iconDeclaration, statCards, definition].join('\n'), context,
     { timeout: 1000 });

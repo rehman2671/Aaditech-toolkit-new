@@ -37,7 +37,7 @@ foreach ($s in $smart) {
         $failures += [pscustomobject]@{
             Disk       = $s.InstanceName
             Reason     = $s.Reason
-            Prediction = $s.PredictionFailure
+            Prediction = $s.PredictFailure
         }
     }
 }

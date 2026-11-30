@@ -95,7 +95,7 @@ export function analyzeMeasuredTelemetry(history, device, now = Date.now()) {
     ...result, status: remaining === null ? 'NO_DEPLETION_TREND' : 'ANALYZED',
     daily_growth_gb: rate > 0 ? -Number(rate.toFixed(3)) : 0,
     projected_days_until_full: remaining, anomaly_score: score,
-    health_rating: score === null ? 'Unrated' : score > 60 ? 'Critical' : score > 30 ? 'Warning' : 'Optimal',
+    health_rating: score === null ? 'Unrated' : score >= 60 ? 'Critical' : score >= 30 ? 'Warning' : 'Optimal',
     recommended_action: remaining !== null && remaining < 14 ?
       'Investigate measured disk depletion' :
       ram !== null && ram > 85 ? 'Investigate measured memory pressure' :

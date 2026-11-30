@@ -1,52 +1,32 @@
-# Get-LicenseInfo.ps1 - license / product key collector (kind: licenses)
-# Enterprise/agent/collectors/ - sensitive: only exposes the LAST 5 of each key
-# and never full keys. Default disabled in the feature manifest.
-
+# Opt-in read-only SPP activation observations, not entitlement attestation.
+# Do not retrieve, decode, store or transmit product keys (including suffixes).
 [CmdletBinding()]
-$ErrorActionPreference = 'SilentlyContinue'
-
-function ConvertFrom-DigitalProductId {
-    param([byte[]]$Bytes)
-    if (-not $Bytes -or $Bytes.Length -lt 68) { return $null }
-    $map = 'BCDFGHJKMPQRTVWXY2346789'
-    $key = ''
-    $offset = 24
-    $len = [int]$Bytes[66]
-    $last = 0
-    for ($i = 28; $i -le 66; $i++) {
-        $c = 0
-        for ($j = 24; $j -ge 0; $j--) {
-            $c = $c * 256 -bxor $Bytes[$offset + $j]
-            $Bytes[$offset + $j] = [byte]([math]::Floor($c / 24))
-            $c = $c % 24
+param()
+$ErrorActionPreference = 'Stop'
+function Get-SppActivationObservation {
+    param([string]$ApplicationId)
+    $unknown = @{ query_status = 'UNAVAILABLE'; product_count = $null; status_counts = $null }
+    try {
+        # The server receives only aggregate counts. The installed-key predicate
+        # excludes uninstalled SKU placeholders; the projection returns status only.
+        $query = "SELECT LicenseStatus FROM SoftwareLicensingProduct WHERE ApplicationID = '$ApplicationId' AND PartialProductKey IS NOT NULL"
+        $rows = @(Get-CimInstance -Namespace 'root/cimv2' -Query $query -ErrorAction Stop)
+        if ($rows.Count -gt 1000) { return $unknown }
+        $counts = [int[]]@(0,0,0,0,0,0,0)
+        foreach ($row in $rows) {
+            $status = $row.LicenseStatus
+            if ($null -eq $status -or ($status -isnot [uint32] -and $status -isnot [int]) -or $status -lt 0 -or $status -gt 6) { return $unknown }
+            $counts[[int]$status]++
         }
-        $key = $map[$c] + $key
-    }
-    return $key
+        return @{ query_status = 'OK'; product_count = $rows.Count; status_counts = @($counts) }
+    } catch { return $unknown }
 }
-
-$winKey = $null
-$digital = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue).DigitalProductId
-if ($digital) {
-    $full = ConvertFrom-DigitalProductId -Bytes $digital
-    if ($full) { $winKey = $full.Substring($full.Length - 5) }
-}
-
-$officeKeys = @()
-Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Office\16.0\Common\Licensing\License*' -ErrorAction SilentlyContinue |
-    ForEach-Object {
-        foreach ($p in $_.PSObject.Properties) {
-            if ($p.Value -is [string] -and $p.Value -match '[BCDFGHJKMPQRTVWXY2346789]{5,}-') {
-                $m = [regex]::Matches($p.Value, '[BCDFGHJKMPQRTVWXY2346789]{5}')
-                if ($m.Count -ge 4) {
-                    $officeKeys += $m[$m.Count - 1].Value
-                }
-            }
-        }
-    }
-
-[pscustomobject]@{
-    windows_key_last5   = $winKey
-    office_keys_last5   = @($officeKeys | Select-Object -Unique)
-    note                = 'Partial keys only - full product keys are never transmitted.'
-} | ConvertTo-Json -Compress -Depth 3
+# Office SPP covers matching locally installed products only, not every Office
+# SKU, subscription or Microsoft 365 entitlement. Existing opt-in/elevation
+# manifest policy remains unchanged; no new elevated worker path is introduced.
+[ordered]@{
+    schema_version = 1
+    source = 'WINDOWS_SPP'
+    windows = Get-SppActivationObservation -ApplicationId '55c92734-d682-4d71-983e-d6ec3f16059f'
+    office = Get-SppActivationObservation -ApplicationId '0ff1ce15-a989-479d-af46-f275c6370663'
+} | ConvertTo-Json -Compress -Depth 5

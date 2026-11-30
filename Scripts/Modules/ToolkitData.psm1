@@ -74,9 +74,20 @@ function Invoke-SQLite {
     $parent = Split-Path $db -Parent
     if ($parent -and -not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
 
-    $args = if ($AsJson) { @('-json', $db, $Query) } else { @($db, $Query) }
-    $output = & sqlite3 @args 2>&1
-    if ($LASTEXITCODE -ne 0) { throw "sqlite3 error: $($output -join ' ')" }
+    # SQL travels on UTF-8 stdin, never through Windows native argv quoting.
+    $args = if ($AsJson) { @('-batch', '-bail', '-json', $db) } else { @('-batch', '-bail', $db) }
+    $previousOutputEncoding = $OutputEncoding
+    $previousConsoleEncoding = [Console]::OutputEncoding
+    try {
+        $OutputEncoding = [Text.UTF8Encoding]::new($false)
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        $output = $Query | & sqlite3 @args 2>&1
+        $sqliteExit = $LASTEXITCODE
+    } finally {
+        $OutputEncoding = $previousOutputEncoding
+        [Console]::OutputEncoding = $previousConsoleEncoding
+    }
+    if ($sqliteExit -ne 0) { throw "sqlite3 error: $($output -join ' ')" }
     if ($AsJson) { return ($output -join "`n") }   # coalesce lines into one JSON doc
     return $output
 }

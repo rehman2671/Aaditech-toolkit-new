@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+const base='http://127.0.0.1:3000'; const out=[];
+async function call(path,options={}) {const r=await fetch(base+path,options);let b;try{b=await r.json()}catch{b=null} return {r,b};}
+for(const path of ['/healthz','/api/setup/status','/api/v1/devices','/api/v1/users','/api/v1/audit/logs','/api/v1/workspaces','/api/v1/settings/retention']) {const {r,b}=await call(path);out.push({check:'unauthenticated',path,status:r.status,...(path==='/healthz'||path==='/api/setup/status'?{body:b}:{})});}
+for(const [username,password] of [['admin','Admin123!'],['ops_lead','Operator123!'],['sec_monitor','Monitor123!']]) {const {r,b}=await call('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});out.push({check:'shipped credential rejection',username,status:r.status,error:b?.error});if(r.status===200){for(const path of ['/api/v1/auth/me','/api/v1/devices','/api/v1/workspaces','/api/v1/users','/api/v1/settings/retention']){const q=await call(path,{headers:{Authorization:`Bearer ${b.token}`}});out.push({check:'role access',username,path,status:q.r.status});}}}
+fs.writeFileSync('../regression-evidence/post-setup-api.json',JSON.stringify(out,null,2)); console.log(JSON.stringify(out,null,2));

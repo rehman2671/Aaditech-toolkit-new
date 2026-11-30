@@ -250,8 +250,8 @@ export const createGroupSchema = z.object({
 
 export const updateGroupSchema = z.object({
   name: z.string().min(1).optional(),
-  description: z.string().optional()
-});
+  description: z.string().max(4000).optional()
+}).strict();
 
 export const createPolicySchema = z.object({
   name: z.string().min(1, "Policy name is required"),
@@ -369,5 +369,5 @@ export const createTicketSchema = z.object({
   title: z.string().min(1, "Ticket title is required"),
   agent: z.string().optional(),
   severity: z.string().optional(),
-  description: z.string().optional()
-});
+  description: z.string().max(4000).optional()
+}).strict();

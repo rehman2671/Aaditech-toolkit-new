@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IT-Toolkit Enterprise</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2338bdf8' d='M16 2l12 5v9c0 7-5 12-12 14-7-2-12-7-12-14V7z'/%3E%3Cpath fill='%230b1220' d='M16 7l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9v-5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/operations-overview.css">
 <style>
   :root {
     --bg:#0b1220; --bg-2:#0f172a; --panel:#151e31; --panel-2:#1c2942; --line:#223049; --line-2:#31425f;
@@ -150,6 +151,8 @@
     .topbar .page-desc p { display:none; }
   }
 </style>
+<link rel="stylesheet" href="/console-design.css">
+<link rel="stylesheet" href="/operations-center.css">
 </head>
 <body class="auth">
 
@@ -201,30 +204,39 @@
         <div class="b-sub">Fleet operations</div>
       </div>
     </div>
-    <nav>
-      <div class="nav-label">Operations</div>
+    <nav aria-label="Main navigation">
+      <div class="nav-label">Monitor</div>
       <button data-view="dashboard" class="active" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#ic-dashboard"/></svg>Dashboard</button>
-      <button data-view="agents"><svg class="ic" aria-hidden="true"><use href="#ic-devices"/></svg>Agents</button>
-      <button data-view="fleet"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>Fleet</button>
-      <button data-view="analytics"><svg class="ic" aria-hidden="true"><use href="#ic-zap"/></svg>Predictive & Auto-Healing</button>
-      <button data-view="events"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg>Events</button>
-      <button data-view="commands"><svg class="ic" aria-hidden="true"><use href="#ic-terminal"/></svg>Commands</button>
-      <button data-view="alerts"><svg class="ic" aria-hidden="true"><use href="#ic-bell"/></svg>Alerts <span id="alertBadge" class="alert-badge" style="display:none"></span></button>
-      <button data-view="software"><svg class="ic" aria-hidden="true"><use href="#ic-app-window"/></svg>Software</button>
-      <button data-view="integrations"><svg class="ic" aria-hidden="true"><use href="#ic-briefcase"/></svg>Tickets & Cloud Audit</button>
-      <div class="nav-label">Security & Audit</div>
-      <button data-view="patches"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>Patch & Security</button>
-      <button data-view="audit"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>Audit Logs</button>
-      <button data-view="msi"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>MSI Subsystem</button>
-      <div class="nav-label">Administration</div>
-      <button data-view="groups"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>Groups & Policies</button>
-      <button data-view="features"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg>Features</button>
-      <button data-view="retention"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg>Retention & Webhooks</button>
-      <button data-view="users"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>Users</button>
-      <div class="nav-label">Deployment</div>
-      <button data-view="reports"><svg class="ic" aria-hidden="true"><use href="#ic-file-text"/></svg>Reports</button>
-      <button data-view="agent"><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>Agent Setup</button>
-      <button data-view="deploy"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>Deploy Guide</button>
+<button data-view="monitors"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg>Availability checks</button>
+<button data-view="incidents"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg>Incidents</button>
+<button data-view="copilot"><svg class="ic" aria-hidden="true"><use href="#ic-zap"/></svg>AI assistant</button>
+<button data-view="agents"><svg class="ic" aria-hidden="true"><use href="#ic-devices"/></svg>Devices</button>
+<button data-view="fleet"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>Hardware health</button>
+<button data-view="software"><svg class="ic" aria-hidden="true"><use href="#ic-app-window"/></svg>Software</button>
+<button data-view="alerts"><svg class="ic" aria-hidden="true"><use href="#ic-bell"/></svg>Alerts <span id="alertBadge" class="alert-badge" style="display:none"></span></button>
+      <details class="nav-section" open><summary>Investigate & act</summary>
+      <button data-view="analytics"><svg class="ic" aria-hidden="true"><use href="#ic-zap"/></svg>Capacity planning</button>
+<button data-view="repairs"><svg class="ic" aria-hidden="true"><use href="#ic-zap"/></svg>Automation & repair</button>
+<button data-view="resources"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>Infrastructure fleet</button>
+<button data-view="topology"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>Relationships</button>
+<button data-view="deployments"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>Software deployment</button>
+<button data-view="packages"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>Software policy</button>
+<button data-view="connectors"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg>Integrations</button>
+<button data-view="integrations"><svg class="ic" aria-hidden="true"><use href="#ic-briefcase"/></svg>Issues & tickets</button>
+<button data-view="commands"><svg class="ic" aria-hidden="true"><use href="#ic-terminal"/></svg>Commands</button>
+<button data-view="events"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg>Events</button></details>
+      <details class="nav-section"><summary>Manage workspace</summary>
+      <button data-view="patches"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>Security & software policy</button>
+<button data-view="groups"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>Groups & Policies</button>
+<button data-view="features"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg>Data collection</button>
+<button data-view="reports"><svg class="ic" aria-hidden="true"><use href="#ic-file-text"/></svg>Reports</button>
+<button data-view="users"><svg class="ic" aria-hidden="true"><use href="#ic-users"/></svg>Users</button>
+<button data-view="audit"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>Audit Logs</button></details>
+      <details class="nav-section"><summary>Setup & settings</summary>
+      <button data-view="agent"><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>Connect a device</button>
+<button data-view="msi"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>Installer packages</button>
+<button data-view="retention"><svg class="ic" aria-hidden="true"><use href="#ic-sliders"/></svg>Retention & notifications</button>
+<button data-view="deploy"><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg>Deployment guide</button></details>
     </nav>
     <div class="side-foot">
       <div id="workspacePicker" style="display:none; margin-bottom:12px">
@@ -268,6 +280,9 @@
   </div>
 </div>
 
+<script src="/software-policy-ui.js"></script>
+<script src="/software-deployment-ui.js"></script>
+<script src="/operations-center.js"></script>
 <script>
 const app = document.getElementById('app');
 let view = 'dashboard';
@@ -296,10 +311,19 @@ function statCardsEl(cards) {
 }
 
 const VIEW_META = {
-  dashboard: ['Dashboard', 'Fleet health, open alerts and recent activity', 'dashboard'],
-  agents: ['Agents', 'Registered agents and check-in status', 'devices'],
-  fleet: ['Fleet', 'Cross-fleet disk, battery, update and health posture', 'layers'],
-  analytics: ['Predictive & Auto-Healing', 'AI-driven disk exhaustion trends, anomaly detection and self-healing playbooks', 'zap'],
+  dashboard: ['NOC overview', 'Live device evidence, alerts and investigation priorities', 'dashboard'],
+  monitors: ['Availability checks', 'Scheduled HTTP measurements and recovery observations', 'activity'],
+  incidents: ['Incidents', 'Assignment, investigation, timeline and resolution', 'bell'],
+  copilot: ['Infrastructure assistant', 'Workspace evidence and read-only investigation', 'terminal'],
+  resources: ['Infrastructure fleet', 'Enrolled hosts and attributed infrastructure observations', 'layers'],
+  topology: ['Infrastructure relationships', 'Explicit parent relationships and their evidence source', 'layers'],
+  repairs: ['Automation & repair', 'Measured health trends and approved repair policies', 'zap'],
+  deployments: ['Software deployment', 'Approved MSI jobs, local Administrator execution and endpoint receipts', 'package'],
+  packages: ['Software policy', 'Allowlist rules and reported inventory comparison', 'package'],
+  connectors: ['Integration readiness', 'Collector configuration and connection coverage', 'sliders'],
+  agents: ['Devices', 'Registered devices and connection status', 'devices'],
+  fleet: ['Hardware health', 'Hardware, disk, battery and system observations', 'layers'],
+  analytics: ['Capacity planning', 'Measured CPU, RAM and disk forecasts with breach estimates', 'activity'],
   events: ['Events', 'Sanitized telemetry captured from agents', 'activity'],
   commands: ['Commands', 'Issue approved wake / allowlisted scripts; reboot requires a separate consent workflow', 'terminal'],
   alerts: ['Alerts', 'Open, acknowledged and resolved alerts · delivery channels', 'bell'],
@@ -310,7 +334,7 @@ const VIEW_META = {
   msi: ['MSI Package Requests', 'Record package requests and inspect artifacts; signed installer builds require separate approval', 'package'],
   groups: ['Groups & Policies', 'Organize endpoints into groups and manage collection/auto-update policies', 'users'],
   retention: ['Data Retention & Webhooks', 'Configure time-series retention windows and Slack/Teams notification channels', 'sliders'],
-  reports: ['Reports', 'Fleet and per-agent CSV / JSON export', 'file-text'],
+  reports: ['Reports', 'Workspace evidence reports and on-demand CSV / Excel / PDF export', 'file-text'],
   features: ['Features', 'Enable, disable and configure collector modules', 'sliders'],
   users: ['Users', 'Team accounts, roles and companies / tenants', 'users'],
   agent: ['Agent Setup', 'Company bundle, MSI build and rollout target', 'download'],
@@ -327,6 +351,7 @@ function updatePageHeader(v) {
 
 function gotoView(v) {
   view = v;
+  document.querySelectorAll('nav details').forEach(group => { if (group.querySelector('[data-view="'+v+'"]')) group.open = true; });
   document.querySelectorAll('nav button').forEach(x => {
     const on = x.dataset.view === v;
     x.classList.toggle('active', on);
@@ -340,6 +365,9 @@ function gotoView(v) {
 function toggleSidebar() { document.getElementById('header').classList.toggle('open'); }
 
 function pruneNavGroups() {
+  document.querySelectorAll('nav details').forEach(group => {
+    group.hidden = !Array.from(group.querySelectorAll('button')).some(button => button.style.display !== 'none');
+  });
   document.querySelectorAll('nav .nav-label').forEach(l => {
     let g = l.nextElementSibling, any = false;
     while (g && !(g.classList && g.classList.contains('nav-label'))) {
@@ -386,6 +414,7 @@ async function api(path, opts = {}) {
 }
 
 function applyBranding(b) {
+  b = { ...b, ...b?.branding, company: b?.company_name || b?.company?.name || (typeof b?.company === 'string' ? b.company : '') };
   if (b && b.color) document.documentElement.style.setProperty('--accent', b.color);
   const c = document.getElementById('company');
   c.textContent = b && b.logo_text ? b.logo_text : (b && b.company) || 'IT-Toolkit';
@@ -676,7 +705,7 @@ function renderSecretBackup(secret) {
       <p class="muted">This key encrypts stored secrets (SMTP password, GitHub token) and signs login sessions.
       It is shown <b>only once</b>. Download it now — you'll need it to restore this server from a backup.
       Treat it like a password: anyone with it can decrypt your stored secrets.</p>
-      <div style="margin:14px 0;padding:10px;background:#0a101f;border:1px solid var(--line-2);border-radius:8px;font-family:monospace;word-break:break-all;font-size:13px">${esc(secret)}</div>
+      <div style="margin:14px 0;padding:10px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:8px;font-family:monospace;word-break:break-all;font-size:13px">${esc(secret)}</div>
       <div class="row" style="align-items:flex-end;gap:10px">
         <a class="action" style="flex:1;text-align:center" href="${url}" download="itk-session-secret.txt">Download key file</a>
         <button class="action" style="flex:1" onclick="copySecret('${esc(secret)}', this)">Copy</button>
@@ -696,16 +725,11 @@ function renderLogin() {
     <div class="center card" style="max-width:440px">
       <h2>Enterprise Sign In</h2>
       <p class="muted">Access your Aaditech Endpoint Management Console.</p>
-      <label>Username or Email</label><input id="login_user" placeholder="admin" autofocus />
-      <label>Password</label><input id="login_pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+      <label for="login_user">Username or Email</label><input id="login_user" autocomplete="username" autofocus />
+      <label for="login_pass">Password</label><input id="login_pass" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" />
       <div class="error" id="login_err" style="margin-top:8px"></div>
       <div style="margin-top:18px"><button class="action" style="width:100%" onclick="doLogin()">Sign in</button></div>
-      <div style="margin-top:20px;padding:12px;background:#0f172a;border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--muted)">
-        <div style="font-weight:600;color:var(--text);margin-bottom:6px">Default Seeded Credentials:</div>
-        <div>• <b>admin</b> / <code>Admin123!</code> (Super Admin)</div>
-        <div>• <b>ops_lead</b> / <code>Operator123!</code> (Operator)</div>
-        <div>• <b>sec_monitor</b> / <code>Monitor123!</code> (Auditor / Viewer)</div>
-      </div>
+      <p class="muted" style="margin-top:20px">Use the workspace account configured by your administrator.</p>
     </div>`;
 }
 
@@ -749,6 +773,8 @@ async function logout() {
     });
   } catch (e) {}
   localStorage.removeItem('auth_token');
+  window.user = null;
+  window.Ops?.invalidate();
   startAuthFlow();
 }
 
@@ -763,8 +789,10 @@ function startAuthFlow() {
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => gotoView(b.dataset.view)));
 
 async function render() {
+  window.Ops?.invalidate();
   statCardsEl([]);
   updatePageHeader(view);
+  if (window.Ops?.has(view)) return window.Ops.render(view);
   if (view === 'dashboard') return renderDashboard();
   if (view === 'agents') return renderAgents();
   if (view === 'fleet') return renderFleet();
@@ -798,7 +826,7 @@ function toggleLivePulse() {
     if (txt) txt.textContent = 'Live Pulse (Off)';
     if (btn) btn.classList.remove('active');
   } else {
-    livePulseInterval = setInterval(() => { render(); }, 10000);
+    livePulseInterval = setInterval(() => { if(document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select')||view==='copilot')return; render(); }, 10000);
     if (txt) txt.textContent = '● Live Pulse (10s)';
     if (btn) btn.classList.add('active');
   }
@@ -858,96 +886,72 @@ async function exportDailyBrief() {
   URL.revokeObjectURL(url);
 }
 
-async function renderDashboard() {
-  const [agents, alerts, events] = await Promise.all([
-    api('/api/agents'),
-    api('/api/alerts?status=open&limit=8'),
-    api('/api/events?limit=12'),
-  ]);
-  const list = agents || [];
-  const now = Date.now();
-  const online = list.filter(x => hasRecentAgentCheckin(x, now)).length;
-  const offline = list.length - online;
-  const healthScore = list.length ? Math.max(0, 100 - (offline * 15) - ((alerts || []).length * 8)) : null;
-
-  statCardsEl([
-    { icon: 'shield', label: 'Fleet operational estimate', value: healthScore === null ? 'N/A' : `${healthScore}/100`,
-      tone: healthScore === null ? 'info' : healthScore >= 85 ? 'good' : healthScore >= 70 ? 'warn' : 'bad',
-      sub: 'Heuristic only: offline agents and open alerts, not a security compliance measurement' },
-    { icon: 'devices', label: 'Total agents', value: list.length, tone: 'accent', sub: offline ? offline + ' offline' : 'all checked in' },
-    { icon: 'activity', label: 'Online now', value: online, tone: 'good' },
-    { icon: 'bell', label: 'Open alerts', value: (alerts || []).length, tone: (alerts || []).length ? 'bad' : 'good', sub: 'open · to resolve' },
-  ]);
-
-  const role = (window.user?.role || '').toUpperCase();
-  const isAdmin = role === 'SUPER_ADMIN' || role === 'ADMIN';
-  const canOps = isAdmin || role === 'OPERATOR' || role === 'OPERATION';
-
-  const links = [
-    ['agents', 'Agents', 'devices'],
-    ['fleet', 'Fleet', 'layers'],
-    ['alerts', 'Alerts', 'bell'],
-  ];
-  if (canOps) links.push(['commands', 'Commands', 'terminal']);
-  if (canOps) links.push(['analytics', 'Predictive Healing', 'zap']);
-  if (isAdmin) links.push(['users', 'Users', 'users']);
-  if (canOps) links.push(['agent', 'Agent Setup', 'download']);
-
-  app.innerHTML = `
-    <div class="card" style="margin-bottom:16px;background:linear-gradient(135deg, rgba(56,189,248,0.06), rgba(52,211,153,0.04));border-color:var(--line-2)">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px">
-        <div>
-          <h3 style="margin:0 0 4px 0">${ic('shield')} Daily Fleet Readiness Brief & Scorecard</h3>
-          <p class="muted" style="margin:0">System Integrity: <strong style="color:${healthScore >= 85 ? 'var(--good)' : 'var(--warn)'}">${healthScore}% Operational</strong> · ${online}/${list.length} endpoints active · Zero unhandled critical incidents</p>
-        </div>
-        <div class="row" style="gap:8px">
-          <button class="action" onclick="exportDailyBrief()">${ic('file-text')} Export Morning Brief (.txt)</button>
-          <button class="ghost" onclick="gotoView('analytics')">${ic('zap')} Predictive Baselines</button>
-        </div>
-      </div>
-    </div>
-
-    ${canOps ? `
-    <div class="card" style="margin-bottom:16px">
-      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 style="margin:0">${ic('zap')} Instant Self-Healing Operations Runbooks</h3>
-        <span class="muted" style="font-size:12px">One-click fleet corrective routines</span>
-      </div>
-      <div class="row" style="flex-wrap:wrap;gap:8px">
-        <button class="ghost" onclick="triggerSelfHealing('', 'clean_temp_files')">${ic('hard-drive')} Reclaim Temp Disk Space</button>
-        <button class="ghost" onclick="triggerSelfHealing('', 'restart_spooler')">${ic('refresh')} Restart Print Spooler</button>
-        <button class="ghost" onclick="triggerSelfHealing('', 'reset_network')">${ic('activity')} Flush DNS & Reset Network</button>
-        <button class="ghost" onclick="triggerSelfHealing('', 'clear_bits')">${ic('sliders')} Reset Stuck BITS Queue</button>
-      </div>
-    </div>` : ''}
-
-    <div class="dash-grid">
-      <div class="card"><h3>Open alerts <span class="badge ${(alerts || []).length ? 'off' : 'on'}">${(alerts || []).length}</span></h3>
-        <table><thead><tr><th>Agent</th><th>Severity</th><th>Message</th><th></th></tr></thead>
-        <tbody>${(alerts || []).map(al => `<tr>
-          <td>${esc(al.hostname || '—')}</td>
-          <td>${sevBadge(al.severity)}</td>
-          <td style="white-space:normal">${esc(al.message)}</td>
-          <td><button class="action" onclick="ackAlert(${al.id})">Ack</button> <button class="ghost" onclick="resolveAlert(${al.id})">Resolve</button></td>
-        </tr>`).join('') || '<tr><td colspan="4" class="muted">No open alerts — all clear.</td></tr>'}</tbody></table>
-      </div>
-      <div class="card"><h3>Recent events</h3>
-        <table><thead><tr><th>Agent</th><th>Kind</th><th>Captured</th><th></th></tr></thead>
-        <tbody>${(events || []).map(e => `<tr>
-          <td>${esc(e.hostname)}</td>
-          <td>${esc(e.kind)}</td>
-          <td>${esc(new Date(e.captured_at).toLocaleString())}</td>
-          <td><button class="action" onclick="toggleJson(${e.id})">view</button></td>
-        </tr><tr id="json-${e.id}" style="display:none"><td colspan="4"><pre>${esc(JSON.stringify(e.payload, null, 2))}</pre></td></tr>`).join('') || '<tr><td colspan="4" class="muted">No events received yet.</td></tr>'}</tbody></table>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h3>Quick actions</h3>
-      <div class="quick-links">
-        ${links.map(l => `<button class="ghost" onclick="gotoView('${l[0]}')">${ic(l[2])}${esc(l[1])}</button>`).join('')}
-      </div>
-    </div>`;
+// Operational overview: measured values, explicit coverage, read-only device inspection.
+let overviewDevices = [], overviewAlerts = [], overviewEvents = [], overviewQuery = '', overviewFilter = 'all';
+let overviewRequest = 0;
+function overviewScope() { return String(window.user?.id || '') + ':' + String(window.user?.tenant_id || '') + ':' + localStorage.getItem('auth_token'); }
+function overviewFresh(a) {
+  const t = new Date(a.telemetry_reported_at).getTime();
+  return a.telemetry_status === 'AGENT_REPORTED' && Number.isFinite(t) && t <= Date.now() && Date.now()-t <= 15*60000;
 }
+function overviewMetric(a, field) { return overviewFresh(a) && a[field] != null ? esc(a[field]) : '<span class="muted">Not available</span>'; }
+function overviewState(a) {
+  if (!hasRecentAgentCheckin(a)) return 'offline';
+  if (!overviewFresh(a)) return 'missing';
+  return 'reporting';
+}
+async function renderDashboard() {
+  const sequence = ++overviewRequest, scope = overviewScope();
+  app.innerHTML = '<div class="card" role="status">Loading device health and activity…</div>';
+  // A failed section stays unknown; it must not become a healthy zero.
+  const results = await Promise.allSettled(['/api/agents','/api/alerts?status=open&limit=8','/api/events?limit=12'].map(p=>api(p)));
+  if(sequence !== overviewRequest || view !== 'dashboard' || scope !== overviewScope() || !window.user) return;
+  const values = results.map(r=>r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : null);
+  overviewDevices = values[0] || []; overviewAlerts = values[1] || []; overviewEvents = values[2] || [];
+  const online = overviewDevices.filter(a=>hasRecentAgentCheckin(a)).length;
+  const measured = overviewDevices.filter(overviewFresh).length;
+  statCardsEl([
+    {icon:'devices',label:'Registered devices',value:values[0] ? overviewDevices.length : 'Unavailable',tone:'info',sub:'Current workspace'},
+    {icon:'activity',label:'Recent check-ins',value:values[0] ? online : 'Unavailable',tone:'info',sub:'Within 10 minutes; not a health verdict'},
+    {icon:'cpu',label:'Fresh telemetry',value:values[0] ? measured : 'Unavailable',tone:'accent',sub:'Measured within 15 minutes'},
+    {icon:'bell',label:'Open alerts · preview',value:values[1] ? overviewAlerts.length : 'Unavailable',tone:overviewAlerts.length?'warn':'info',sub:'Up to 8 shown; open Alerts for more'}
+  ]);
+  app.innerHTML = `
+    <section class="ops-hero"><div><span class="ops-eyebrow">WORKSPACE OPERATIONS</span><h2>Your workspace at a glance.</h2><p>Device health, connection status and issues across your workspace.</p></div><button class="action" onclick="gotoView('agents')">Browse devices →</button></section>
+    <div class="ops-layout"><section class="card ops-device-card"><div class="ops-section-head"><div><h3>Device health overview</h3><p class="muted">Latest measured CPU, memory and disk space. Select a device to inspect it.</p></div><button class="ghost" onclick="gotoView('fleet')">Hardware details</button></div>
+      ${values[0] ? '' : '<p role="alert" class="ops-notice">Device data could not be loaded. Refresh to retry; no health conclusion is available.</p>'}
+      <div class="ops-toolbar"><input id="overview_search" type="search" aria-label="Search devices by hostname, IP or OS" placeholder="Search hostname, IP address or OS…" oninput="filterOverview(this.value)" value="${esc(overviewQuery)}"><select aria-label="Filter device reporting" onchange="overviewFilter=this.value;drawOverviewDevices()"><option value="all">All devices</option><option value="reporting">Fresh telemetry</option><option value="offline">No recent check-in</option><option value="missing">Telemetry missing / stale</option></select></div>
+      <p id="overview_count" class="muted" aria-live="polite"></p><div class="ops-table-wrap"><table><thead><tr><th>Device / OS</th><th>Connection</th><th>CPU</th><th>Memory</th><th>Disk free</th><th>Last check-in</th><th></th></tr></thead><tbody id="overview_devices"></tbody></table></div>
+      <div id="overview_detail" aria-live="polite"></div>
+    </section><aside class="ops-right">
+      <section class="card"><span class="ops-eyebrow">COLLECTION COVERAGE</span><h3>${values[0] ? measured+' / '+overviewDevices.length : 'Unavailable'} devices with fresh telemetry</h3><p class="muted">A recent check-in does not mean hardware and software inventory have been collected.</p><div class="ops-coverage"><span>System metrics</span><strong>${measured ? 'Reporting on '+measured+' devices' : 'No fresh reports'}</strong></div><div class="ops-coverage"><span>Hardware & software</span><button class="ghost" onclick="gotoView('fleet')">Review evidence →</button></div><button class="ghost" onclick="gotoView('software')">Open software inventory</button></section>
+      <section class="card"><span class="ops-eyebrow">NEXT STEPS</span><h3>Investigate, then act</h3><div class="ops-task"><strong>1. Check missing information</strong><p class="muted">Confirm collector configuration and the last device report.</p><button class="ghost" onclick="gotoView('features')">Collection settings</button></div><div class="ops-task"><strong>2. Review issues & trends</strong><p class="muted">Inspect alerts and measured disk trends before choosing a repair.</p><button class="ghost" onclick="gotoView('analytics')">Open health trends</button></div><a href="/troubleshooting.html">Troubleshooting workspace →</a></section>
+    </aside></div>
+    <div class="dash-grid"><section class="card"><div class="ops-section-head"><h3>Issues requiring review</h3><button class="ghost" onclick="gotoView('alerts')">All alerts →</button></div>${values[1] ? overviewAlerts.map(a=>`<div class="ops-activity">${sevBadge(a.severity)}<strong>${esc(a.hostname || 'Workspace')}</strong><p>${esc(a.message)}</p></div>`).join('') || '<p class="muted">No open alerts returned. This does not establish that every device is healthy.</p>' : '<p role="alert">Alerts unavailable. Refresh to retry.</p>'}</section>
+    <section class="card"><div class="ops-section-head"><h3>Recent device activity</h3><button class="ghost" onclick="gotoView('events')">All events →</button></div>${values[2] ? overviewEvents.slice(0,5).map(e=>`<div class="ops-activity"><strong>${esc(e.hostname)}</strong><span class="muted"> ${esc(e.kind)} · ${esc(new Date(e.captured_at).toLocaleString())}</span></div>`).join('') || '<p class="muted">No events returned. Core telemetry can arrive without separate event records.</p>' : '<p role="alert">Events unavailable. Refresh to retry.</p>'}</section></div>
+    <section class="card ops-capabilities"><h3>Software management & repair</h3><p class="muted">Review installed applications and approved software policies. Remote installation, uninstallation and automatic repair still require completed execution and result verification workflows.</p><div class="row"><button class="ghost" onclick="gotoView('software')">Installed applications</button><button class="ghost" onclick="gotoView('patches')">Approved software policy</button><button class="ghost" onclick="gotoView('commands')">Command history & controls</button><button class="ghost" onclick="gotoView('reports')">Reports & exports</button></div></section>`;
+  document.querySelector('.ops-toolbar select').value = overviewFilter;
+  drawOverviewDevices();
+}
+function filterOverview(value) { overviewQuery=value; drawOverviewDevices(); }
+function drawOverviewDevices() {
+  const target=document.getElementById('overview_devices'); if(!target)return;
+  const q=overviewQuery.trim().toLowerCase();
+  const rows=overviewDevices.map((a,index)=>({a,index})).filter(({a})=>(!q || [a.hostname,a.ip,a.os].some(v=>String(v||'').toLowerCase().includes(q))) && (overviewFilter==='all'||overviewState(a)===overviewFilter));
+  document.getElementById('overview_count').textContent=rows.length+' of '+overviewDevices.length+' loaded devices shown';
+  target.innerHTML=rows.map(({a,index})=>`<tr><td><strong>${esc(a.hostname)}</strong><small class="ops-sub">${esc(a.os || 'OS not reported')}</small><small class="ops-sub">${esc(a.ip || 'IP not reported')}</small></td><td><span class="ops-status ${hasRecentAgentCheckin(a)?'ops-connected':''}">${hasRecentAgentCheckin(a)?'Recent check-in':'No recent check-in'}</span><small class="ops-sub">${overviewFresh(a)?'Fresh telemetry':'Telemetry missing / stale'}</small></td><td>${overviewMetric(a,'cpu_usage')}</td><td>${overviewMetric(a,'memory_usage')}</td><td>${overviewMetric(a,'disk_free')}</td><td>${esc(lastCheckinLabel(a))}</td><td><button class="ghost" onclick="inspectOverviewDevice(${index})">Inspect</button></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No devices match these filters.</td></tr>';
+}
+function inspectOverviewDevice(index) {
+  const a=overviewDevices[index], target=document.getElementById('overview_detail'); if(!a||!target)return;
+  target.innerHTML=`<section class="ops-inspector"><div class="ops-section-head"><div><span class="ops-eyebrow">DEVICE INSPECTOR</span><h3>${esc(a.hostname)}</h3></div><button class="ghost" onclick="document.getElementById('overview_detail').replaceChildren()">Close details</button></div><dl class="ops-facts"><div><dt>Operating system</dt><dd>${esc(a.os || 'Not reported')}</dd></div><div><dt>Agent version</dt><dd>${esc(a.agent_version || 'Not reported')}</dd></div><div><dt>Device ID</dt><dd>${esc(a.id)}</dd></div><div><dt>Telemetry reported</dt><dd>${esc(a.telemetry_reported_at ? new Date(a.telemetry_reported_at).toLocaleString() : 'Not reported')}</dd></div></dl><p class="muted">${overviewFresh(a)?'Fresh system metrics are available.':'No fresh system metrics. Check agent connectivity and collection settings.'} Hardware, installed applications and disk diagnostics have separate collection evidence.</p><div class="row"><button class="ghost" onclick="gotoView('fleet')">Hardware & disk evidence</button><button class="ghost" onclick="overviewSoftware(${index})">Software inventory</button><a href="/device-observations.html?deviceId=${encodeURIComponent(a.id)}">Device observations →</a></div></section>`;
+  target.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function overviewSoftware(index) {
+  // Software search matches applications, not hostnames. Open inventory without a misleading host filter.
+  if(!overviewDevices[index])return;
+  gotoView('software');
+}
+
 
 // ---------------------------------------------------------------- fleet panels
 
@@ -960,97 +964,81 @@ function latestByHost(events) {
   return Object.values(m).map(x => x.e);
 }
 
+let fleetOffset = 0;
+const fleetPageSize = 25;
+function fleetObservation(o,body) {
+  if (!o || !o.data) return `<span class="muted">${esc(o?.status || 'NOT_REPORTED')}</span>`;
+  return `<div>${body(o.data)}</div><small class="muted">Historical receipt: ${esc(o.received_at || 'Unknown')} UTC</small>`;
+}
+function fleetValue(v,unit='') { return v == null ? 'Not reported' : esc(v)+esc(unit); }
+function fleetHardware(p) {
+  return `${fleetValue(p.manufacturer)} ${fleetValue(p.model)}<br>OS: ${fleetValue(p.os)} ${fleetValue(p.os_version)}<br>CPU: ${fleetValue(p.cpu)} (${fleetValue(p.cores)} cores, ${fleetValue(p.logical_cores)} threads)<br>RAM: ${fleetValue(p.ram_total_gb,' GB')}<br>GPU: ${fleetValue(p.gpu)}<br>BIOS: ${fleetValue(p.bios_version)}<br>Disks: ${p.disks?.map(d=>`${fleetValue(d.model)} — ${fleetValue(d.size_gb,' GB')}`).join('<br>')||'Not reported'}<br>Battery: ${fleetValue(p.battery?.charge_percent,'% charge')}; ${fleetValue(p.battery?.wear_percent,'% wear')}<br>${esc(p.coverage)}`;
+}
+function fleetDisk(p) {
+  return `${esc(p.smart_observation)}${p.smart_failure_count==null?'':': '+esc(p.smart_failure_count)}<br>${p.disks?.map(d=>`${fleetValue(d.name)}: ${fleetValue(d.health)} (${fleetValue(d.size_gb,' GB')})`).join('<br>')||'No disk measurements'}<br>${p.volumes?.map(v=>`${fleetValue(v.drive)}: ${fleetValue(v.free_gb,' GB free')} / ${fleetValue(v.size_gb,' GB')}`).join('<br>')||'No volume measurements'}`;
+}
+function fleetUpdates(p) {
+  return `Installed QFE evidence: ${esc(p.installed_state)}<br>${p.installed_kbs?.map(esc).join(', ')||'No KB identifiers reported'}<br>Pending local catalog observation: ${fleetValue(p.pending_count)}<br>${p.pending_kbs?.map(esc).join(', ')||'No KB identifiers reported'}<br>${esc(p.pending_state)}<br>Compliance not verified; installation not triggered`;
+}
+function fleetHealth(p) {
+  return `Uptime: ${fleetValue(p.uptime_hours,' h')}<br>CPU: ${fleetValue(p.cpu_percent,'%')}<br>RAM: ${fleetValue(p.memory_percent,'%')}<br>Temperature: ${fleetValue(p.temperature_celsius,' °C')}<br>Reboot: ${esc(p.reboot_observation)}<br>Stopped automatic services: ${fleetValue(p.stopped_automatic_services)}`;
+}
 async function renderFleet() {
-  const agents  = await api('/api/agents');
-  if (!agents) return;
-  const disks   = latestByHost(await api('/api/events?kind=diskhealth&limit=100'));
-  const hw      = latestByHost(await api('/api/events?kind=hardware&limit=100'));
-  const updates = latestByHost(await api('/api/events?kind=updatecompliance&limit=100'));
-  const health  = latestByHost(await api('/api/events?kind=health&limit=100'));
-
-  const isAdmin = window.user && window.user.role === 'admin';
-  const now = Date.now();
-  const offline = (agents || []).filter(a => !hasRecentAgentCheckin(a, now));
-
-  const offlineBlock = `
-    <div class="card"><h3>Offline agents (last seen &gt; 10 min) <span class="badge ${offline.length ? 'off' : 'on'}">${offline.length}</span></h3>
-      ${offline.length
-        ? `<table><thead><tr><th>Hostname</th><th>IP</th><th>Last seen</th></tr></thead><tbody>
-             ${offline.map(a => `<tr><td>${esc(a.hostname)}</td><td>${esc(a.ip)}</td><td>${esc(lastCheckinLabel(a))}</td></tr>`).join('')}
-           </tbody></table>`
-        : '<p class="muted">All agents have checked in recently.</p>'}
-    </div>`;
-
-  const diskRows = disks.map(e => {
-    const p = e.payload || {};
-    const failing = p.predicted_failure || (p.smart_failures && p.smart_failures.length);
-    return `<tr>
-      <td>${esc(e.hostname)}</td>
-      <td>${(p.disks || []).map(d => `${esc(d.Name)} ${d.SizeGB}GB <span class="badge ${d.HealthStatus === 'Healthy' ? 'on' : 'off'}">${esc(d.HealthStatus || '?')}</span>`).join('<br>') || '-'}</td>
-      <td>${failing ? `<span class="badge off">${(p.smart_failures || []).length} SMART failure(s)</span>` : '<span class="badge on">OK</span>'}</td>
-    </tr>`;
-  }).join('');
-
-  const batRows = hw.filter(e => e.payload && e.payload.battery && e.payload.battery.wear_percent != null)
-    .sort((a, b) => b.payload.battery.wear_percent - a.payload.battery.wear_percent)
-    .map(e => {
-      const w = e.payload.battery.wear_percent;
-      return `<tr><td>${esc(e.hostname)}</td><td>${esc(e.payload.model || '')}</td>
-        <td><span class="badge ${w > 30 ? 'off' : 'on'}">${w}%</span></td>
-        <td>${w > 30 ? 'Degraded' : 'OK'}</td></tr>`;
-    }).join('');
-
-  const updRows = updates.map(e => {
-    const p = e.payload || {};
-    return `<tr><td>${esc(e.hostname)}</td><td>${esc(p.last_install_date || 'unknown')}</td><td>${esc(p.last_session_result ?? '')}</td></tr>`;
-  }).join('');
-
-  const healthRows = health.map(e => {
-    const p = e.payload || {};
-    const pend = p.reboot_pending ? '<span class="badge off">reboot pending</span>' : '<span class="badge on">ok</span>';
-    return `<tr><td>${esc(e.hostname)}</td><td>${esc(p.uptime_hours)}h</td><td>${esc(p.cpu_percent ?? '?')}%</td><td>${esc(p.memory_percent ?? '?')}%</td><td>${pend}</td></tr>`;
-  }).join('');
-
-  let licenseBlock = '';
-  if (isAdmin) {
-    const lic = latestByHost(await api('/api/events?kind=licenses&limit=100'));
-    licenseBlock = `<div class="card"><h3>License info (admin only)</h3>
-      <table><thead><tr><th>Hostname</th><th>Windows key (last 5)</th><th>Office keys (last 5)</th></tr></thead>
-      <tbody>${lic.map(e => {
-        const p = e.payload || {};
-        return `<tr><td>${esc(e.hostname)}</td><td>${esc(p.windows_key_last5 || '-')}</td><td>${(p.office_keys_last5 || []).map(esc).join(', ') || '-'}</td></tr>`;
-      }).join('') || '<tr><td colspan="3" class="muted">No license reports yet (feature is off by default).</td></tr>'}</tbody></table>
-    </div>`;
-  }
-
-  app.innerHTML = offlineBlock + `
-    <div class="card"><h3>Disk health (SMART)</h3>
-      <table><thead><tr><th>Hostname</th><th>Disks</th><th>SMART</th></tr></thead>
-      <tbody>${diskRows || '<tr><td colspan="3" class="muted">No disk health reports yet.</td></tr>'}</tbody></table>
-    </div>
-    <div class="card"><h3>Battery wear</h3>
-      <table><thead><tr><th>Hostname</th><th>Model</th><th>Wear</th><th>Status</th></tr></thead>
-      <tbody>${batRows || '<tr><td colspan="4" class="muted">No battery reports yet (desktop machines have none).</td></tr>'}</tbody></table>
-    </div>
-    <div class="card"><h3>Update compliance</h3>
-      <table><thead><tr><th>Hostname</th><th>Last install</th><th>Last session result</th></tr></thead>
-      <tbody>${updRows || '<tr><td colspan="3" class="muted">No update reports yet.</td></tr>'}</tbody></table>
-    </div>
-    <div class="card"><h3>System health</h3>
-      <table><thead><tr><th>Hostname</th><th>Uptime</th><th>CPU</th><th>RAM</th><th>Reboot</th></tr></thead>
-      <tbody>${healthRows || '<tr><td colspan="5" class="muted">No health reports yet.</td></tr>'}</tbody></table>
-    </div>` + licenseBlock;
-
-  const offlineCount = offline.length;
-  const smartFail = disks.filter(e => { const p = e.payload || {}; return p.predicted_failure || (p.smart_failures && p.smart_failures.length); }).length;
-  const batteryWarn = hw.filter(e => e.payload && e.payload.battery && e.payload.battery.wear_percent != null && e.payload.battery.wear_percent > 30).length;
-  const rebootPend = health.filter(e => e.payload && e.payload.reboot_pending).length;
+  const result=await api('/api/v1/fleet/evidence?limit='+fleetPageSize+'&offset='+fleetOffset);
+  if(!result)return;
+  const rows=Array.isArray(result.items)?result.items:[];
   statCardsEl([
-    { icon: 'devices', label: 'Agents online', value: (agents || []).length - offlineCount, tone: 'good', sub: offlineCount ? offlineCount + ' offline' : 'all checked in' },
-    { icon: 'hard-drive', label: 'Disks at risk', value: smartFail, tone: smartFail ? 'bad' : 'good' },
-    { icon: 'battery', label: 'Battery degraded', value: batteryWarn, tone: batteryWarn ? 'warn' : 'good' },
-    { icon: 'refresh', label: 'Reboot pending', value: rebootPend, tone: rebootPend ? 'warn' : 'good' },
+    {icon:'devices',label:'Recent check-ins (page)',value:rows.filter(r=>r.recent_checkin===true).length,tone:'info',sub:rows.length+' devices; not a health verdict'},
+    {icon:'hard-drive',label:'Historical SMART failures',value:rows.filter(r=>r.observations?.diskhealth?.data?.smart_observation==='FAILURE_REPORTED').length,tone:'warn',sub:'Not a current health verdict'},
+    {icon:'battery',label:'Historical battery wear >30%',value:rows.filter(r=>typeof r.observations?.hardware?.data?.battery?.wear_percent==='number'&&r.observations.hardware.data.battery.wear_percent>30).length,tone:'info'},
+    {icon:'refresh',label:'Historical reboot pending reports',value:rows.filter(r=>r.observations?.health?.data?.reboot_observation==='PENDING_REPORTED').length,tone:'info'}
   ]);
+  app.innerHTML=`<div class="card"><h3>Fleet hardware, disk, update and health evidence</h3><p class="muted">Latest historical collector receipt per enrolled device and category. Receipt time is not the measurement time. Unknown or absent evidence does not mean healthy, licensed or fully patched. Update catalog is local and may be stale; KB lists are bounded. No installation or independent verification is implied.</p><div class="row"><button class="ghost" onclick="fleetPage(-25)" ${fleetOffset===0?'disabled':''}>Previous devices</button><button class="ghost" onclick="fleetPage(25)" ${result.next_offset==null?'disabled':''}>Next devices</button><button class="ghost" onclick="downloadFleetEvidence()">Export this page CSV</button> <button class="ghost" onclick="openHealthScores()">Policy health scores &amp; history</button></div><div style="overflow-x:auto"><table><thead><tr><th>Hostname / Device ID</th><th>Hardware</th><th>Disk / SMART</th><th>Windows updates</th><th>System health</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.hostname)}<br><small>${esc(r.device_id)}</small><br>Last check-in: ${fleetValue(r.last_seen_at)}<br>${r.recent_checkin===true?'Recent check-in':'Not confirmed recent'}</td><td>${fleetObservation(r.observations?.hardware,fleetHardware)}</td><td>${fleetObservation(r.observations?.diskhealth,fleetDisk)}</td><td>${fleetObservation(r.observations?.updatecompliance,fleetUpdates)}</td><td>${fleetObservation(r.observations?.health,fleetHealth)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">No enrolled devices on this page</td></tr>'}</tbody></table></div></div>`;
+}
+function fleetPage(delta) { fleetOffset=Math.max(0,fleetOffset+delta);renderFleet(); }
+async function downloadFleetEvidence(){
+ try {
+  const token=localStorage.getItem('auth_token');
+  const r=await fetch('/api/v1/fleet/evidence/export?limit='+fleetPageSize+'&offset='+fleetOffset,{headers:token?{Authorization:'Bearer '+token}:{},cache:'no-store',redirect:'error'});
+  if(r.status===401){localStorage.removeItem('auth_token');startAuthFlow();return;}
+  if(!r.ok||!(r.headers.get('Content-Type')||'').toLowerCase().startsWith('text/csv'))throw Error('Fleet evidence export unavailable');
+  const url=URL.createObjectURL(await r.blob());try{const link=document.createElement('a');link.href=url;link.download='fleet_evidence_page.csv';document.body.appendChild(link);link.click();link.remove()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ }catch(e){window.alert(e.message||'Export unavailable')}
+}
+
+
+// Policy health scores are historical advisory calculations only.
+let healthOffset=0,healthPageRows=[],healthRevision=0,healthPrincipal=null,healthBusy=false,healthRenderSequence=0;
+const healthComponents=['cpu','memory','disk','battery','network','security'];
+function healthScope(){const u=window.user;return u?.id!=null&&u?.tenant_id?String(u.id)+':'+u.tenant_id:null;}
+function healthAdmin(){return ['SUPER_ADMIN','ADMIN'].includes(String(window.user?.role||'').toUpperCase());}
+function healthNumber(v){return typeof v==='number'&&Number.isFinite(v)?esc(v):'Not reported';}
+async function openHealthScores(){healthOffset=0;return renderHealthScores();}
+async function renderHealthScores(){
+ const scope=healthScope(),sequence=++healthRenderSequence;if(!scope)return;if(scope!==healthPrincipal){healthPrincipal=scope;healthOffset=0;healthPageRows=[];}
+ const [policy,result]=await Promise.all([api('/api/v1/health-policy'),api('/api/v1/health-scores?limit=25&offset='+healthOffset)]);
+ if(!policy||!result||scope!==healthScope()||sequence!==healthRenderSequence)return;
+ if(policy.revision!==result.policy_revision){app.innerHTML='<p>Policy changed during retrieval. Reload health scores.</p><button onclick="openHealthScores()">Reload</button>';return;}
+ healthRevision=policy.revision;healthPageRows=Array.isArray(result.items)?result.items:[];
+ const p=policy.policy;
+ statCardsEl([{icon:'activity',label:'Scored devices (page)',value:healthPageRows.filter(r=>r.score!=null).length,tone:'info',sub:'Advisory, not attested'},{icon:'shield',label:'Policy revision',value:healthRevision||'Not configured',tone:'info'}]);
+ app.innerHTML=`<div class="card"><h3>Policy-weighted device health</h3><p class="muted">Historical server receipts, not current-state attestation. Missing positively weighted evidence makes the overall score unavailable. Zero weight explicitly excludes a dimension. CPU/memory: 100 minus utilization. Disk: free GB / target, capped at 100. Battery: 100 minus reported wear. Network: linear decrease to zero at the chosen latency. Security: equal share for reported encryption, antivirus and firewall. Never use the score as execution authorization or legal compliance.</p><button class="ghost" onclick="gotoView('fleet')">Back to fleet</button>${healthAdmin()?`<div><p>Weights must total 100; choose 0 only if the dimension should be excluded by policy.</p>${healthComponents.map(k=>`<label>${esc(k)} weight</label><input id="hp_${k}" type="number" min="0" max="100" step="1" value="${esc(p?.weights?.[k]??'')}">`).join('')}<label>Disk free-space target (GB)</label><input id="hp_disk_target" type="number" min="1" max="1000000" step="1" value="${esc(p?.disk_target_gb??'')}"><label>Latency yielding zero score (ms)</label><input id="hp_network_zero" type="number" min="1" max="3600000" step="1" value="${esc(p?.network_zero_ms??'')}"><button class="action" onclick="saveHealthPolicy()">Save workspace policy</button></div>`:p?`<p>Weights: ${healthComponents.map(k=>esc(k)+': '+esc(p.weights[k])).join(', ')}; disk target ${esc(p.disk_target_gb)} GB; network zero ${esc(p.network_zero_ms)} ms.</p>`:'<p>Policy not configured.</p>'}</div><div class="card"><h3>Device scores</h3><button class="ghost" onclick="healthPage(-25)" ${healthOffset===0?'disabled':''}>Previous</button> <button class="ghost" onclick="healthPage(25)" ${result.next_offset==null?'disabled':''}>Next</button><div style="overflow-x:auto"><table><thead><tr><th>Device</th><th>Overall / 100</th>${healthComponents.map(k=>`<th>${esc(k)} / 100</th>`).join('')}<th>History</th></tr></thead><tbody>${healthPageRows.map((r,i)=>`<tr><td>${esc(r.hostname)}<br><small>${esc(r.device_id)}</small></td><td>${healthNumber(r.score)}<br>${esc(r.status)}<br>${esc((r.missing_components||[]).join(', '))}</td>${healthComponents.map(k=>`<td>${healthNumber(r.components?.[k]?.score)}<br><small>Weight ${healthNumber(r.components?.[k]?.weight)}; contribution ${healthNumber(r.components?.[k]?.contribution)}</small></td>`).join('')}<td><button class="ghost" onclick="openHealthHistory(${i},'1h')">History</button></td></tr>`).join('')||'<tr><td colspan="9">No devices on this page</td></tr>'}</tbody></table></div></div><div id="health_history"></div>`;
+}
+async function healthPage(delta){if(healthBusy)return;healthOffset=Math.max(0,healthOffset+delta);await renderHealthScores();}
+async function saveHealthPolicy(){if(healthBusy||!healthAdmin()||healthPrincipal!==healthScope())return;const scope=healthScope();try{const read=id=>{const v=document.getElementById(id)?.value;if(typeof v!=='string'||!/^\d+$/.test(v))throw Error('Enter integer weights and thresholds.');return Number(v)};const policy={weights:Object.fromEntries(healthComponents.map(k=>[k,read('hp_'+k)])),disk_target_gb:read('hp_disk_target'),network_zero_ms:read('hp_network_zero')};if(Object.values(policy.weights).reduce((a,b)=>a+b,0)!==100)throw Error('Weights must total 100.');if(!window.confirm('Save advisory policy for this workspace?'))return;healthBusy=true;const r=await api('/api/v1/health-policy',{method:'PUT',body:JSON.stringify({expected_revision:healthRevision,policy})});if(scope===healthScope()){if(!r)window.alert('Save not confirmed. Reload current policy before retrying.');await renderHealthScores();}}catch(e){window.alert(e.message||'Policy unavailable')}finally{healthBusy=false;}}
+function healthHistoryChart(rows,metric,label){
+ const values=rows.map(b=>b.metrics?.[metric]?.average).map(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null);
+ const known=values.filter(v=>v!==null);if(!known.length)return `<div><strong>${esc(label)}</strong>: No reported samples</div>`;
+ const max=Math.max(1,...known),w=300,h=84;const points=values.map((v,i)=>v===null?null:[10+280*i/Math.max(1,values.length-1),74-64*v/max]);
+ const paths=[];let run=[];for(const p of [...points,null]){if(p){run.push(p)}else if(run.length){paths.push(run);run=[]}}
+ return `<div><strong>${esc(label)}</strong> — scale 0 to ${healthNumber(max)}<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Historical sample averages, oldest to newest; gaps are missing observations" style="width:100%;max-width:520px;height:100px"><path d="M10 10V74H290" fill="none" stroke="currentColor" opacity=".5"/>${paths.map(a=>a.length===1?`<circle cx="${a[0][0]}" cy="${a[0][1]}" r="2.5" fill="currentColor"/>`:`<polyline points="${a.map(p=>p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.8"/>`).join('')}</svg><small>Oldest → newest; gaps not interpolated</small></div>`;
+}
+let healthHistorySequence=0;
+async function openHealthHistory(index,range){
+ const scope=healthScope(),r=healthPageRows[index],sequence=++healthHistorySequence;if(!scope||scope!==healthPrincipal||!r||!['1h','24h','7d','30d'].includes(range))return;
+ const box=document.getElementById('health_history');if(!box)return;const data=await api('/api/v1/health-history/'+encodeURIComponent(r.device_id)+'?range='+range);if(!data||scope!==healthScope()||sequence!==healthHistorySequence||document.getElementById('health_history')!==box||data.device_id!==r.device_id||data.range!==range)return;
+ const rows=Array.isArray(data.buckets)?data.buckets:[];
+ box.innerHTML=`<div class="card"><h3>Historical receipt buckets — ${esc(r.hostname)}</h3><p>Range: ${esc(range)}. Average of reported samples; not live measurement. Missing samples are not zero. Older device credential generations may be included.</p>${['1h','24h','7d','30d'].map(k=>`<button class="ghost" onclick="openHealthHistory(${index},'${k}')" ${range===k?'disabled':''}>${k}</button>`).join(' ')}<div>${[['cpu','CPU %'],['memory','RAM %'],['disk','Disk free GB'],['network','Latency ms']].map(([k,l])=>healthHistoryChart(rows,k,l)).join('')}</div><div style="overflow-x:auto"><table><thead><tr><th>Age (minutes)</th>${['cpu','memory','disk','network'].map(k=>`<th>${esc(k)} mean / samples</th>`).join('')}</tr></thead><tbody>${rows.map(b=>`<tr><td>${healthNumber(b.age_start_seconds/60)}–${healthNumber(b.age_end_seconds/60)}</td>${['cpu','memory','disk','network'].map(k=>`<td>${healthNumber(b.metrics?.[k]?.average)} (${healthNumber(b.metrics?.[k]?.sample_count)})</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 }
 
 async function renderAgents() {
@@ -1158,12 +1146,14 @@ async function issueCmd() {
 
 function toggleCmd(id) {
   const row = document.getElementById('cmd-' + id);
+  if (!row) return;
   row.style.display = row.style.display === 'none' ? '' : 'none';
 }
 
 async function renderCommands() {
   const [agents, cmds] = await Promise.all([api('/api/agents'), api('/api/commands')]);
   if (!cmds) return;
+  cmds.forEach(c => { c.status = String(c.status || 'unknown').toLowerCase(); });
   const role = (window.user?.role || '').toUpperCase();
   const canIssue = role === 'SUPER_ADMIN' || role === 'ADMIN' || role === 'OPERATOR' || role === 'OPERATION';
   const rows = cmds.map(c => `
@@ -1171,10 +1161,10 @@ async function renderCommands() {
       <td>${esc(c.hostname)}</td>
       <td>${esc(c.kind)}</td>
       <td><span class="badge ${c.status === 'completed' ? 'on' : c.status === 'failed' ? 'off' : 'warn'}">${esc(c.status)}</span></td>
-      <td>${esc(new Date(c.created_at).toLocaleString())}</td>
-      <td><button class="action" onclick="toggleCmd(${c.id})">view</button></td>
+      <td>${esc(c.dispatched_at || c.created_at ? new Date(c.dispatched_at || c.created_at).toLocaleString() : 'Not recorded')}</td>
+      <td><button class="action" data-command-id="${esc(c.id)}" onclick="toggleCmd(this.dataset.commandId)">View result</button></td>
     </tr>
-    <tr id="cmd-${c.id}" style="display:none"><td colspan="5">
+    <tr id="cmd-${esc(c.id)}" style="display:none"><td colspan="5">
       <pre>payload: ${esc(JSON.stringify(c.payload, null, 2))}
 ${c.result ? 'result: ' + esc(JSON.stringify(c.result, null, 2)) : ''}</pre>
     </td></tr>`).join('');
@@ -1241,6 +1231,29 @@ async function saveRule(name) {
   if (r) renderAlerts();
 }
 
+// Operational alert queue: separately fetched workspace counts, not page counts.
+let alertOpsState={status:'',severity:'',q:'',device_id:'',before:null,trail:[]},alertOpsVersion=0;
+function alertOpsQuery(){const p=new URLSearchParams({limit:'50'});for(const k of ['status','severity','q','device_id','before'])if(alertOpsState[k])p.set(k,alertOpsState[k]);return p.toString()}
+function alertOpsCanAct(){return ['SUPER_ADMIN','OPERATOR'].includes(String(window.user?.role||'').toUpperCase())}
+function alertOpsRows(items){return items.map(a=>`<tr><td><button class="ghost" data-id="${esc(a.id)}" onclick="alertOpsDetail(this.dataset.id)">${esc(a.id)}</button><br>${esc(a.hostname)}<br><small>${esc(a.device_id)}</small></td><td>${esc(a.rule)}<br>${esc(a.message)}</td><td>${esc(a.severity)}</td><td>${esc(a.status)}${a.status==='resolved'?' (operator closed)':''}</td><td>${esc(a.created_at||'Unknown')}</td><td>${alertOpsCanAct()&&['open','acknowledged'].includes(a.status)?(a.status==='open'?`<button class="ghost" data-id="${esc(a.id)}" onclick="alertOpsChange(this.dataset.id,'acknowledge')">Acknowledge</button> `:'')+`<button class="ghost" data-id="${esc(a.id)}" onclick="alertOpsChange(this.dataset.id,'resolve')">Close alert</button>`:''}</td></tr>`).join('')}
+async function openAlertOperations(){
+ const version=++alertOpsVersion,query=alertOpsQuery();
+ const [page,counts]=await Promise.all([api('/api/v1/alert-operations?'+query),api('/api/v1/alert-operations/summary')]);if(version!==alertOpsVersion||!page||!counts)return;
+ const opts=(all,values,chosen)=>`<option value="">${all}</option>`+values.map(v=>`<option value="${v}" ${v===chosen?'selected':''}>${v}</option>`).join('');
+ statCardsEl([{label:'Workspace open',value:counts.open,tone:'info',icon:'bell'},{label:'Workspace acknowledged',value:counts.acknowledged,tone:'info',icon:'clock'},{label:'Operator closed',value:counts.resolved,tone:'info',icon:'check'},{label:'Active critical',value:counts.critical_active,tone:'warn',icon:'alert-triangle'}]);
+ app.innerHTML=`<div class="card"><h3>Workspace alert operations</h3><p class="muted">Counts are a separate workspace-wide read, not a count of this page. Closing an alert does not verify endpoint repair or cancel already queued notifications.</p><div class="row"><input id="ao_q" maxlength="128" placeholder="Search hostname, rule or message" value="${esc(alertOpsState.q)}"><input id="ao_device" maxlength="64" placeholder="Device ID (optional)" value="${esc(alertOpsState.device_id)}"><select id="ao_status">${opts('All states',['open','acknowledged','resolved'],alertOpsState.status)}</select><select id="ao_severity">${opts('All severities',['info','warning','critical'],alertOpsState.severity)}</select><button class="action" onclick="alertOpsSearch()">Apply filters</button></div><div class="row"><button class="ghost" onclick="alertOpsPrev()" ${alertOpsState.trail.length?'':'disabled'}>Previous</button><button class="ghost" data-before="${esc(page.next_before||'')}" onclick="alertOpsNext(this.dataset.before)" ${page.next_before?'':'disabled'}>Next</button><button class="ghost" onclick="alertOpsRefresh()">Refresh from newest</button><button class="ghost" onclick="downloadAlertOps()">Export this page CSV</button><button class="ghost" onclick="gotoView('alerts')">Back to alert settings</button></div>${String(window.user?.role||'').toUpperCase()==='SUPER_ADMIN'?'<button class="ghost" onclick="alertOpsDelivery()">Notification queue status</button><div id="ao_delivery"></div>':''}<div id="ao_detail"></div><div style="overflow-x:auto"><table><thead><tr><th>Alert / Device</th><th>Rule / Message</th><th>Severity</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>${alertOpsRows(page.items)||'<tr><td colspan="6">No alerts on this page</td></tr>'}</tbody></table></div></div>`;
+}
+function alertOpsSearch(){alertOpsState={q:document.getElementById('ao_q').value.trim(),device_id:document.getElementById('ao_device').value.trim(),status:document.getElementById('ao_status').value,severity:document.getElementById('ao_severity').value,before:null,trail:[]};return openAlertOperations()}
+function alertOpsRefresh(){alertOpsState.before=null;alertOpsState.trail=[];return openAlertOperations()}
+function alertOpsNext(before){if(!/^[1-9]\d{0,9}$/.test(before))return;alertOpsState.trail.push(alertOpsState.before);alertOpsState.before=before;return openAlertOperations()}
+function alertOpsPrev(){if(!alertOpsState.trail.length)return;alertOpsState.before=alertOpsState.trail.pop();return openAlertOperations()}
+async function alertOpsDetail(id){const r=await api('/api/v1/alert-operations/'+encodeURIComponent(id));const el=document.getElementById('ao_detail');if(r&&el)el.textContent=`Alert ${r.id} | ${r.status} | Created: ${r.created_at||'Unknown'} | Closed: ${r.resolved_at||'Not recorded'} | Technical resolution not verified.`}
+async function alertOpsChange(id,action){if(!alertOpsCanAct()||!['acknowledge','resolve'].includes(action))return;if(action==='resolve'&&!confirm('Close this alert? This does not verify a technical fix.'))return;const r=await api('/api/v1/alerts/'+encodeURIComponent(id)+'/'+action,{method:'POST'});if(r){await openAlertOperations();refreshAlertBadge()}}
+async function downloadAlertOps(){const token=localStorage.getItem('auth_token');const r=await fetch('/api/v1/alert-operations/export?'+alertOpsQuery(),{headers:token?{Authorization:'Bearer '+token}:{},cache:'no-store'});if(!r.ok||!r.headers.get('content-type')?.includes('text/csv')){alert('Alert CSV unavailable');return}const url=URL.createObjectURL(await r.blob());try{const a=document.createElement('a');a.href=url;a.download='alert_operations_page.csv';document.body.appendChild(a);a.click();a.remove()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}}
+
+function alertDeliveryLabel(status){const labels={PENDING:'Pending',PROCESSING:'Leased / processing',SENDING:'Leased / sending',DELIVERED:'Relay / destination accepted',SKIPPED:'Skipped',DEAD:'Terminal failure'};return typeof status==='string'&&Object.hasOwn(labels,status)?labels[status]:'Unknown queue state'}
+async function alertOpsDelivery(){if(String(window.user?.role||'').toUpperCase()!=='SUPER_ADMIN')return;const r=await api('/api/v1/alerts/notifications/status'),el=document.getElementById('ao_delivery');if(!el)return;if(!r||!Array.isArray(r.status)){el.textContent='Notification queue status unavailable';return}const rows=r.status.filter(v=>v&&['email','webhook'].includes(v.channel)&&Number.isSafeInteger(v.total)&&v.total>=0);el.textContent=rows.length?rows.map(v=>`${v.channel}: ${alertDeliveryLabel(v.status)} — ${v.total}`).join(' | ')+' | Relay/destination acceptance does not prove end-user delivery.':'No recognized notification queue records; delivery not verified.'}
+
 async function renderAlerts() {
   const alertAdmin = window.user && String(window.user.role).toUpperCase() === 'SUPER_ADMIN';
   const [alerts, rules, webhook, emailConfig] = await Promise.all([
@@ -1293,7 +1306,7 @@ async function renderAlerts() {
 
   const webhookBlock = isAdmin ? `
     <div class="card"><h3>Webhook notifications (admin)</h3>
-      <p class="muted">Webhook delivery is disabled by default for each workspace. Configure an HTTPS URL whose exact host is approved by the deployment operator; legacy global webhooks are never inherited. No SMTP email delivery is currently implemented.</p>
+      <p class="muted">Webhook delivery is disabled by default for each workspace. Configure an HTTPS URL whose exact host is approved by the deployment operator; legacy global webhooks are never inherited. Email delivery uses the separately configured private SMTP relay.</p>
       <label>Webhook URL</label><input id="webhook_url" value="${esc((window.__webhook && window.__webhook.url) || '')}" placeholder="https://hooks.slack.com/services/..." />
       <div class="row">
         <div style="flex:1"><label>Channel format</label>
@@ -1328,7 +1341,7 @@ async function renderAlerts() {
     </div>` : '';
 
   app.innerHTML = `
-    <div class="card"><h3>Alerts</h3>
+    <div class="card"><h3>Alerts</h3><p class="muted">Closure is not verified remediation.</p><button class="ghost" onclick="openAlertOperations()">Open workspace alert operations</button>
       <div style="margin-bottom:8px">${filterBtns}</div>
       <table><thead><tr><th>Agent</th><th>Rule</th><th>Severity</th><th>Message</th><th>Status</th><th>Created</th><th></th></tr></thead>
       <tbody>${rows || '<tr><td colspan="7" class="muted">No alerts match this filter.</td></tr>'}</tbody></table>
@@ -1411,98 +1424,123 @@ function setAlertFilter(s) { alertFilter = s; renderAlerts(); }
 // ---------------------------------------------------------------- software (F3)
 
 let softwareQ = '';
+let softwareOffset = 0;
+let licenseOffset = 0;
 
 async function renderSoftware() {
-  const isAdmin = window.user && window.user.role === 'admin';
+  const isAdmin = window.user && ['ADMIN','SUPER_ADMIN'].includes(String(window.user.role).toUpperCase());
   const [search, license] = await Promise.all([
-    api('/api/software/search?q=' + encodeURIComponent(softwareQ) + '&limit=200'),
-    isAdmin ? api('/api/license/compliance') : null,
+    api('/api/software/search?q=' + encodeURIComponent(softwareQ) + '&limit=20&offset=' + softwareOffset),
+    isAdmin ? api('/api/license/compliance?limit=20&offset=' + licenseOffset) : null,
   ]);
   if (!search) return;
 
   const appRows = [];
   for (const ag of search.results || []) {
     for (const a of ag.apps || []) {
-      appRows.push({ hostname: ag.hostname, ...a });
+      appRows.push({ hostname: ag.hostname, received_at: ag.received_at, ...a });
     }
   }
   const table = appRows.length ? `
-    <table><thead><tr><th>Hostname</th><th>Application</th><th>Version</th><th>Publisher</th></tr></thead>
-    <tbody>${appRows.map(r => `<tr><td>${esc(r.hostname)}</td><td>${esc(r.DisplayName)}</td><td>${esc(r.DisplayVersion || '')}</td><td>${esc(r.Publisher || '')}</td></tr>`).join('')}</tbody></table>`
-    : '<p class="muted">No installed software matches this search.</p>';
+    <table><thead><tr><th>Hostname</th><th>Application</th><th>Version</th><th>Publisher</th><th>Server receipt (UTC)</th></tr></thead>
+    <tbody>${appRows.map(r => `<tr><td>${esc(r.hostname)}</td><td>${esc(r.DisplayName)}</td><td>${esc(r.DisplayVersion ?? 'Not reported')}</td><td>${esc(r.Publisher ?? 'Not reported')}</td><td>${esc(r.received_at || 'Unknown')}</td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No matching applications on this page. Review the device evidence states below; missing reports are not proof of an empty device.</p>';
 
   const licenseBlock = isAdmin ? `
-    <div class="card"><h3>License compliance (admin)</h3>
-      <p class="muted">Windows/Office keys are reported as last-5 characters only — full keys never leave the machine.</p>
-      <table><thead><tr><th>Hostname</th><th>Windows key (last 5)</th><th>Office key (last 5)</th></tr></thead>
-      <tbody>${(license && license.compliance || []).map(r => `<tr><td>${esc(r.hostname)}</td><td><span class="badge ${r.windows_ok ? 'on' : 'off'}">${esc(r.windows_key_last5 || 'missing')}</span></td><td><span class="badge ${r.office_ok ? 'on' : 'off'}">${esc(r.office_key_last5 || 'missing')}</span></td></tr>`).join('') || '<tr><td colspan="3" class="muted">No license reports yet (feature off by default).</td></tr>'}</tbody></table>
-      <div style="margin-top:10px"><a href="/api/license/export" class="action" style="text-decoration:none;display:inline-block">Export license CSV</a></div>
+    <div class="card"><h3>License activation observations (admin)</h3>
+      <p class="muted">Historical Windows licensing-service observations only. No product keys are displayed. Activation is not proof of legal entitlement; Office subscription coverage and current activation are not verified.</p>
+      ${license ? `<table><thead><tr><th>Hostname</th><th>Windows activation</th><th>Office SPP activation</th><th>Evidence</th><th>Server receipt (UTC)</th></tr></thead>
+      <tbody>${(license.compliance || []).map(r => `<tr><td>${esc(r.hostname)}</td><td>${esc(r.windows_status || 'UNKNOWN')}</td><td>${esc(r.office_status || 'UNKNOWN')}</td><td>${esc(r.evidence_status || 'UNKNOWN')}</td><td>${esc(r.received_at || 'Unknown')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No devices on this page.</td></tr>'}</tbody></table>
+      <div class="row" style="margin-top:10px"><button class="ghost" onclick="licensePage(-20)" ${licenseOffset===0?'disabled':''}>Previous devices</button><button class="ghost" onclick="licensePage(20)" ${license.next_offset==null?'disabled':''}>Next devices</button></div>` : '<p class="muted">License evidence unavailable. No compliance conclusion can be made.</p>'}
+      <div style="margin-top:10px"><button class="action" onclick="downloadInventoryCsv(true)">Export activation CSV</button></div>
     </div>` : '';
 
   app.innerHTML = `
     <div class="card"><h3>Software inventory</h3>
-      <p class="muted">Search installed applications across the fleet by name or publisher (case-insensitive).</p>
+      <p class="muted">Search historical installed-software collector reports by name, version or publisher. Results are paginated by device; receipt time is not proof of current installation or credential freshness.</p>
       <div class="row" style="align-items:center">
         <input id="soft_q" style="flex:1" placeholder="Search apps… (e.g. chrome, edge, adobe)" value="${esc(softwareQ)}" onkeydown="if(event.key==='Enter')softwareSearch()" />
         <button class="action" onclick="softwareSearch()">Search</button>
-        <a href="/api/software/export" class="ghost" style="text-decoration:none;display:inline-block">Export all CSV</a>
+        <button class="ghost" onclick="downloadInventoryCsv(false)">Export all CSV</button>
       </div>
-      <div style="margin-top:10px">${search.agents ? `<span class="badge on">${search.agents} agent(s)</span> <span class="badge">${appRows.length} app(s)</span>` : ''}</div>
+      <div style="margin-top:10px"><span class="badge">${esc(search.reporting_agents ?? 0)} of ${esc(search.agents ?? 0)} devices reporting on this page</span> <span class="badge">${appRows.length} matches</span></div>
     </div>
-    <div class="card"><h3>Results</h3>${table}</div>` + licenseBlock;
+    <div class="card"><h3>Results</h3>${table}<div class="row" style="margin-top:12px"><button class="ghost" onclick="softwarePage(-20)" ${softwareOffset===0?'disabled':''}>Previous devices</button><button class="ghost" onclick="softwarePage(20)" ${search.next_offset==null?'disabled':''}>Next devices</button></div><h3>Device evidence</h3><table><thead><tr><th>Hostname</th><th>Evidence</th><th>Reported applications</th><th>Receipt (UTC)</th></tr></thead><tbody>${(search.results||[]).map(r=>`<tr><td>${esc(r.hostname)}</td><td>${esc(r.evidence_status)}</td><td>${esc(r.reported_count??'Unknown')}</td><td>${esc(r.received_at??'Unknown')}</td></tr>`).join('')}</tbody></table></div>` + licenseBlock;
 
   const lic = (license && license.compliance) || [];
-  const winOk = lic.filter(r => r.windows_ok).length;
-  const winMiss = lic.length - winOk;
+  const observed = lic.filter(r => ['AGENT_REPORTED','PARTIAL_AGENT_REPORT'].includes(r.evidence_status)).length;
   const cards = [
-    { icon: 'app-window', label: 'Agents reporting', value: search.agents || 0, tone: 'accent' },
+    { icon: 'app-window', label: 'Devices reporting (page)', value: search.reporting_agents || 0, tone: 'accent' },
     { icon: 'search', label: 'Apps matched', value: appRows.length, tone: 'info', sub: softwareQ ? `for \u201c${softwareQ}\u201d` : 'all inventory' },
   ];
   if (isAdmin) cards.push(
-    { icon: 'key', label: 'License OK', value: winOk, tone: 'good' },
-    { icon: 'x-circle', label: 'License missing', value: winMiss, tone: winMiss ? 'bad' : 'good' },
+    { icon: 'key', label: 'Activation reports (page)', value: license ? observed : 'Unavailable', tone: 'info' },
+    { icon: 'shield', label: 'License compliance', value: 'Unverified', tone: 'info' },
   );
   statCardsEl(cards);
+}
+
+function licensePage(delta) {
+  licenseOffset = Math.max(0, licenseOffset + delta);
+  renderSoftware();
+}
+
+async function downloadInventoryCsv(isLicense) {
+  const route = isLicense ? '/api/license/export' : '/api/software/export';
+  const name = isLicense ? 'license_compliance.csv' : 'software_inventory.csv';
+  try {
+    const token = localStorage.getItem('auth_token');
+    const res = await fetch(route,{headers:token?{Authorization:'Bearer '+token}:{},cache:'no-store',redirect:'error'});
+    if(res.status===401){localStorage.removeItem('auth_token');startAuthFlow();return;}
+    if(!res.ok)throw Error('Export unavailable (HTTP '+res.status+')');
+    if(!(res.headers.get('Content-Type')||'').toLowerCase().startsWith('text/csv'))throw Error('Unexpected export response');
+    const url = URL.createObjectURL(await res.blob());
+    try { const link = document.createElement('a');link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove(); }
+    finally { setTimeout(()=>URL.revokeObjectURL(url),1000); }
+  } catch(e) { window.alert(e.message || 'Export unavailable'); }
+}
+
+function softwarePage(delta) {
+  softwareOffset = Math.max(0, softwareOffset + delta);
+  renderSoftware();
 }
 
 function softwareSearch() {
   const el = document.getElementById('soft_q');
   const q = el ? el.value.trim() : '';
   softwareQ = q;
+  softwareOffset = 0;
   renderSoftware();
 }
 
 // ---------------------------------------------------------------- reports (P6)
 
-async function renderReports() {
-  const agents = await api('/api/agents');
-  if (!agents) return;
-  app.innerHTML = `
-    <div class="card"><h3>Fleet report</h3>
-      <p class="muted">One row per agent with the latest hardware/health/update snapshot. Download as CSV.</p>
-      <a href="/api/report/fleet" class="action" style="text-decoration:none;display:inline-block">Export fleet CSV</a>
-    </div>
-    <div class="card"><h3>Agent report</h3>
-      <p class="muted">All collected events for a single agent.</p>
-      <div class="row" style="align-items:flex-end;flex-wrap:wrap">
-        <div style="flex:2;min-width:200px"><label>Agent</label>
-          <select id="rep_agent">${(agents || []).map(a => `<option value="${a.id}">${esc(a.hostname)}</option>`).join('') || '<option>—</option>'}</select></div>
-        <div style="min-width:80px"><a id="rep_json" href="#" class="action" style="text-decoration:none;display:inline-block;margin-right:8px">JSON</a><a id="rep_csv" href="#" class="ghost" style="text-decoration:none;display:inline-block">CSV</a></div>
-      </div>
-    </div>`;
-  const sel = document.getElementById('rep_agent');
-  if (sel) {
-    const link = () => {
-      const id = sel.value;
-      const rj = document.getElementById('rep_json');
-      const rc = document.getElementById('rep_csv');
-      if (rj) rj.href = '/api/report/agent/' + id + '?format=json';
-      if (rc) rc.href = '/api/report/agent/' + id + '?format=csv';
-    };
-    sel.addEventListener('change', link);
-    link();
-  }
-}
+// Report center: on-demand requested pages, not unattended delivery.
+let reportParams={kind:'assets',limit:'25'}, reportCurrent=null, reportSequence=0;
+const reportKinds=[['assets','Asset inventory'],['hardware','Hardware'],['disk','Disk'],['battery','Battery'],['patch','Windows updates'],['system','System health'],['checkin','Device check-ins'],['software','Installed software summary'],['software_detail','Installed software details'],['health','Advisory health score'],['history','Telemetry history'],['alerts','Alerts'],['activation','Activation observations']];
+function reportAdmin(){return String(window.user?.role||'').toUpperCase()==='SUPER_ADMIN'}
+function reportCanExport(){return ['SUPER_ADMIN','OPERATOR'].includes(String(window.user?.role||'').toUpperCase())}
+function reportURL(params,format='json'){return '/api/v1/report-center?'+new URLSearchParams({...params,format}).toString()}
+function reportFields(kind){const input=(k,label)=>`<label>${esc(label)}<input id="report_${k}" value="${esc(reportParams[k]||'')}" /></label>`;if(kind==='history')return input('device_id','Enrolled device ID')+`<label>Range<select id="report_range">${['1h','24h','7d','30d'].map(k=>`<option ${reportParams.range===k?'selected':''}>${k}</option>`).join('')}</select></label>`;if(kind==='assets')return [['q','Hostname / asset tag'],['site','Site'],['department','Department'],['group_id','Group ID'],['tag','Tag']].map(([k,l])=>input(k,l)).join('');if(kind==='alerts')return [['q','Alert search'],['device_id','Device ID'],['status','Status (open / acknowledged / resolved)'],['severity','Severity (info / warning / critical)']].map(([k,l])=>input(k,l)).join('');if(['software','software_detail'].includes(kind))return input('q','Application / publisher search');return ''}
+function renderReports(){reportSequence++;reportCurrent=null;if(!reportAdmin()&&reportParams.kind==='activation')reportParams={kind:'assets',limit:'25'};const kinds=reportKinds.filter(([k])=>k!=='activation'||reportAdmin());statCardsEl([{label:'Report types available',value:kinds.length,icon:'file-text',tone:'info'},{label:'Delivery',value:'On demand / scheduled',icon:'clock',tone:'info'},{label:'Coverage',value:'Requested page',icon:'devices',tone:'info'}]);app.innerHTML=`<div class="card"><h3>Workspace reports</h3><p class="muted">Historical observations and administrative records. Each export covers the displayed page or requested history range only; no compliance or scheduled-delivery claim.</p><label>Report type<select id="report_kind" onchange="changeReportKind(this.value)">${kinds.map(([k,l])=>`<option value="${esc(k)}" ${reportParams.kind===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label><div id="report_fields">${reportFields(reportParams.kind)}</div>${reportParams.kind==='history'?'':'<label>Page size<select id="report_limit">'+['1','5','10','25','50'].map(k=>`<option ${reportParams.limit===k?'selected':''}>${k}</option>`).join('')+'</select></label>'}<button class="action" onclick="previewReport()">Preview report</button></div>${schedulePanel()}<div class="card" id="report_result"><p class="muted">Choose filters and preview.</p></div><div class="card"><h3>Existing detailed reports</h3><p class="muted">Dedicated software inventory, fleet evidence, per-agent events and alert pages remain available. The report center does not change their existing permissions.</p><button class="ghost" onclick="gotoView('software')">Software</button> <button class="ghost" onclick="gotoView('fleet')">Fleet</button> <button class="ghost" onclick="gotoView('alerts')">Alerts</button>${reportCanExport()?'<div style="margin-top:12px"><label>Legacy per-device event report (device ID)<input id="legacy_report_device" /></label><button class="ghost" onclick="downloadLegacyReport(\'json\')">Events JSON</button> <button class="ghost" onclick="downloadLegacyReport(\'csv\')">Events CSV</button></div>':''}</div>`;}
+function changeReportKind(kind){reportParams={kind,limit:'25'};if(kind==='history')reportParams={kind,range:'24h',device_id:''};renderReports()}
+function readReportParams(){const kind=reportParams.kind,p={kind};if(kind==='history'){p.device_id=document.getElementById('report_device_id')?.value.trim()||'';p.range=document.getElementById('report_range')?.value||'24h';return p}p.limit=document.getElementById('report_limit')?.value||'25';for(const k of ['q','site','department','group_id','tag','search','device_id','status','severity']){const e=document.getElementById('report_'+k);if(e&&e.value.trim())p[k]=e.value.trim()}return p}
+async function previewReport(next=false){const p=next&&reportCurrent?{...reportParams,...reportCurrent.next_cursor}:readReportParams();const sequence=++reportSequence,el=document.getElementById('report_result');reportCurrent=null;if(!el)return;el.textContent='Loading report…';const r=await api(reportURL(p));if(sequence!==reportSequence||document.getElementById('report_result')!==el)return;if(!r||!Array.isArray(r.columns)||!Array.isArray(r.rows)){el.textContent='Report unavailable.';return}reportParams=p;reportCurrent=r;el.innerHTML=`<h3>${esc(r.title)}</h3><p class="muted">Generated ${esc(r.generated_at)} · ${esc(r.coverage)} · ${r.rows.length} rows</p><div style="overflow-x:auto"><table><thead><tr>${r.columns.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v??'Unknown')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${r.columns.length}">No rows in this requested page</td></tr>`}</tbody></table></div><p class="muted">Downloads query the same filters again; data can change between preview and export.</p>${reportCanExport()?['csv','xlsx','pdf','json'].map(f=>`<button class="ghost" data-report-format="${f}" onclick="downloadReport(this.dataset.reportFormat)">${f.toUpperCase()}</button>`).join(' '):'<p class="muted">Monitoring role: JSON preview available; formatted downloads are restricted.</p>'}${r.next_cursor?'<button class="action" onclick="previewReport(true)">Next page</button>':''}`;}
+async function downloadReport(format){if(!reportCurrent||!reportCanExport()||!['csv','xlsx','pdf','json'].includes(format))return;const token=localStorage.getItem('auth_token');if(!token){alert('Authentication required');return}const p={...reportParams};try{const response=await fetch(reportURL(p,format),{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!response.ok){alert(response.status===413?'Report too large for this format. Reduce page size or use the summary report.':'Report download failed ('+response.status+')');return}const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aaditech-'+p.kind+'.'+format;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch{alert('Report download unavailable')}}
+
+
+async function downloadLegacyReport(format){if(!reportCanExport()||!['csv','json'].includes(format))return;const id=document.getElementById('legacy_report_device')?.value.trim()||'';if(!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(id)){alert('Enter a valid device ID.');return}const token=localStorage.getItem('auth_token');if(!token){alert('Authentication required');return}try{const response=await fetch('/api/report/agent/'+encodeURIComponent(id)+'?format='+format,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!response.ok){alert('Event report unavailable ('+response.status+')');return}const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download='aaditech-device-events.'+format;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch{alert('Event report unavailable')}}
+
+// Scheduled reports: retained first-page snapshots, not external delivery.
+let scheduledRows=[],scheduledRequest=null,scheduledEpoch=0;
+function schedulePanel(){return reportAdmin()?`<div class="card" id="report_schedule_panel"><h3>Scheduled workspace reports</h3><p class="muted">Create a daily or weekly first-page snapshot from the report filters above (up to 10 devices/records per source page, or selected history range). Latest successful snapshot retained up to seven days for its current authorized owner. No email/webhook delivery. Pause removes the saved snapshot.</p><label>Cadence<select id="report_schedule_cadence"><option value="daily">Daily (24h UTC)</option><option value="weekly">Weekly (7 days UTC)</option></select></label><button class="action" onclick="createReportSchedule()">Schedule current filters</button> <button class="ghost" onclick="refreshReportSchedules()">Refresh schedules</button><div id="report_schedule_status" class="muted" role="status"></div><div id="report_schedule_rows"></div></div>`:''}
+async function scheduleHttp(path,options={}){const token=localStorage.getItem('auth_token');if(!token)throw Error('Authentication required');const r=await fetch('/api/v1/report-schedules'+path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'}});if(!r.ok)throw Error('Schedule request failed ('+r.status+')');return r;}
+function scheduleStatus(panel,msg){if(document.getElementById('report_schedule_panel')===panel){const e=document.getElementById('report_schedule_status');if(e)e.textContent=msg;}}
+function scheduledTable(items){return `<div style="overflow-x:auto"><table><thead><tr><th>Report</th><th>Cadence</th><th>State</th><th>Next due (UTC)</th><th>Latest attempt</th><th>Saved snapshot</th><th>Actions</th></tr></thead><tbody>${items.map(r=>{const btn=(label,act)=>`<button class="ghost" data-kind="${esc(r.kind)}" data-action="${esc(act)}" onclick="changeReportSchedule(this.dataset.kind,this.dataset.action)">${esc(label)}</button>`;return `<tr><td>${esc(r.kind)}${r.owned?'':' (another owner)'}</td><td>${esc(r.cadence)}</td><td>${esc(r.state)}</td><td>${esc(r.next_due)}</td><td>${esc(r.last_outcome)}</td><td>${r.report_available?esc(r.generated_at):'Not available'}</td><td>${r.state==='ACTIVE'?btn('Pause','pause'):(r.owned?btn('Resume','resume'):'')+' '+btn('Remove','remove')}${r.report_available&&r.owned?['csv','xlsx','pdf','json'].map(f=>` <button class="ghost" data-kind="${esc(r.kind)}" data-format="${f}" onclick="downloadScheduledReport(this.dataset.kind,this.dataset.format)">${f.toUpperCase()}</button>`).join(''):''}</td></tr>`}).join('')||'<tr><td colspan="7">No schedules in this workspace</td></tr>'}</tbody></table></div>`;}
+async function refreshReportSchedules(){if(!reportAdmin())return;const panel=document.getElementById('report_schedule_panel');if(!panel)return;const epoch=++scheduledEpoch;try{const r=await (await scheduleHttp('')).json();if(document.getElementById('report_schedule_panel')!==panel||epoch!==scheduledEpoch)return;if(!Array.isArray(r.items))throw Error('Invalid schedule list');scheduledRows=r.items;document.getElementById('report_schedule_rows').innerHTML=scheduledTable(scheduledRows);scheduleStatus(panel,'Refreshed. Next due is a requested time, not guaranteed execution time.');}catch(e){scheduleStatus(panel,e.message);}}
+async function createReportSchedule(){if(!reportAdmin())return;const panel=document.getElementById('report_schedule_panel');if(!panel)return;const query=readReportParams();if(query.kind!=='history')query.limit=String(Math.min(10,Number(query.limit)||10));const cadence=document.getElementById('report_schedule_cadence')?.value||'daily',fingerprint=JSON.stringify({cadence,query});try{if(!scheduledRequest||scheduledRequest.fingerprint!==fingerprint)scheduledRequest={fingerprint,id:crypto.randomUUID()};await scheduleHttp('',{method:'POST',body:JSON.stringify({request_id:scheduledRequest.id,cadence,query})});scheduledRequest=null;if(document.getElementById('report_schedule_panel')===panel)await refreshReportSchedules();}catch(e){scheduleStatus(panel,e.message+'; refresh before retrying.');}}
+async function changeReportSchedule(kind,action){if(!reportAdmin()||!['pause','resume','remove'].includes(action))return;const panel=document.getElementById('report_schedule_panel'),r=scheduledRows.find(x=>x.kind===kind);if(!panel||!r||!confirm(action==='pause'?'Pause this schedule and remove its saved report?':action==='remove'?'Remove this paused schedule and its saved report?':'Resume this schedule?'))return;try{await scheduleHttp('/'+encodeURIComponent(kind),{method:'PUT',body:JSON.stringify({revision:r.revision,generation:r.generation,action})});if(document.getElementById('report_schedule_panel')===panel)await refreshReportSchedules();}catch(e){scheduleStatus(panel,e.message+'; refresh to obtain current revision.');}}
+async function downloadScheduledReport(kind,format){if(!reportAdmin()||!['json','csv','xlsx','pdf'].includes(format)||!scheduledRows.some(r=>r.kind===kind&&r.owned&&r.report_available))return;const panel=document.getElementById('report_schedule_panel');try{const response=await scheduleHttp('/'+encodeURIComponent(kind)+'/download?format='+encodeURIComponent(format));if(document.getElementById('report_schedule_panel')!==panel)return;const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download='aaditech-scheduled-'+kind+'.'+format;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){scheduleStatus(panel,e.message);}}
 
 async function renderFeatures() {
   const data = await api('/api/features');
@@ -1665,6 +1703,12 @@ async function changeRole(id, role) {
 // ---------------------------------------------------------------- agent setup / bundle
 
 async function renderAgentSetup() {
+  const readiness = await api('/api/v1/agent/readiness');
+  if (!readiness) return;
+  if (!readiness.ready) {
+    document.getElementById('app').innerHTML = '<h3>Agent deployment prerequisites</h3><p>The local portal is ready. Agent deployment requires an operator-configured HTTPS DNS hostname and a signed, approved Windows installer.</p><p>Current address: <code>' + esc(readiness.server_host || 'Not configured') + '</code></p><p>Loopback addresses work only on this PC. Configure trusted HTTPS before enrolling endpoints; then restart the server and return here.</p><span class="badge off">Agent deployment not ready</span>';
+    return;
+  }
   const data = await api('/api/agent-bundle');
   if (!data) return;
   const caLink = data.ca_cert
@@ -2076,13 +2120,82 @@ function cloudLatencyLabel(value) {
     ? value + ' ms' : 'N/A';
 }
 
+let ticketOffset = 0, ticketQuery = '', ticketStatus = '', ticketSeverity = '';
+let ticketPageRows = [];
+let ticketMutationPending = false;
+function ticketFilters() {
+  ticketQuery = (document.getElementById('ticket_filter_q')?.value || '').trim();
+  ticketStatus = document.getElementById('ticket_filter_status')?.value || '';
+  ticketSeverity = document.getElementById('ticket_filter_severity')?.value || '';
+  ticketOffset = 0;
+  renderIntegrations();
+}
+function ticketPage(delta) {
+  ticketOffset = Math.max(0, ticketOffset + delta);
+  renderIntegrations();
+}
+function ticketParams() {
+  return new URLSearchParams({q:ticketQuery,status:ticketStatus,severity:ticketSeverity});
+}
+async function changeTicketStatus(index) {
+  const row = ticketPageRows[index];
+  const status = document.getElementById('ticket_state_'+index)?.value;
+  if (ticketMutationPending || !row || !Array.isArray(row.allowed_transitions) || !row.allowed_transitions.includes(status)) return;
+  ticketMutationPending = true;
+  try {
+    const result = await api('/api/v1/tickets/'+encodeURIComponent(row.id)+'/status', {method:'PATCH',body:JSON.stringify({expected_status:row.status,status})});
+    if (result?.ok) await renderIntegrations();
+    else alert('Ticket update not confirmed. Refresh before retrying; another operator may have changed the state.');
+  } catch { alert('Ticket update not confirmed. Refresh before retrying.'); }
+  finally { ticketMutationPending = false; }
+}
+// Technician-only context is fetched on demand; never embedded in the list or CSV.
+async function openTicketContext(index) {
+  const ticket=ticketPageRows[index], panel=document.getElementById('ticket_context');
+  if(!panel || !ticket || ticket.system!=='internal')return;
+  const token=localStorage.getItem('auth_token'), root=document.createElement('section');
+  panel.replaceChildren(root);
+  const alive=()=>root.isConnected && localStorage.getItem('auth_token')===token;
+  const path='/api/v1/tickets/'+encodeURIComponent(ticket.id);
+  const request=async(suffix='',options={})=>{
+    const response=await fetch(path+suffix,{...options,cache:'no-store',credentials:'same-origin',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});
+    if(!response.ok)throw Error('Request not confirmed');return response.json();
+  };
+  const append=(tag,content,parent=root)=>{const e=document.createElement(tag);e.textContent=content;parent.append(e);return e;};
+  const heading=append('h4','Ticket '+ticket.id);const close=append('button','Close details');close.type='button';close.onclick=()=>{if(alive())panel.replaceChildren()};
+  const description=append('p','Loading ticket context…');description.style.whiteSpace='pre-wrap';
+  const list=append('div','');const status=append('p','');const more=append('button','Load more notes');more.type='button';more.hidden=true;
+  const noteLabel=append('label','Technician note (do not include secrets)');const input=append('textarea','');input.maxLength=4000;input.rows=4;input.setAttribute('aria-label',noteLabel.textContent);
+  const save=append('button','Save note');save.type='button';save.disabled=true;let pending=null,loading=false,offset=0;
+  async function load(reset=false){if(loading||!alive())return;loading=true;more.disabled=true;try{const data=await request('/notes?limit=20&offset='+(reset?0:offset));if(!alive())return;if(!Array.isArray(data.items))throw Error();if(reset)list.replaceChildren();for(const note of data.items){const item=append('article','',list);append('small','Technician '+note.actor_user_id+' · '+String(note.created_at),item);const body=append('p',note.body,item);body.style.whiteSpace='pre-wrap';}if(reset&&!data.items.length)append('p','No notes yet.',list);offset=data.next_offset;more.hidden=offset===null;status.textContent='';}catch{if(alive())status.textContent='Notes could not be loaded.';}finally{loading=false;more.disabled=false;}}
+  more.onclick=()=>load();
+  save.onclick=async()=>{if(!alive()||save.disabled||loading)return;const body=input.value;if(!body.trim())return;if(!pending){if(typeof crypto?.randomUUID!=='function'){status.textContent='Secure browser context required to save notes.';return;}pending={note_id:crypto.randomUUID(),body};}if(pending.body!==body){status.textContent='Restore the original note text to retry the unconfirmed request.';return;}save.disabled=true;input.disabled=true;
+    try{const result=await request('/notes',{method:'POST',body:JSON.stringify(pending)});if(!alive())return;if(!result.ok)throw Error();pending=null;input.value='';await load(true);if(alive())status.textContent='Note saved.';}catch{if(alive())status.textContent='Note save unconfirmed. Retry the same text; do not create a duplicate.';}finally{if(alive()){save.disabled=false;input.disabled=false;}}};
+  try{const detail=await request();if(!alive())return;if(detail.id!==ticket.id||detail.system!=='internal'||!Object.hasOwn(detail,'description'))throw Error();description.textContent=detail.description||'No issue context recorded.';save.disabled=false;await load(true);}catch{if(alive()){description.textContent='Ticket context unavailable.';save.disabled=true;}}
+}
+
+async function downloadTicketsCsv() {
+  try {
+    const token=localStorage.getItem('auth_token');
+    const response=await fetch('/api/v1/tickets/export?'+ticketParams(),{headers:token?{Authorization:'Bearer '+token}:{},credentials:'same-origin'});
+    if (!response.ok || !(response.headers.get('content-type')||'').includes('text/csv')) {alert('Ticket export unavailable. Narrow filters if needed.');return;}
+    const url=URL.createObjectURL(await response.blob());
+    const link=document.createElement('a');link.href=url;link.download='local_tickets.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  } catch {alert('Ticket export unavailable.');}
+}
+
 async function renderIntegrations() {
-  const [config, tickets, cloud] = await Promise.all([
+  const role=String(window.user?.role||'').toUpperCase();
+  const ticketAdmin=['ADMIN','SUPER_ADMIN'].includes(role);
+  const ticketWrite=ticketAdmin||['OPERATOR','OPERATION'].includes(role);
+  const [config, ticketResult, cloud] = await Promise.all([
     api('/api/tickets/config'),
-    api('/api/tickets/list'),
+    api('/api/tickets/list?'+ticketParams()+'&limit=50&offset='+ticketOffset+'&envelope=true'),
     api('/api/compliance/cloud-audit')
   ]);
-  if (!config || !tickets || !cloud) return;
+  if (!config || !ticketResult || !cloud) return;
+  const tickets=Array.isArray(ticketResult.items)?ticketResult.items:[];
+  ticketPageRows=tickets;
 
   const cs = cloud.summary || {};
   const connected = cloud.configured === true && cloud.status === 'CONNECTED';
@@ -2097,7 +2210,7 @@ async function renderIntegrations() {
     { label: "Azure AD Sync", value: connected ? (cs.azure_ad_sync || 'Unknown') : 'Not connected', sub: "Cloud connector state", icon: "shield", tone: "info" },
     { label: "Intune Enrollment", value: connected ? (cs.intune_enrolled_pct || 'N/A') : 'Not connected', sub: "Cloud connector state", icon: "devices", tone: "info" },
     { label: "BitLocker Encryption", value: protectedPercent, sub: `${measured.length} of ${agentRows.length} devices measured — agent-reported only`, icon: "key", tone: "info" },
-    { label: "Open Local Tickets", value: tickets.filter(t => t.status !== 'Closed').length, sub: "No external ticket sync", icon: "briefcase", tone: "accent" }
+    { label: "Tickets matching filters", value: ticketResult.pagination?.total ?? 'Unknown', sub: "No external ticket sync", icon: "briefcase", tone: "accent" }
   ]);
 
   app.innerHTML = `
@@ -2106,35 +2219,44 @@ async function renderIntegrations() {
         <h3>${ic('briefcase')} Helpdesk & Ticketing Integration</h3>
         <p class="muted">Local helpdesk record storage only. Provider preferences below do not activate a Jira, ServiceNow or Zendesk connector; no ticket is sent to those services.</p>
         <label>Ticketing System Provider</label>
-        <select id="ticket_sys" onchange="saveTicketConfig()">
+        <select id="ticket_sys" ${ticketAdmin?'':'disabled'} onchange="saveTicketConfig()">
           <option value="none" ${config.system === 'none' ? 'selected' : ''}>None — local only</option>
           <option value="jira" ${config.system === 'jira' ? 'selected' : ''}>Jira Service Management</option>
           <option value="servicenow" ${config.system === 'servicenow' ? 'selected' : ''}>ServiceNow ITSM</option>
           <option value="zendesk" ${config.system === 'zendesk' ? 'selected' : ''}>Zendesk Support</option>
         </select>
         <label>System URL / Domain</label>
-        <input id="ticket_url" value="${esc(config.url || '')}" onchange="saveTicketConfig()" placeholder="https://company.atlassian.net" />
+        <input id="ticket_url" ${ticketAdmin?'':'disabled'} value="${esc(config.url || '')}" onchange="saveTicketConfig()" placeholder="https://company.atlassian.net" />
         <label>Default Project / Queue Key</label>
-        <input id="ticket_proj" value="${esc(config.project || '')}" onchange="saveTicketConfig()" placeholder="ITSUP" />
+        <input id="ticket_proj" ${ticketAdmin?'':'disabled'} value="${esc(config.project || '')}" onchange="saveTicketConfig()" placeholder="ITSUP" />
         
         <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
           <h4>Create Direct Ticket</h4>
           <label>Issue Title</label>
-          <input id="t_title" placeholder="e.g., Disk Space Warning on WIN-DC01" />
+          <input id="t_title" maxlength="255" ${ticketWrite?'':'disabled'} placeholder="e.g., Disk Space Warning on WIN-DC01" />
+          <label for="t_description">Issue context (optional, technician-only)</label>
+          <textarea id="t_description" maxlength="4000" rows="4" ${ticketWrite?'':'disabled'} placeholder="Describe symptoms; do not include passwords, keys or other secrets."></textarea>
           <label>Target Host</label>
-          <input id="t_agent" placeholder="Enrolled device hostname (optional)" />
+          <input id="t_agent" maxlength="128" ${ticketWrite?'':'disabled'} placeholder="Enrolled device hostname (optional)" />
           <label>Severity</label>
-          <select id="t_sev">
+          <select id="t_sev" ${ticketWrite?'':'disabled'}>
+            <option value="Critical">Critical</option>
             <option value="High">High</option>
             <option value="Medium" selected>Medium</option>
             <option value="Low">Low</option>
           </select>
-          <button class="action" style="width:100%;margin-top:10px" onclick="createManualTicket()">${ic('plus')} Create Local Ticket</button>
+          <button class="action" style="width:100%;margin-top:10px" ${ticketWrite?'':'disabled'} onclick="createManualTicket()">${ic('plus')} Create Local Ticket</button>
         </div>
       </div>
 
       <div class="card" style="flex:2;min-width:320px">
         <h3>${ic('file-text')} Local Support Tickets — not externally synced</h3>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <input id="ticket_filter_q" maxlength="120" placeholder="Search tickets" value="${esc(ticketQuery)}" />
+          <select id="ticket_filter_status"><option value="">All states</option>${['Open','In Progress','Resolved','Closed'].map(x=>`<option ${ticketStatus===x?'selected':''}>${x}</option>`).join('')}</select>
+          <select id="ticket_filter_severity"><option value="">All severities</option>${['Low','Medium','High','Critical'].map(x=>`<option ${ticketSeverity===x?'selected':''}>${x}</option>`).join('')}</select>
+          <button class="ghost" onclick="ticketFilters()">Filter</button><button class="ghost" onclick="downloadTicketsCsv()">Export CSV</button>
+        </div>
         <div style="overflow-x:auto">
           <table>
             <thead>
@@ -2144,23 +2266,26 @@ async function renderIntegrations() {
                 <th>Title</th>
                 <th>Agent</th>
                 <th>Severity</th>
-                <th>Status</th>
+                <th>Status</th><th>Change state</th>
               </tr>
             </thead>
             <tbody>
-              ${tickets.map(t => `
+              ${tickets.map((t,index) => `
                 <tr>
                   <td><strong>${esc(t.id)}</strong></td>
                   <td><span class="badge info">${esc(t.system)}</span></td>
-                  <td>${esc(t.title)}</td>
+                  <td>${esc(t.title)} ${ticketWrite && t.system==='internal'?`<button class="ghost" onclick="openTicketContext(${index})">Details &amp; notes</button>`:''}</td>
                   <td>${esc(t.agent)}</td>
                   <td><span class="badge ${t.severity === 'High' ? 'off' : 'warn'}">${esc(t.severity)}</span></td>
-                  <td><span class="badge ok">${esc(t.status)}</span></td>
+                  <td><span class="badge info">${esc(t.status)}</span></td>
+                  <td>${ticketWrite && t.allowed_transitions?.length ? `<select id="ticket_state_${index}">${t.allowed_transitions.map(state=>`<option>${esc(state)}</option>`).join('')}</select><button class="ghost" onclick="changeTicketStatus(${index})">Apply</button>` : 'Read only'}</td>
                 </tr>
-              `).join('')}
+              `).join('') || '<tr><td colspan="7" class="muted">No matching tickets</td></tr>'}
             </tbody>
           </table>
         </div>
+        <div id="ticket_context" aria-live="polite"></div>
+        <div class="row"><button class="ghost" onclick="ticketPage(-50)" ${ticketOffset===0?'disabled':''}>Previous</button><button class="ghost" onclick="ticketPage(50)" ${ticketResult.pagination?.has_more?'':'disabled'}>Next</button></div>
       </div>
     </div>
 
@@ -2238,10 +2363,12 @@ async function saveTicketConfig() {
 
 async function createManualTicket() {
   const body = {
-    title: (document.getElementById('t_title')?.value || '').trim() || 'Manual System Alert',
+    title: (document.getElementById('t_title')?.value || '').trim(),
     agent: (document.getElementById('t_agent')?.value || '').trim(),
-    severity: document.getElementById('t_sev')?.value || 'Medium'
+    severity: document.getElementById('t_sev')?.value || 'Medium',
+    description: document.getElementById('t_description')?.value || ''
   };
+  if(!body.title){alert('Enter an issue title.');return;}
   const res = await api('/api/tickets/create', { method: 'POST', body: JSON.stringify(body) });
   if (res && res.ok) {
     alert(`Local ticket ${res.ticket.id} saved. No external service was contacted.`);
@@ -2489,6 +2616,55 @@ function patchMeasuredScore(row) {
     ? row.security_score : null;
 }
 
+// Maintenance planning is deliberately separate from patch execution.
+let maintenanceScope=null;
+let maintenanceCursor='',maintenanceBack=[],maintenanceRows=[],maintenanceNext=null,maintenanceBusy=false,maintenanceDraft=null;
+function maintenanceIdentity(){const u=window.user;return u?.id!=null&&typeof u?.tenant_id==='string'?String(u.id)+':'+u.tenant_id:null;}
+function maintenanceSyncScope(){const scope=maintenanceIdentity();if(scope!==maintenanceScope){maintenanceScope=scope;maintenanceDraft=null;maintenanceRows=[];maintenanceCursor='';maintenanceBack=[];maintenanceNext=null;}}
+function maintenanceRole(){return String(window.user?.role||'').toUpperCase();}
+function maintenanceCanWrite(){return ['ADMIN','SUPER_ADMIN','OPERATOR','OPERATION'].includes(maintenanceRole());}
+function maintenanceCanReview(row){return ['ADMIN','SUPER_ADMIN'].includes(maintenanceRole())&&String(window.user?.id??'')!==String(row.history?.[0]?.actor_id??'');}
+async function openPatchMaintenance(){maintenanceCursor='';maintenanceBack=[];await renderPatchMaintenance();}
+async function renderPatchMaintenance(){
+ maintenanceSyncScope();
+ const scope=maintenanceIdentity();
+ const result=await api('/api/v1/patch-maintenance/plans?limit=25'+(maintenanceCursor?'&after='+encodeURIComponent(maintenanceCursor):''));if(!result||maintenanceIdentity()!==scope)return;
+ maintenanceRows=Array.isArray(result.items)?result.items:[];maintenanceNext=result.next_cursor||null;
+ const canWrite=maintenanceCanWrite()&&Boolean(scope);
+ statCardsEl([{icon:'file-text',label:'Maintenance plans (page)',value:maintenanceRows.length,tone:'info'},{icon:'clock',label:'Reviewed (page)',value:maintenanceRows.filter(r=>r.state==='REVIEWED').length,tone:'info',sub:'Planning review only'},{icon:'shield',label:'Execution',value:'Not authorized',tone:'info'}]);
+ app.innerHTML=`<div class="card"><h3>Windows patch maintenance planning</h3><p class="muted">Planning only: select an enrolled device ID and a KB from its latest reported local update catalog (server receipt within 24 hours). Cached update evidence can be incomplete or stale. A different workspace administrator must review the plan before the proposed window. Neither review nor an active window authorizes or triggers installation. No execution, reboot, rollback or installation verification is performed here.</p><button class="ghost" onclick="gotoView('patches')">Back to patches</button> <button class="ghost" onclick="gotoView('fleet')">View device and KB evidence</button>${canWrite?`<div style="margin-top:12px"><label>Device ID</label><input id="mp_device" maxlength="64" value="${esc(maintenanceDraft?.body.device_id||'')}" placeholder="Exact enrolled device ID"><label>KB identifier</label><input id="mp_kb" maxlength="12" value="${esc(maintenanceDraft?.body.kb||'')}" placeholder="KB1234567"><label>Start (local browser time)</label><input id="mp_start" type="datetime-local"><label>End (local browser time)</label><input id="mp_end" type="datetime-local"><label>Reason (no credentials or secrets)</label><input id="mp_reason" maxlength="256" value="${esc(maintenanceDraft?.body.reason||'')}"><button class="action" onclick="submitMaintenanceDraft(false)">Create draft</button>${maintenanceDraft?'<button class="ghost" onclick="submitMaintenanceDraft(true)">Retry saved request</button><button class="ghost" onclick="discardMaintenanceDraft()">Discard retry</button>':''}<p class="muted">15 minutes to 8 hours; future window within 90 days. Retry preserves the same request ID and payload.</p></div>`:''}</div><div class="card"><h3>Local maintenance records</h3><button class="ghost" onclick="maintenancePage(false)" ${maintenanceBack.length?'':'disabled'}>Previous</button> <button class="ghost" onclick="maintenancePage(true)" ${maintenanceNext?'':'disabled'}>Next</button><div style="overflow-x:auto"><table><thead><tr><th>Device / KB</th><th>Window UTC</th><th>State</th><th>Reason / history</th><th>Actions</th></tr></thead><tbody>${maintenanceRows.map((r,i)=>`<tr><td>${esc(r.device_id)}<br>${esc(r.kb)}<br><small>${esc(r.id)}</small></td><td>${esc(r.start_at)}<br>${esc(r.end_at)}<br>${esc(r.window_state)}</td><td>${esc(r.state)}<br>Revision ${esc(r.revision)}<br>Installation not triggered</td><td>${esc(r.reason)}<br>${(r.history||[]).map(h=>`${esc(h.action)} · actor ${esc(h.actor_id)} · ${esc(h.at)}${h.evidence_event_id?' · evidence '+esc(h.evidence_event_id):''}`).join('<br>')}</td><td>${canWrite&&maintenanceCanReview(r)&&r.allowed_actions?.includes('REVIEW')?`<button class="ghost" onclick="changeMaintenancePlan(${i},true)">Review plan</button>`:''}${canWrite&&r.allowed_actions?.includes('CANCEL')?`<button class="ghost" onclick="changeMaintenancePlan(${i},false)">Cancel plan</button>`:''}${r.state==='REVIEWED'?`<button class="ghost" onclick="checkMaintenanceObservation(${i})">Check reported KB evidence</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5">No maintenance plans</td></tr>'}</tbody></table></div></div><div id="maintenance_observation"></div>`;
+}
+async function maintenancePage(next){if(maintenanceBusy)return;if(next&&maintenanceNext){maintenanceBack.push(maintenanceCursor);maintenanceCursor=maintenanceNext;}else if(!next&&maintenanceBack.length)maintenanceCursor=maintenanceBack.pop();else return;await renderPatchMaintenance();}
+function discardMaintenanceDraft(){if(!maintenanceBusy&&maintenanceDraft&&window.confirm('Discard this saved retry? If creation was committed, the plan may already exist; check the list first.')){maintenanceDraft=null;renderPatchMaintenance();}}
+async function submitMaintenanceDraft(retry){
+ maintenanceSyncScope();
+ const scope=maintenanceIdentity();
+ if(maintenanceBusy||!maintenanceCanWrite()||!scope)return;
+ try{
+  if(!retry){const v=id=>document.getElementById(id)?.value||'';const draft={device_id:v('mp_device').trim(),kb:v('mp_kb').trim().toUpperCase(),start_at:new Date(v('mp_start')).toISOString(),end_at:new Date(v('mp_end')).toISOString(),reason:v('mp_reason').trim()};if(maintenanceDraft&&Object.keys(draft).every(k=>draft[k]===maintenanceDraft.body[k]))retry=true;else{if(maintenanceDraft)throw Error('Retry the saved request before creating a different plan.');maintenanceDraft={body:{...draft,request_id:crypto.randomUUID()}};}}
+  if(!maintenanceDraft)return;
+  maintenanceBusy=true;
+  const response=await api('/api/v1/patch-maintenance/plans',{method:'POST',body:JSON.stringify(maintenanceDraft.body)});
+  if(maintenanceIdentity()!==scope){maintenanceSyncScope();return;}
+  if(response&&response.id===maintenanceDraft.body.request_id){maintenanceDraft=null;await openPatchMaintenance();}else{window.alert('Creation not confirmed. Retry the same saved request; no installation was triggered.');await renderPatchMaintenance();}
+ }catch(e){window.alert(e.message||'Plan creation unavailable');}finally{maintenanceBusy=false;}
+}
+async function changeMaintenancePlan(index,review){
+ if(maintenanceIdentity()!==maintenanceScope){maintenanceSyncScope();return;}
+ if(maintenanceBusy||!maintenanceCanWrite()||!maintenanceScope)return;const r=maintenanceRows[index];if(!r||!r.allowed_actions?.includes(review?'REVIEW':'CANCEL')||review&&!maintenanceCanReview(r))return;
+ if(!window.confirm(review?'Record planning review only? This does not authorize execution.':'Cancel this maintenance plan?'))return;
+ maintenanceBusy=true;try{const result=await api('/api/v1/patch-maintenance/plans/'+encodeURIComponent(r.id)+(review?'/review':'/cancel'),{method:'POST',body:JSON.stringify({expected_revision:r.revision})});if(!result)window.alert('Change not confirmed. Reload plan state before retrying.');await renderPatchMaintenance();}finally{maintenanceBusy=false;}
+}
+
+
+let maintenanceObservationSequence=0;
+async function checkMaintenanceObservation(index){
+ const scope=maintenanceIdentity(),r=maintenanceRows[index],sequence=++maintenanceObservationSequence;if(!scope||scope!==maintenanceScope||!r||r.state!=='REVIEWED')return;
+ const box=document.getElementById('maintenance_observation');if(!box)return;
+ const result=await api('/api/v1/patch-maintenance/plans/'+encodeURIComponent(r.id)+'/observations');
+ if(!result||scope!==maintenanceIdentity()||sequence!==maintenanceObservationSequence||document.getElementById('maintenance_observation')!==box||result.plan_id!==r.id||result.revision!==r.revision)return;
+ box.innerHTML=`<div class="card"><h3>Historical KB receipt — ${esc(r.kb)}</h3><p>${esc(result.observation)}</p><p>Receipt UTC: ${esc(result.received_at||'Not available')}; event ${esc(result.event_id||'Not available')}; ${esc(result.receipt_window||'')}</p><p class="muted">This is a reported observation, not an installation result. The receipt may contain previously captured data. No execution or independent postcondition is verified.</p></div>`;
+}
 async function renderPatches() {
   const [rawPatches, rawPosture] = await Promise.all([
     api('/api/v1/patches/summary'),
@@ -2557,7 +2733,7 @@ async function renderPatches() {
     </div>
 
     <div class="card">
-      <h3>${ic('file-text')} OS Security Patches & Software Updates</h3>
+      <h3>${ic('file-text')} OS Security Patches & Software Updates</h3><p class="muted">Approval metadata is separate from installed QFE and pending local catalog observations.</p><button class="ghost" onclick="gotoView('fleet')">View endpoint update evidence</button> <button class="ghost" onclick="openPatchMaintenance()">Maintenance planning</button>
       <div style="overflow-x:auto;margin-top:12px">
         <table>
           <thead>
@@ -2603,120 +2779,22 @@ async function approvePatch(kbId) {
 }
 
 // ---------------------------------------------------------------- Device Groups & Policies
-async function renderGroups() {
-  const [grps, pols] = await Promise.all([
-    api('/api/v1/groups') || [],
-    api('/api/v1/policies') || []
-  ]);
-
-  statCardsEl([
-    { label: 'Device Groups', value: grps.length, icon: 'users', tone: 'accent' },
-    { label: 'Active Policies', value: pols.length, icon: 'sliders', tone: 'accent' },
-    { label: 'Auto-Update Rollout', value: 'Active', icon: 'check', tone: 'good' }
-  ]);
-
-  app.innerHTML = `
-    <div class="card" style="margin-bottom:20px">
-      <h3>${ic('users')} Device Groups</h3>
-      <p class="muted">Organize laptops and servers into operational groups for targeted policy deployment.</p>
-      <div style="overflow-x:auto;margin-top:12px">
-        <table>
-          <thead>
-            <tr>
-              <th>Group Name</th>
-              <th>Description</th>
-              <th>Members</th>
-              <th>Assigned Policy</th>
-              <th>Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${grps.map(g => `
-              <tr>
-                <td><strong>${esc(g.name)}</strong></td>
-                <td>${esc(g.description)}</td>
-                <td><span class="badge info">${g.member_count} Devices</span></td>
-                <td><code>${esc(g.policy_id)}</code></td>
-                <td>${new Date(g.created_at).toLocaleDateString()}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-
-      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
-        <h4>Create New Device Group</h4>
-        <div class="row" style="gap:12px;margin-top:8px">
-          <input id="grp_name" placeholder="Group Name (e.g. Executive Laptops)" style="flex:2" />
-          <input id="grp_desc" placeholder="Description" style="flex:3" />
-          <button class="action" onclick="createGroup()">${ic('plus')} Create Group</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>${ic('sliders')} Agent Policies</h3>
-      <p class="muted">Define collection frequency, maintenance windows, and data retention rules.</p>
-      <div style="overflow-x:auto;margin-top:12px">
-        <table>
-          <thead>
-            <tr>
-              <th>Policy Name</th>
-              <th>Check-in Interval</th>
-              <th>Auto Update</th>
-              <th>Maintenance Mode</th>
-              <th>Retention Window</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${pols.map(p => `
-              <tr>
-                <td><strong>${esc(p.name)}</strong></td>
-                <td>${p.checkin_interval_sec} seconds</td>
-                <td><span class="badge ${p.auto_update ? 'on' : 'off'}">${p.auto_update ? 'Enabled' : 'Disabled'}</span></td>
-                <td><span class="badge ${p.maintenance_mode ? 'warn' : 'off'}">${p.maintenance_mode ? 'Active' : 'Off'}</span></td>
-                <td>${p.data_retention_days} Days</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-
-      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
-        <h4>Create Policy</h4>
-        <div class="row" style="gap:12px;margin-top:8px">
-          <input id="pol_name" placeholder="Policy Name" style="flex:2" />
-          <input id="pol_interval" type="number" value="30" placeholder="Interval (sec)" style="flex:1" />
-          <button class="action" onclick="createPolicy()">${ic('plus')} Create Policy</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-async function createGroup() {
-  const name = (document.getElementById('grp_name')?.value || '').trim();
-  const description = (document.getElementById('grp_desc')?.value || '').trim();
-  if (!name) return alert('Group name required');
-
-  const res = await api('/api/v1/groups', { method: 'POST', body: JSON.stringify({ name, description }) });
-  if (res) {
-    alert(`Group "${name}" created successfully!`);
-    renderGroups();
-  }
-}
-
-async function createPolicy() {
-  const name = (document.getElementById('pol_name')?.value || '').trim();
-  const checkin_interval_sec = parseInt(document.getElementById('pol_interval')?.value || '30', 10) || 30;
-  if (!name) return alert('Policy name required');
-
-  const res = await api('/api/v1/policies', { method: 'POST', body: JSON.stringify({ name, checkin_interval_sec }) });
-  if (res) {
-    alert(`Policy "${name}" created successfully!`);
-    renderGroups();
-  }
-}
+// Asset registry: desired metadata only; no agent policy rollout implied.
+let assetFilter={q:'',site:'',department:'',group_id:'',tag:'',after:''},assetBack=[],assetNext=null;
+const assetCanEdit=()=>String(window.user?.role||'').toUpperCase()==='SUPER_ADMIN';
+function assetUrl(exportPage=false){const q=new URLSearchParams({limit:'25'});for(const [k,v] of Object.entries(assetFilter))if(v)q.set(k,v);return '/api/v1/assets'+(exportPage?'/export':'')+'?'+q;}
+function assetRows(items){return items.map(r=>`<tr><td>${esc(r.hostname)}<br><small>${esc(r.device_id)}</small></td><td>${esc(r.profile.asset_tag||'—')}</td><td>${esc(r.profile.site||'—')} / ${esc(r.profile.department||'—')}</td><td>${esc(r.profile.owner_label||'—')} / ${esc(r.profile.assigned_user_label||'—')}</td><td>${esc(r.profile.tags.join(', '))}</td><td>${esc(r.group?.name||'Unassigned')}${r.reference_status==='UNRESOLVED'?' (unresolved reference)':''}</td><td>${esc(r.desired_policy?.name||'None')}<br><small>${esc(r.assignment_source)} — not verified applied</small></td><td><button class="ghost" data-id="${esc(r.device_id)}" onclick="assetDetails(this.dataset.id)">${assetCanEdit()?'View / edit':'View'}</button></td></tr>`).join('');}
+async function renderGroups(){const [page,groups,policies]=await Promise.all([api(assetUrl()),api('/api/v1/assets/catalog/groups?limit=50'),api('/api/v1/assets/catalog/policies?limit=50')]);if(!page||!groups||!policies)return;assetNext=page.next_after;statCardsEl([{label:'Assets on current page',value:page.items.length,icon:'devices',tone:'info'},{label:'Groups on catalog page',value:groups.items.length,icon:'users',tone:'info'},{label:'Desired policies on catalog page',value:policies.items.length,icon:'sliders',tone:'info'}]);app.innerHTML=`<div class="card"><h3>Asset inventory and assignments</h3><p class="muted">Administrative labels and desired policy references only. No endpoint rollout, retirement, employee identity verification or compliance is implied.</p><div class="row">${[['q','Hostname / asset tag'],['site','Site'],['department','Department'],['group_id','Group ID'],['tag','Tag']].map(([k,label])=>`<label>${label}<input id="asset_filter_${k}" value="${esc(assetFilter[k])}"></label>`).join('')}<button class="action" onclick="assetSearch()">Filter</button><button class="ghost" onclick="assetExport()">Export page CSV</button></div><table><thead><tr><th>Device</th><th>Asset tag</th><th>Site / department</th><th>Owner / assignee labels</th><th>Tags</th><th>Group</th><th>Desired policy</th><th>Details</th></tr></thead><tbody>${assetRows(page.items)||'<tr><td colspan="8">No matching devices.</td></tr>'}</tbody></table><div class="row"><button class="ghost" ${assetBack.length?'':'disabled'} onclick="assetPrev()">Previous</button><button class="ghost" ${assetNext?'':'disabled'} onclick="assetAdvance()">Next</button></div></div><div id="asset_detail"></div><div class="card"><h3>Group catalog (first 50)</h3><p class="muted">Use a group ID in the assignment editor. Catalog rows do not claim member counts.</p><table><tbody>${groups.items.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(g.id)}</td><td>${esc(g.policy_id||'No policy')}</td></tr>`).join('')}</tbody></table>${assetCanEdit()?`<label>Group name<input id="grp_name" maxlength="128"></label><label>Description<input id="grp_desc" maxlength="500"></label><label>Desired policy ID (optional)<input id="grp_policy"></label><button class="action" onclick="createGroup()">Create group</button>`:''}</div><div class="card"><h3>Desired policy catalog (first 50)</h3><p class="muted">Stored configuration preferences, not effective agent configuration.</p><table><thead><tr><th>Name</th><th>ID</th><th>Check-in seconds</th><th>Auto update preference</th><th>Maintenance preference</th><th>Retention days</th></tr></thead><tbody>${policies.items.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.id)}</td><td>${esc(p.checkin_interval_sec??'Unknown')}</td><td>${esc(p.auto_update??'Unknown')}</td><td>${esc(p.maintenance_mode??'Unknown')}</td><td>${esc(p.data_retention_days??'Unknown')}</td></tr>`).join('')}</tbody></table>${assetCanEdit()?`<label>Name<input id="pol_name" maxlength="128"></label><label>Desired interval (seconds)<input id="pol_interval" type="number" value="300" min="1" max="86400"></label><label>Desired retention days<input id="pol_retention" type="number" value="90" min="1" max="3650"></label><label><input id="pol_update" type="checkbox">Auto update preference</label><label><input id="pol_maintenance" type="checkbox">Maintenance preference</label><button class="action" onclick="createPolicy()">Create desired policy</button>`:''}</div>`;}
+function assetSearch(){for(const k of ['q','site','department','group_id','tag'])assetFilter[k]=(document.getElementById('asset_filter_'+k)?.value||'').trim();assetFilter.after='';assetBack=[];return renderGroups();}
+function assetAdvance(){if(!assetNext)return;assetBack.push(assetFilter.after);assetFilter.after=assetNext;return renderGroups();}
+function assetPrev(){if(!assetBack.length)return;assetFilter.after=assetBack.pop();return renderGroups();}
+async function assetExport(){const token=localStorage.getItem('auth_token');if(!token)return alert('Sign in required');const r=await fetch(assetUrl(true),{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)return alert('Asset export unavailable');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download='asset_inventory_page.csv';a.click();URL.revokeObjectURL(url);}
+let assetEditing=null;
+async function assetDetails(id){const a=await api('/api/v1/assets/'+encodeURIComponent(id));if(!a)return;assetEditing=a;const el=document.getElementById('asset_detail');if(!el)return;const p=a.profile;el.innerHTML=`<div class="card"><h3>${esc(a.hostname)} — assignment revision ${esc(a.revision)}</h3><p>First recorded enrollment: ${esc(a.first_seen_at||'Unknown')}; last check-in: ${esc(a.last_seen_at||'Unknown')}</p><p>Desired policy: ${esc(a.desired_policy?.name||'None')} (${esc(a.assignment_source)}); not verified applied.</p>${['asset_tag','site','department','owner_label','assigned_user_label','group_id','policy_id','tags'].map(k=>`<label>${esc(k.replaceAll('_',' '))}<input id="asset_edit_${k}" ${assetCanEdit()?'':'readonly'} value="${esc(k==='tags'?p.tags.join(', '):p[k]??'')}"></label>`).join('')}${assetCanEdit()?'<button class="action" onclick="assetSave()">Save assignment</button>':''}<h4>Recorded assignment history</h4><table><thead><tr><th>Revision</th><th>Actor ID</th><th>Recorded at</th><th>Assignment snapshot</th></tr></thead><tbody>${a.history.map(h=>`<tr><td>${esc(h.revision)}</td><td>${esc(h.actor_id)}</td><td>${esc(h.recorded_at)}</td><td>${esc(JSON.stringify(h.profile))}</td></tr>`).join('')}</tbody></table></div>`;}
+let assetPending=null;
+async function assetSave(){if(!assetCanEdit()||!assetEditing)return;const a=assetEditing,profile={};for(const k of ['asset_tag','site','department','owner_label','assigned_user_label','group_id','policy_id','tags']){const v=(document.getElementById('asset_edit_'+k)?.value||'').trim();profile[k]=k==='tags'?v.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean):['group_id','policy_id'].includes(k)?v||null:v;}const fingerprint=JSON.stringify([a.device_id,a.revision,profile]);if(assetPending?.fingerprint!==fingerprint)assetPending={fingerprint,request_id:crypto.randomUUID()};const result=await api('/api/v1/assets/'+encodeURIComponent(a.device_id),{method:'PUT',body:JSON.stringify({expected_revision:a.revision,request_id:assetPending.request_id,profile})});if(!result)return;assetPending=null;await renderGroups();await assetDetails(a.device_id);}
+async function createGroup(){if(!assetCanEdit())return;const name=(document.getElementById('grp_name')?.value||'').trim(),description=(document.getElementById('grp_desc')?.value||'').trim(),policy_id=(document.getElementById('grp_policy')?.value||'').trim();if(!name)return alert('Group name required');const r=await api('/api/v1/assets/catalog/groups',{method:'POST',body:JSON.stringify({request_id:crypto.randomUUID(),name,description,policy_id:policy_id||null})});if(r)await renderGroups();}
+async function createPolicy(){if(!assetCanEdit())return;const name=(document.getElementById('pol_name')?.value||'').trim(),checkin_interval_sec=Number(document.getElementById('pol_interval')?.value),data_retention_days=Number(document.getElementById('pol_retention')?.value);if(!name||!Number.isInteger(checkin_interval_sec)||checkin_interval_sec<1||checkin_interval_sec>86400||!Number.isInteger(data_retention_days)||data_retention_days<1||data_retention_days>3650)return alert('Invalid desired policy');const r=await api('/api/v1/assets/catalog/policies',{method:'POST',body:JSON.stringify({request_id:crypto.randomUUID(),name,checkin_interval_sec,data_retention_days,auto_update:!!document.getElementById('pol_update')?.checked,maintenance_mode:!!document.getElementById('pol_maintenance')?.checked})});if(r)await renderGroups();}
 
 // ---------------------------------------------------------------- Data Retention & Webhooks
 async function renderRetention() {

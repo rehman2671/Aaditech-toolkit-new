@@ -162,7 +162,7 @@
     <!-- All-users Start Menu entry for configuring the server after install.
          The PowerShell GUI requests UAC elevation on first launch. -->
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ITTK_SETUP_MENU" Name="IT-Toolkit">
+      <Directory Id="IttkSetupMenu" Name="IT-Toolkit">
         <Component Id="AgentSetupMenu" Guid="D14039B5-2A35-4CC7-A618-B2A8A0EE4A51">
           <Shortcut Id="AgentSetupMenuShortcut"
                     Name="Configure Agent Server"
@@ -170,8 +170,8 @@
                     Target="[SystemFolder]WindowsPowerShell\v1.0\powershell.exe"
                     Arguments="-NoProfile -STA -ExecutionPolicy Bypass -File &quot;[INSTALLFOLDER]Configure-Agent-GUI.ps1&quot;"
                     WorkingDirectory="INSTALLFOLDER" />
-          <RemoveFolder Id="RemoveAgentSetupMenu" Directory="ITTK_SETUP_MENU" On="uninstall" />
-          <RegistryValue Root="HKLM" Key="SOFTWARE\ITToolkit\Agent"
+          <RemoveFolder Id="RemoveAgentSetupMenu" Directory="IttkSetupMenu" On="uninstall" />
+          <RegistryValue Root="HKCU" Key="SOFTWARE\ITToolkit\Agent"
                          Name="SetupShortcutInstalled" Type="integer" Value="1" KeyPath="yes" />
         </Component>
       </Directory>

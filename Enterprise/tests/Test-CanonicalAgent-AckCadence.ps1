@@ -24,7 +24,8 @@ $script:FlushBackoff = 0
 $script:QueryRows = ''
 $script:PendingSnapshot = $null
 $script:Persisted = @()
-$script:Updates = @()
+$script:EventAcks = @()
+$script:LocalAckMode = 'valid'
 $script:SnapshotAcks = 0
 $script:Sent = @()
 $script:Mode = 'valid'
@@ -49,15 +50,18 @@ function Invoke-SQLite {
         $script:Persisted += $script:PendingSnapshot
         return
     }
-    if ($Query -match '^\s*UPDATE outbox') {
-        $script:Updates += $Query
-        return
-    }
-    if ($Query -match '^\s*UPDATE telemetry_outbox') {
+    if ($Query -match "^\s*UPDATE telemetry_outbox SET status='delivered' WHERE status='pending' AND batch_id='(?<id>[a-f0-9]{32})'; SELECT changes\(\);") {
         if ($null -eq $script:PendingSnapshot) { throw 'No snapshot to acknowledge' }
+        if ($Matches.id -cne $script:PendingSnapshot.batch_id) { throw 'Acknowledged wrong local batch' }
+        if ($script:LocalAckMode -eq 'throw') { throw 'Simulated atomic SQLite rollback' }
+        if ($script:LocalAckMode -eq 'zero') { return '0' }
+        # Model the trigger, not a separate UPDATE of event rows. The companion
+        # Python regression executes the production trigger against real SQLite.
+        $ackIds = ConvertFrom-Json -InputObject $script:PendingSnapshot.event_ids
+        $script:EventAcks += [pscustomobject]@{ Ids = @($ackIds) }
         $script:SnapshotAcks++
         $script:PendingSnapshot = $null
-        return
+        return '1'
     }
     throw "Unexpected SQLite mock SQL: $Query"
 }
@@ -69,6 +73,7 @@ function Get-FreshAgentSnapshot {
     }
 }
 function Get-AgentHostname { return 'TEST-PC' }
+function Get-AgentOsDescription { return 'Windows isolated fixture' }
 function Get-QueueInstanceId { return '0123456789abcdef0123456789abcdef' }
 function Get-AgentIP { return '127.0.0.1' }
 function Get-InstalledAgentVersion { return '1.1.2' }
@@ -133,7 +138,7 @@ $result = Send-AgentBatch -Config $cfg
 Assert-True ($result -eq 1) 'same response ACK accepts one event'
 Assert-True ($script:Sent[-1] -ceq $lostBody) 'network retry sends identical HTTP bytes'
 Assert-True ($script:Snapshots -eq ($priorSamples + 1)) 'retry MUST NOT recollect snapshot'
-Assert-True ($script:Updates[-1] -match 'WHERE status=''pending'' AND id IN \(17\)') 'only local row 17 delivered'
+Assert-True (($script:EventAcks[-1].Ids -join ',') -eq '17') 'only local row 17 delivered atomically'
 $storedEvent = $script:Sent[-1] | ConvertFrom-Json
 Assert-True ($storedEvent.events[0].client_msg_id -eq '0123456789abcdef0123456789abcdef:17') 'N28 stable event ID preserved'
 Assert-True ($null -eq $script:PendingSnapshot) 'matching ACK retires snapshot'
@@ -155,7 +160,27 @@ foreach ($badIds in @('[21,21]', '[21,23]', '21', '["21",22]', '[null,22]')) {
 $script:PendingSnapshot.event_ids = $multiIds
 Assert-True ((Send-AgentBatch -Config $cfg) -eq 2) 'multi-event replay succeeds'
 Assert-True ($script:Sent[-1] -ceq $multiBody) 'multi-event replay exact bytes'
-Assert-True ($script:Updates[-1] -match 'id IN \(21,22\)') 'both exact event IDs retired'
+Assert-True (($script:EventAcks[-1].Ids -join ',') -eq '21,22') 'both exact event IDs retired atomically'
+
+# An HTTP ACK does not retire a batch if the local atomic write fails. A retry
+# must preserve the body and cannot recollect or acknowledge another event.
+$script:QueryRows = '[{"id":31,"kind":"health","payload":"{}","sanitized":1,"created_at":"2026-11-17 00:00:00"}]'
+$script:Mode = 'valid'
+$priorAcks = $script:SnapshotAcks
+$script:LocalAckMode = 'throw'
+Assert-True ((Send-AgentBatch -Config $cfg) -eq 0) 'SQLite failure is not delivery'
+$localRetryBody = $script:PendingSnapshot.body_json
+$priorSamples = $script:Snapshots
+$script:LocalAckMode = 'zero'
+Assert-True ((Send-AgentBatch -Config $cfg) -eq 0) 'zero SQLite changes is not delivery'
+Assert-True ($script:SnapshotAcks -eq $priorAcks) 'no partial event acknowledgement'
+Assert-True ($script:PendingSnapshot.body_json -ceq $localRetryBody) 'failed local ACK retains exact request'
+$script:LocalAckMode = 'valid'
+$script:Mode = 'duplicate'
+Assert-True ((Send-AgentBatch -Config $cfg) -eq 1) 'duplicate server ACK permits local recovery'
+Assert-True ($script:Sent[-1] -ceq $localRetryBody) 'local recovery replays identical bytes'
+Assert-True ($script:Snapshots -eq $priorSamples) 'local recovery never recollects'
+Assert-True (($script:EventAcks[-1].Ids -join ',') -eq '31') 'only recovered batch event retired'
 
 # Bad HTTP 2xx and partial ACKs must keep one durable pending snapshot; the
 # saved payload must survive every error until an exact matching response.

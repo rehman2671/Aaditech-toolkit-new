@@ -29,7 +29,7 @@ try{
   const lock=operation=>withLocalSetupLock({confirmation:'ACQUIRE_LOCAL_SETUP_LOCK_ONLY',lockRoot},operation);
   conn=await mysql.createConnection({...options,database:db});
   const result=await lock(({assertHeld})=>initializeFreshMySqlSchema(conn,policy,assertHeld));
-  assert.equal(result.migrations_applied,24);assert.equal(result.clean_schema_verified,true);assert.equal(result.bootstrap_ready,true);assert.equal(result.database_binding_verified,true);
+  assert.equal(result.migrations_applied,26);assert.equal(result.clean_schema_verified,true);assert.equal(result.bootstrap_ready,true);assert.equal(result.database_binding_verified,true);
   const [[row]]=await conn.query('SELECT installation_id,identity_sha256 FROM installation_database_identity');assert.equal(row.installation_id,identity.installation_id);assert.equal(row.identity_sha256,identity.identity_sha256);
   for(const table of ['users','devices','companies','tenants','user_workspace_memberships','remediation_policies']){const [[r]]=await conn.query('SELECT COUNT(*) AS n FROM '+table);assert.equal(Number(r.n),0)}
   const pool={query:(...a)=>conn.query(...a),getConnection:async()=>({query:(...a)=>conn.query(...a),beginTransaction:()=>conn.beginTransaction(),commit:()=>conn.commit(),rollback:()=>conn.rollback(),release:()=>{},destroy:()=>conn.destroy()})};
@@ -50,7 +50,7 @@ try{
   conn=await mysql.createConnection({...options,database:db});
   await assert.rejects(()=>lock(({assertHeld})=>initializeFreshMySqlSchema(conn,policy,assertHeld)));conn=undefined;
   assert.deepEqual(await readdir(lockRoot),['setup.lock']);
-  const [[n]]=await admin.query('SELECT COUNT(*) AS n FROM `'+db+'`.schema_migrations');assert.equal(Number(n.n),24);
-  console.log('PASS: signed 24-migration fresh schema, exact factory seed removal, persistent identity and occupied refusal; no application activation.');
+  const [[n]]=await admin.query('SELECT COUNT(*) AS n FROM `'+db+'`.schema_migrations');assert.equal(Number(n.n),26);
+  console.log('PASS: signed 26-migration fresh schema, exact factory seed removal, persistent identity and occupied refusal; no application activation.');
  },null,files);
 }finally{if(conn)conn.destroy();if(admin){try{if(created)await admin.query('DROP DATABASE `'+db+'`')}finally{await admin.end()}}await rm(root,{recursive:true,force:true})}

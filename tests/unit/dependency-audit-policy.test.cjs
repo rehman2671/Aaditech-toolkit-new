@@ -12,7 +12,7 @@ test('rejects inconsistent exit code and malformed output',()=>{assert.throws(()
 
 test('uses two distinct private npm configs, isolates cache, cleans after callback',()=>{
  const fs=require('node:fs');let root;
- withIsolatedNpmConfig(env=>{root=env.HOME;assert.notEqual(env.NPM_CONFIG_USERCONFIG,env.NPM_CONFIG_GLOBALCONFIG);assert.equal(fs.statSync(root).mode&0o777,0o700);for(const f of [env.NPM_CONFIG_USERCONFIG,env.NPM_CONFIG_GLOBALCONFIG]){assert.equal(fs.statSync(f).mode&0o777,0o600);assert.equal(fs.readFileSync(f,'utf8'),'')}assert.equal(env.NPM_TOKEN,undefined)});
+ withIsolatedNpmConfig(env=>{root=env.HOME;assert.notEqual(env.NPM_CONFIG_USERCONFIG,env.NPM_CONFIG_GLOBALCONFIG);if(process.platform!=='win32')assert.equal(fs.statSync(root).mode&0o777,0o700);for(const f of [env.NPM_CONFIG_USERCONFIG,env.NPM_CONFIG_GLOBALCONFIG]){if(process.platform!=='win32')assert.equal(fs.statSync(f).mode&0o777,0o600);assert.equal(fs.readFileSync(f,'utf8'),'')}assert.equal(env.NPM_TOKEN,undefined)});
  assert.equal(fs.existsSync(root),false);
 });
 test('actual npm accepts isolated config without registry access', {skip:process.platform!=='linux'},()=>{

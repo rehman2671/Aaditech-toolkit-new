@@ -37,3 +37,22 @@ Enterprise/deploy/backups/
 .env.candidate-*
 .env.previous-*
 .env.switch-*
+
+.env.mysql.local
+local-server.*.log
+
+.local-tools/
+artifacts/diagnostic-agent/
+
+.local-lab/
+
+# Never ship machine-specific installation state
+.local-*/
+artifacts/
+Enterprise/agent/wix/stage/
+*.sqlite*
+*.pfx
+*.key
+*.pem
+.env.*
+!.env.example

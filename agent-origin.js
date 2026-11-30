@@ -15,6 +15,12 @@ function isPublicDns(host) {
 export function resolveAgentOrigin(request, branding = {}) {
   // Any deployed runtime, including absent/staging/development NODE_ENV,
   // must use operator-owned SERVER_HOST over HTTPS. Host headers are untrusted.
+  // Explicit same-PC lab: fixed loopback HTTPS origin; never derive from headers.
+  if (process.env.LOCAL_PORTAL_SETUP === 'enabled' && process.env.SERVER_HOST === '127.0.0.1' &&
+      process.env.LOCAL_LAB_AGENT_ORIGIN === 'https://127.0.0.1:3443' &&
+      ['127.0.0.1', '::ffff:127.0.0.1', '::1'].includes(request?.socket?.remoteAddress)) {
+    return { host: '127.0.0.1:3443', protocol: 'https' };
+  }
   const production = process.env.NODE_ENV !== 'test';
   if (production) {
     const host = String(process.env.SERVER_HOST || '').trim();

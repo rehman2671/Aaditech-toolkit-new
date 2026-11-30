@@ -31,7 +31,7 @@ const seeds=Object.freeze({
  remediation_policies:{columns:['id'],rows:[['clean_temp'],['restart_spooler'],['reset_network'],['clear_bits']]},
  tenants:{columns:['id'],rows:[[factoryTenant]]}
 });
-const protectedTables=['schema_migrations','installation_database_identity','system_settings','users','tenants','companies','devices','user_workspace_memberships','troubleshooting_incidents','troubleshooting_diagnostic_plans','troubleshooting_employee_bindings','troubleshooting_incident_reviews','troubleshooting_incident_review_events','troubleshooting_diagnostic_consent','troubleshooting_diagnostic_consent_events','troubleshooting_hazard_assessments'];
+const protectedTables=['schema_migrations','installation_database_identity','system_settings','users','tenants','companies','devices','user_workspace_memberships','troubleshooting_incidents','troubleshooting_diagnostic_plans','troubleshooting_employee_bindings','troubleshooting_incident_reviews','troubleshooting_incident_review_events','troubleshooting_diagnostic_consent','troubleshooting_diagnostic_consent_events','troubleshooting_hazard_assessments','tickets','ticket_notes','operations_incidents','operations_incident_events','operations_resources','operations_http_monitors','operations_http_checks','operations_software_policies','operations_software_policy_events','operations_software_packages','operations_software_package_events','operations_software_jobs','operations_software_job_events'];
 const quoted=x=>{if(!id(x))fail();return '\x60'+x+'\x60'};
 async function readPrivate(path,max,entry){
  const s=await lstat(path);if(!s.isFile()||s.nlink!==1||s.uid!==process.geteuid()||(s.mode&0o7777)!==0o600||s.size<1||s.size>max||entry&&s.size!==entry.size)fail();
@@ -48,7 +48,7 @@ async function readPrivate(path,max,entry){
 export function selectSignedMigrationEntries(files){
  if(!Array.isArray(files))fail();
  const selected=files.filter(x=>typeof x?.path==='string'&&x.path.startsWith(prefix)&&x.path.endsWith('.sql')).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
- if(selected.length!==24||selected.some((e,i)=>!new RegExp('^'+prefix+String(i+1).padStart(3,'0')+'_[a-z0-9_]+\\.sql$').test(e.path)||!Number.isSafeInteger(e.size)||e.size<1||e.size>1048576||!hex(e.sha256)))fail();
+ if(selected.length!==30||selected.some((e,i)=>!new RegExp('^'+prefix+String(i+1).padStart(3,'0')+'_[a-z0-9_]+\\.sql$').test(e.path)||!Number.isSafeInteger(e.size)||e.size<1||e.size>1048576||!hex(e.sha256)))fail();
  return Object.freeze(selected.map(e=>Object.freeze({path:e.path,size:e.size,sha256:e.sha256})));
 }
 export async function admitSignedFreshMigrations(input){
@@ -58,7 +58,7 @@ export async function admitSignedFreshMigrations(input){
  if(manifest.sha256!==pins.trustedManifestSha256)fail();
  rejectDuplicateJsonKeys(manifest.text);const entries=selectSignedMigrationEntries(JSON.parse(manifest.text).files),files=[];
  for(const e of entries){const b=await readPrivate(join(pins.stagedDirectory,'payload',e.path),1048576,e);files.push(Object.freeze({name:e.path.slice(prefix.length),sql:b.text}))}
- const history=planMigrationHistory(files,[]);if(history.pending.length!==24||history.pending.some((x,i)=>x.checksum!==entries[i].sha256))fail();
+ const history=planMigrationHistory(files,[]);if(history.pending.length!==30||history.pending.some((x,i)=>x.checksum!==entries[i].sha256))fail();
  if(JSON.stringify(before)!==JSON.stringify(await inspectStagedLanBundle(pins)))fail();
  return Object.freeze({manifest_sha256:pins.trustedManifestSha256,files:Object.freeze(files),history:history.pending});
 }
@@ -148,7 +148,7 @@ export async function initializeFreshMySqlSchema(connection,input,assertHeld){
   await guard();await connection.commit();transaction=false;
   await guard();const released=await query(connection,'SELECT RELEASE_LOCK(?) AS released',[lockName]);if(released?.length!==1||released[0].released!==1)fail();
   await assertHeld();done=true;
-  return Object.freeze({schema_version:1,database_name:p.databaseName,release_sha256:admitted.manifest_sha256,migrations_applied:24,factory_seed_rows_removed:Object.values(seeds).reduce((n,s)=>n+s.rows.length,0),installation_id:local.installation_id,identity_sha256:local.identity_sha256,database_binding_verified:true,clean_schema_verified:true,bootstrap_ready:true,services_started:false,installation_authorized:false,production_accepted:false});
+  return Object.freeze({schema_version:1,database_name:p.databaseName,release_sha256:admitted.manifest_sha256,migrations_applied:30,factory_seed_rows_removed:Object.values(seeds).reduce((n,s)=>n+s.rows.length,0),installation_id:local.installation_id,identity_sha256:local.identity_sha256,database_binding_verified:true,clean_schema_verified:true,bootstrap_ready:true,services_started:false,installation_authorized:false,production_accepted:false});
  }finally{
   // Connection destruction releases a session lock; external setup lock
   // must remain held/retained on every failed or uncertain mutation.
@@ -188,7 +188,7 @@ export async function verifyInitializedFreshMySqlSchema(connection,input,assertH
   if(protectedTables.some(t=>!names.includes(t))||Object.keys(seeds).some(t=>!names.includes(t)))fail();
   const rows=await query(connection,'SELECT version,name,checksum FROM schema_migrations');
   const history=planMigrationHistory(admitted.files,rows);
-  if(history.pending.length!==0||history.applied.length!==24)fail();
+  if(history.pending.length!==0||history.applied.length!==30)fail();
   if(await assertDatabaseIdentity(connection,p.identity)!==local.installation_id)fail();
   const settings=await query(connection,'SELECT setting_key,setting_value FROM system_settings LIMIT 2');
   if(settings?.length!==1||settings[0].setting_key!=='branding')fail();
@@ -206,7 +206,7 @@ export async function verifyInitializedFreshMySqlSchema(connection,input,assertH
   const released=await query(connection,'SELECT RELEASE_LOCK(?) AS released',[lockName]);
   if(released?.length!==1||released[0].released!==1)fail();
   await assertHeld();done=true;
-  return Object.freeze({schema_version:1,database_name:p.databaseName,release_sha256:admitted.manifest_sha256,migrations_verified:24,installation_id:local.installation_id,identity_sha256:local.identity_sha256,database_binding_verified:true,clean_bootstrap_verified:true,read_only:true,api_activation_authorized:false,production_accepted:false});
+  return Object.freeze({schema_version:1,database_name:p.databaseName,release_sha256:admitted.manifest_sha256,migrations_verified:30,installation_id:local.installation_id,identity_sha256:local.identity_sha256,database_binding_verified:true,clean_bootstrap_verified:true,read_only:true,api_activation_authorized:false,production_accepted:false});
  }finally{
   if(!done&&connection&&typeof connection.destroy==='function'){
    if(tx)try{await connection.rollback()}catch{}

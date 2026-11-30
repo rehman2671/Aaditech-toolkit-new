@@ -34,7 +34,7 @@ async function scan(p){
  const mig=await directory(p.migrationsDirectory),migrationNames=(await readdir(p.migrationsDirectory)).sort();
  if(migrationNames.some(x=>x!=='README.md'&&!/^\d{3}_[a-z0-9_]+\.sql$/.test(x)))fail();
  const sql=migrationNames.filter(x=>x.endsWith('.sql'));
- if(sql.length!==24||sql.some((x,i)=>!x.startsWith(String(i+1).padStart(3,'0')+'_')))fail();
+ if(sql.length!==30||sql.some((x,i)=>!x.startsWith(String(i+1).padStart(3,'0')+'_')))fail();
  const items=[...['oci-layout','index.json'].map(x=>({source:join(p.runtimeRoot,x),path:'runtime/'+x,max:small})),...blobNames.map(x=>({source:join(content,x),path:'runtime/blobs/sha256/'+x,max})),...sql.map(x=>({source:join(p.migrationsDirectory,x),path:'database/migrations/'+x,max:small}))];
  let total=0;
  for(const item of items){
@@ -87,7 +87,7 @@ export async function prepareUnsignedLanRelease(input){
  const after=await scan(p);
  if(after.items.length!==source.items.length||after.items.some((x,i)=>x.path!==source.items[i].path||!same(x.stat,source.items[i].stat)))fail();
  const migrations=selectSignedMigrationEntries(entries),history=planMigrationHistory(await Promise.all(migrations.map(async e=>({name:e.path.split('/').pop(),sql:await readVerified(join(root,e.path),e)}))),[]);
- if(history.pending.length!==24||history.pending.some((f,i)=>f.checksum!==migrations[i].sha256))fail();
+ if(history.pending.length!==30||history.pending.some((f,i)=>f.checksum!==migrations[i].sha256))fail();
  const images=await verifyOfflineOciGraph({architecture:p.architecture,entries,readMetadata:async(path,e)=>{const raw=await readVerified(join(root,path),e);rejectDuplicateJsonKeys(raw);return JSON.parse(raw)}});
  const manifest=join(candidate,'manifest.json'),bytes=Buffer.from(JSON.stringify({schema_version:1,installation_mode:'intranet',files:entries.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)})+'\n');
  if(bytes.length>2*1024*1024)fail();const fd=await open(manifest,constants.O_WRONLY|constants.O_CREAT|constants.O_EXCL|constants.O_NOFOLLOW,0o600);
@@ -95,5 +95,5 @@ export async function prepareUnsignedLanRelease(input){
  const digest=sha(bytes);const result=await verifyLanBundle({root,manifest,trustedManifestSha256:digest});if(!result.verified||result.files!==entries.length)fail();
  for(const d of [...dirs].sort((a,b)=>b.length-a.length))await syncDir(d);
  await directory(p.destinationParent,true,parent);await syncDir(p.destinationParent);
- return Object.freeze({schema_version:1,candidate_directory:candidate,manifest_sha256:digest,files:entries.length,migrations:24,architecture:p.architecture,oci_descriptor_graph_verified:images.length===3,publisher_signature_verified:false,strict_tar_profile_verified:false,installation_authorized:false,production_accepted:false});
+ return Object.freeze({schema_version:1,candidate_directory:candidate,manifest_sha256:digest,files:entries.length,migrations:30,architecture:p.architecture,oci_descriptor_graph_verified:images.length===3,publisher_signature_verified:false,strict_tar_profile_verified:false,installation_authorized:false,production_accepted:false});
 }

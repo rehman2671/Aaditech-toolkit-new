@@ -25,7 +25,15 @@ async function runContractValidation() {
 
   const serverJsPath = path.join(__dirname, 'server.js');
   assert.ok(fs.existsSync(serverJsPath), 'server.js must exist');
-  const serverCode = fs.readFileSync(serverJsPath, 'utf8');
+  let serverCode = fs.readFileSync(serverJsPath, 'utf8');
+  // Include only local modules whose exported route registrar is actually invoked.
+  const entryCode = serverCode;
+  for (const imported of entryCode.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](\.\/[^'"]+)['"]/g)) {
+    const names = imported[1].split(',').map(n => n.trim());
+    if (names.some(n => /^register\w+Routes$/.test(n) && entryCode.includes(n + '(app,'))) {
+      serverCode += '\n' + fs.readFileSync(path.join(__dirname, imported[2]), 'utf8');
+    }
+  }
 
   // Extract all route registrations from server.js
   const routeRegex = /app\.(get|post|put|delete|patch)\(\s*(\[[^\]]+\]|'[^']+'|\"[^\"]+\")/g;

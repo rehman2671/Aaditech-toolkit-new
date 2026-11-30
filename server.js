@@ -5,6 +5,20 @@ import {createRuntimeShutdown,createTaskTracker} from './runtime-shutdown.js';
 import {createHttpWorkTracker,installHttpRouteTracking} from './http-work-tracker.js';
 import { destinationFingerprint } from './notification-destination.js';
 import {csvRow,deviceEventsFilename} from './safe-csv-export.js';
+import {registerFleetEvidenceRoutes,redactRestrictedCollectorPayload} from './fleet-evidence.js';
+import {registerPatchMaintenanceRoutes} from './patch-maintenance.js';
+import {registerHealthPolicyRoutes} from './health-policy.js';
+import {registerAlertOperationsRoutes} from './alert-operations.js';
+import {registerAssetRoutes} from './asset-registry.js';
+import {registerReportCenterRoutes} from './report-center.js';
+import {registerReportScheduleRoutes,startReportScheduleWorker} from './report-schedules.js';
+import {registerSoftwareInventoryRoutes} from './software-inventory.js';
+import {registerSoftwarePolicyRoutes} from './software-policy.js';
+import {registerDeploymentRoutes} from './software-deployment.js';
+import {registerLicenseEvidenceRoutes} from './license-evidence.js';
+import {registerTicketWorkflowRoutes} from './ticket-workflow.js';
+import {registerOperationsRoutes} from './operations-center.js';
+import {registerMonitorRoutes,startOperationsWorker} from './operations-monitors.js';
 import { approvedGithubBuildConfig, readApprovedBuildStatus, dispatchApprovedBuild } from './github-build-release.js';
 /**
  * ARCHITECTURAL HARD PREREQUISITE: STATELESSNESS FOR MULTI-INSTANCE / CLUSTER DEPLOYMENTS
@@ -43,6 +57,15 @@ import {registerDeviceObservationRoutes} from './device-observation-routes.js';
 import { isValidSetupKey, isSeededDemoPasswordHash } from './setup-security.js';
 import { validateEnrollmentIdentity, validateFreshEnrollment, matchesEnrolledDeviceIdentifier, extractEnrolledDeviceHeaderToken, validateDeviceRevocationRequest, validatePendingCommandReconciliation } from './enrollment-security.js';
 import { resolveAgentOrigin } from './agent-origin.js';
+// Explicit local portal setup keeps agent artifact HTTPS policy unchanged.
+function resolveSetupOrigin(req) {
+  if (process.env.LOCAL_PORTAL_SETUP === 'enabled' && process.env.SERVER_HOST === '127.0.0.1' &&
+      ['127.0.0.1', '::ffff:127.0.0.1', '::1'].includes(req.socket?.remoteAddress)) {
+    return { host: '127.0.0.1', protocol: 'http' };
+  }
+  return resolveAgentOrigin(req);
+}
+
 import { resolveVerifiedUserPrincipal, requiresPersistedUserAuthorization } from './auth-principal.js';
 import { isPlatformSettingsAdmin } from './platform-settings-admin.js';
 import { belongsToCurrentTenant, publicDeviceRecord } from './device-visibility.js';
@@ -170,9 +193,19 @@ const PORT = process.env.PORT || 3000;
 // Trust front-end reverse proxies (Nginx / Cloud Run) for rate limiting & IP resolution
 app.set('trust proxy', 1);
 
-// Security Headers (Helmet) - configured to allow portal iframe embedding
+// The existing portal uses inline scripts, styles and event handlers. Keep
+// those working while restricting resources and connections to this origin.
 app.use(helmet({
-  contentSecurityPolicy: false,
+  contentSecurityPolicy: {
+    directives: {
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      scriptSrcAttr: ["'unsafe-inline'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      connectSrc: ["'self'"],
+      // The local HTTP lab must remain usable without an HTTPS redirect.
+      upgradeInsecureRequests: null
+    }
+  },
   crossOriginEmbedderPolicy: false,
   crossOriginResourcePolicy: { policy: "cross-origin" }
 }));
@@ -182,6 +215,14 @@ app.use(compression());
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// Body-parser errors otherwise fall through to Express's development HTML
+// handler, which discloses parser stacks and filesystem paths.
+app.use((err,req,res,next)=>{
+  if(err?.type==='entity.parse.failed')return res.status(400).json({error:'INVALID_JSON'});
+  if(err?.type==='entity.too.large')return res.status(413).json({error:'PAYLOAD_TOO_LARGE'});
+  if(err?.type==='encoding.unsupported'||err?.type==='charset.unsupported')return res.status(415).json({error:'UNSUPPORTED_ENCODING'});
+  return next(err);
+});
 app.use(cookieParser());
 
 // ---------------- RATE LIMITING SUBSYSTEM ----------------
@@ -913,7 +954,9 @@ app.use(httpWork.wrap(async (req, res, next) => {
     (p.startsWith('/api/commands/') && p.endsWith('/result')) ||
     (p.startsWith('/api/v1/commands/') && p.endsWith('/result')) ||
     p === '/api/agent/heartbeat' ||
-    p === '/api/v1/agent/heartbeat';
+    p === '/api/v1/agent/heartbeat' ||
+    p === '/api/v1/agent/collection-policy' ||
+    /^\/api\/v1\/agent\/software-jobs\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\/(?:claim|receipt|postcheck)$/i.test(p);
 
   if (isAgentEndpoint) {
     return authenticateAgentOrUser(req, res, next);
@@ -1035,6 +1078,12 @@ registerIncidentReviewRoutes(app,db);
 registerDiagnosticConsentRoutes(app,db);
 registerServerConfigurationRoutes(app,db);
 registerDeviceObservationRoutes(app,db);
+registerAssetRoutes(app,db,csvRow,logAudit);
+registerReportCenterRoutes(app,db,csvRow,logAudit);
+const reportSchedules=registerReportScheduleRoutes(app,db,csvRow,logAudit);
+registerFleetEvidenceRoutes(app,db,csvRow);
+registerPatchMaintenanceRoutes(app,db);
+registerHealthPolicyRoutes(app,db);
 
 // Devices (Canonical v1 + Legacy aliases /api/devices and /api/agents)
 app.get(['/api/v1/devices', '/api/devices', '/api/agents'], async (req, res) => {
@@ -1441,6 +1490,18 @@ async function getAtomicTelemetryAlertPlans(dev, measured) {
   return plans;
 }
 
+// Only built-in read-only collector identifiers cross this boundary. Script
+// paths and executable content are never accepted from this policy response.
+app.get('/api/v1/agent/collection-policy',async(req,res)=>{
+  res.setHeader('Cache-Control','no-store');
+  if(req.authType!=='agent'||!req.device?.tenant_id)return res.status(403).json({error:'ENROLLED_AGENT_REQUIRED'});
+  try{
+    const features=await db.getFeatures();
+    const names=['disk_health','software_inventory','system_health','windows_updates','hardware_inventory'];
+    return res.json({version:1,features:names.map(name=>({name,enabled:features.some(f=>f.name===name&&f.enabled===true)})),generated_at:new Date().toISOString()});
+  }catch{return res.status(503).json({error:'COLLECTION_POLICY_UNAVAILABLE'})}
+});
+
 // Telemetry Ingestion (Canonical v1 + Legacy alias /api/ingest)
 app.post(['/api/v1/ingest/telemetry', '/api/ingest'], agentLimiter, validateBody(telemetryIngestSchema), async (req, res) => {
   const agentVer = req.headers['x-agent-version'] || req.body.agent_version || getAgentVersion();
@@ -1505,6 +1566,8 @@ app.post(['/api/v1/ingest/telemetry', '/api/ingest'], agentLimiter, validateBody
     devUpdates.memory_usage = measured.ram === null ? null : measured.ram.toFixed(1) + '%';
     devUpdates.disk_free = measured.disk === null ? null : measured.disk + ' GB';
     devUpdates.disk_free_gb = measured.disk;
+    const diskTotal=metrics?.disk?.total_gb;
+    devUpdates.disk_total_gb=typeof diskTotal==='number'&&Number.isFinite(diskTotal)&&diskTotal>0&&diskTotal<=1000000&&measured.disk!==null&&diskTotal>=measured.disk?diskTotal:null;
     // Server-created evidence clock, independent of agent-supplied timestamp.
     devUpdates.telemetry_reported_at = new Date();
   }
@@ -2058,32 +2121,7 @@ app.delete('/api/v1/alerts/rules/:id', requireRole(['SUPER_ADMIN']), async (req,
   res.status(200).json({ success: true, message: "Alert rule removed" });
 });
 
-app.post(['/api/v1/alerts/:id/acknowledge', '/api/alerts/:id/ack', '/api/alerts/:id/acknowledge'], requireRole(['SUPER_ADMIN', 'OPERATOR']), async (req, res) => {
-  const alertId = parseInt(req.params.id, 10);
-  const alt = await db.getAlertById(alertId);
-  if (!alt || String(alt.tenant_id) !== String(req.user?.tenant_id)) {
-    return res.status(404).json({ error: "Alert not found" });
-  }
-
-  await db.updateAlert(alertId, { status: "acknowledged" });
-  alt.status = "acknowledged";
-  logAudit(req.user, "ALERT_ACKNOWLEDGED", `Alert:${alertId}`, { alert_title: alt.rule_name || alt.message }, req);
-  res.json({ ok: true, alert: alt });
-});
-
-app.post(['/api/v1/alerts/:id/resolve', '/api/alerts/:id/resolve'], requireRole(['SUPER_ADMIN', 'OPERATOR']), async (req, res) => {
-  const alertId = parseInt(req.params.id, 10);
-  const alt = await db.getAlertById(alertId);
-  if (!alt || String(alt.tenant_id) !== String(req.user?.tenant_id)) {
-    return res.status(404).json({ error: "Alert not found" });
-  }
-
-  await db.resolveAlert(alertId);
-  alt.status = "resolved";
-  alt.resolved_at = new Date().toISOString();
-  logAudit(req.user, "ALERT_RESOLVED", `Alert:${alertId}`, { alert_title: alt.rule_name || alt.message }, req);
-  res.json({ ok: true, alert: alt });
-});
+registerAlertOperationsRoutes(app,db,csvRow,logAudit);
 
 // Per-workspace webhook settings are owned by that workspace SUPER_ADMIN.
 // Global legacy webhook settings are intentionally NOT inherited or dispatched.
@@ -2421,7 +2459,7 @@ app.post('/api/v1/settings/retention/batch-receipts',
 // Setup status (Canonical v1 + Legacy alias)
 app.get(['/api/v1/setup/status', '/api/setup/status'], async (req, res) => {
   res.set('Cache-Control','no-store');
-  if(REQUIRE_SECURE_SETUP){try{return res.json({...await readPersistentSetupStatus(db),server_host:resolveAgentOrigin(req)?.host??null})}catch{return res.status(503).json({error:'SETUP_UNAVAILABLE'})}}
+  if(REQUIRE_SECURE_SETUP){try{return res.json({...await readPersistentSetupStatus(db),server_host:resolveSetupOrigin(req)?.host??null})}catch{return res.status(503).json({error:'SETUP_UNAVAILABLE'})}}
   const branding = await db.getBranding();
   res.json({
     setup_complete: branding.setup_complete,
@@ -2466,7 +2504,7 @@ app.post(['/api/v1/setup', '/api/setup'], async (req, res, next) => {
   if(REQUIRE_SECURE_SETUP){
     if(!req.isInitialSetup||!isValidSetupKey(req.headers['x-setup-token'],INITIAL_SETUP_TOKEN))return res.status(403).json({error:'FORBIDDEN'});
     if(Buffer.byteLength(admin_password,'utf8')>72)return res.status(400).json({error:'WEAK_INITIAL_PASSWORD',detail:'Password must not exceed 72 UTF-8 bytes.'});
-    const origin=resolveAgentOrigin(req);
+    const origin=resolveSetupOrigin(req);
     if(!origin||server_host!==origin.host)return res.status(400).json({error:'SETUP_INVALID',detail:'Use the operator-configured HTTPS server hostname.'});
     try{
       const freshIdentityPolicy=process.env.AADITECH_BOUND_REPORTS==='enabled'?cleanSetupIdentityPolicy(process.env):null;
@@ -2574,7 +2612,7 @@ app.get(['/api/v1/events', '/api/events'], async (req, res) => {
   if (!req.user?.tenant_id) return res.status(403).json({ error: 'TENANT_REQUIRED' });
   const list = await db.getEvents(req.query.hostname || null, limit + offset,
     req.query.kind || null, req.user.tenant_id);
-  sendPaginated(req, res, list, 100, 500);
+  sendPaginated(req, res, list.map(redactRestrictedCollectorPayload), 100, 500);
 });
 
 // Commands (Canonical v1 + Legacy alias)
@@ -2761,80 +2799,13 @@ app.post(['/api/commands/:id/result', '/api/v1/commands/:id/result'], agentLimit
 });
 
 
-// Software (Canonical v1 + Legacy alias)
-app.get(['/api/v1/software/search', '/api/software/search'], async (req, res) => {
-  const q = (req.query.q || "").toLowerCase();
-  const tenantId = req.user?.tenant_id;
-  if (!tenantId) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const agents = await db.getDevices({ tenant_id: tenantId });
-  const results = [];
+// Software: latest installed-software collector evidence, never running-process inference.
+registerSoftwareInventoryRoutes(app,db,csvRow);
+registerSoftwarePolicyRoutes(app,db);
+registerDeploymentRoutes(app,db,agentLimiter);
 
-  for (const a of agents) {
-    const rawProcs = await db.getDeviceProcesses(a.id);
-    let apps = (rawProcs || []).map(p => ({
-      DisplayName: p.name || p.process_name,
-      DisplayVersion: "1.0.0",
-      Publisher: "Local System",
-      Path: p.path || p.executable_path || "System"
-    }));
-    if (q) {
-      apps = apps.filter(app => app.DisplayName.toLowerCase().includes(q) || app.Publisher.toLowerCase().includes(q));
-    }
-    results.push({
-      hostname: a.hostname,
-      apps
-    });
-  }
-
-  res.json({ results, agents: agents.length });
-});
-
-app.get(['/api/v1/software/export', '/api/software/export'], async (req, res) => {
-  const tenantId = req.user?.tenant_id;
-  if (!tenantId) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const agents = await db.getDevices({ tenant_id: tenantId });
-  let csv = 'Hostname,Application,Version,Publisher\n';
-  for (const a of agents) {
-    const procs = await db.getDeviceProcesses(a.id);
-    for (const p of procs) {
-      csv += csvRow([a.hostname,p.name||'','1.0.0','Local System']);
-    }
-  }
-  res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', 'attachment; filename="software_inventory.csv"');
-  res.send(csv);
-});
-
-// License (Canonical v1 + Legacy alias)
-app.get(['/api/v1/license/compliance', '/api/license/compliance'], async (req, res) => {
-  const tenantId = req.user?.tenant_id;
-  if (!tenantId) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const agents = await db.getDevices({ tenant_id: tenantId });
-  res.json({
-    compliance: agents.map(a => ({
-      hostname: a.hostname,
-      windows_ok: false,
-      windows_status: "UNKNOWN",
-      windows_key_last5: "N/A",
-      office_ok: false,
-      office_status: "NOT_CONFIGURED",
-      office_key_last5: "N/A"
-    }))
-  });
-});
-
-app.get(['/api/v1/license/export', '/api/license/export'], async (req, res) => {
-  const tenantId = req.user?.tenant_id;
-  if (!tenantId) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const agents = await db.getDevices({ tenant_id: tenantId });
-  let csv = 'Hostname,WindowsStatus,OfficeStatus,Compliant\n';
-  for (const a of agents) {
-    csv += csvRow([a.hostname,'UNKNOWN','NOT_CONFIGURED','UNKNOWN']);
-  }
-  res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', 'attachment; filename="license_compliance.csv"');
-  res.send(csv);
-});
+// Admin-only historical activation observations, not license attestation.
+registerLicenseEvidenceRoutes(app,db,csvRow,requireRole);
 
 // Reports (Canonical v1 + Legacy alias)
 app.get(['/api/v1/reports/fleet', '/api/report/fleet'], async (req, res) => {
@@ -2867,7 +2838,7 @@ app.get(['/api/v1/reports/device/:id', '/api/report/agent/:id'], async (req, res
     return res.send(csv);
   }
   const events = await db.getEvents(agent.hostname, 100, null, req.user.tenant_id, agent.id);
-  res.json(events);
+  res.json(events.map(redactRestrictedCollectorPayload));
 });
 
 // Features (Canonical v1 + Legacy alias)
@@ -3217,6 +3188,12 @@ async function resolveAuthorizedBootstrapToken(req) {
   return null;
 }
 
+// Readiness exposes no enrollment credential or generated executable content.
+app.get('/api/v1/agent/readiness', (req, res) => {
+  const origin = resolveAgentOrigin(req);
+  res.json({ ready: Boolean(origin), server_host: process.env.SERVER_HOST || null,
+    reason: origin ? null : 'HTTPS_DNS_HOSTNAME_REQUIRED' });
+});
 // Agent bundle & downloads (Canonical v1 + Legacy aliases)
 app.get(['/api/v1/agent-bundle', '/api/agent-bundle', '/api/v1/agent/bundle'], async (req, res) => {
   const branding = await db.getBranding();
@@ -3490,36 +3467,10 @@ app.post(['/api/v1/remediation/trigger', '/api/remediation/trigger'], requireRol
   if (!policy) return res.status(400).json({ error: 'UNAPPROVED_REMEDIATION_ACTION' });
   if (!policy.enabled) return res.status(403).json({ error: 'REMEDIATION_POLICY_DISABLED' });
 
-  const commandId = crypto.randomUUID();
-  let queued = false;
-  try {
-    queued = await db.queueCommandInDb({
-      id: commandId,
-      device_id: device.id,
-      agent_id: device.id,
-      hostname: device.hostname,
-      kind: 'run-script',
-      command_type: 'run-script',
-      payload: { script_name: 'Remediate-' + policy.action_type + '.ps1' },
-      status: 'pending',
-      dispatched_by: req.user?.username || 'admin'
-    }, process.env.NODE_ENV === 'test' ? undefined :
-      { tenantId, tokenHash: device.device_token_hash });
-  } catch (error) {
-    if (error.message === 'COMMAND_CREDENTIAL_CHANGED') {
-      return res.status(409).json({ error: 'DEVICE_CREDENTIAL_NOT_ACTIVE' });
-    }
-  }
-  if (!queued) return res.status(503).json({ error: 'COMMAND_QUEUE_UNAVAILABLE' });
-  const action = 'Queued approved remediation: ' + policy.action_type;
-  const log = await db.logRemediation({
-    tenant_id: tenantId, hostname: device.hostname, policy_name: policy.name,
-    action, status: 'pending'
-  });
-  logAudit(req.user, 'REMEDIATION_TRIGGERED', 'Device:' + device.hostname,
-    { action_type: policy.action_type, policy_id: policy.id, command_id: commandId,
-      status: 'pending' }, req);
-  return res.json({ ok: true, log, command_id: commandId, status: 'pending' });
+  // No approved executor or Remediate-* script is shipped. Do not enqueue a
+  // command the worker cannot execute or record a successful repair from it.
+  return res.status(503).json({ error: 'REMEDIATION_EXECUTOR_NOT_IMPLEMENTED',
+    queued: false, repair_verified: false });
 });
 
 // ---------------- GAP FULFILLMENT: TICKETING INTEGRATION ----------------
@@ -3537,38 +3488,7 @@ app.put(['/api/v1/tickets/config', '/api/tickets/config'], requireRole(['SUPER_A
     return res.json({ ok: true, config: updated });
   });
 
-app.get(['/api/v1/tickets', '/api/v1/tickets/list', '/api/tickets/list'], async (req, res) => {
-  if (!req.user?.tenant_id) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const tickets = await db.getTickets(req.user.tenant_id);
-  sendPaginated(req, res, tickets, 50, 500);
-});
-
-app.post(['/api/v1/tickets', '/api/v1/tickets/create', '/api/tickets/create'], requireRole(['SUPER_ADMIN', 'OPERATOR']), validateBody(createTicketSchema), async (req, res) => {
-  const { title, agent, severity, description } = req.body;
-  if (!req.user?.tenant_id) return res.status(403).json({ error: 'TENANT_REQUIRED' });
-  const cfg = await db.getTenantTicketConfig(req.user.tenant_id);
-  const newId = `${cfg.project || 'ITSUP'}-${crypto.randomUUID()}`;
-  // This endpoint creates an internal helpdesk record only. It does not
-  // contact Jira, ServiceNow or Zendesk, so never claim external sync.
-  if (agent) {
-    const target = await db.getDeviceByHostname(agent);
-    if (!belongsToCurrentTenant(req.user, target)) {
-      return res.status(404).json({ error: 'Target agent/device not found' });
-    }
-  }
-  const ticket = {
-    id: newId,
-    tenant_id: req.user.tenant_id,
-    system: 'internal',
-    title: title || `Issue reported on ${agent || 'Host'}`,
-    status: "Open",
-    severity: severity || "Medium",
-    agent: agent || ''
-  };
-  await db.createTicket(ticket);
-  logAudit(req.user, "TICKET_CREATED", `Ticket:${newId}`, { title: ticket.title, severity: ticket.severity }, req);
-  return res.json({ ok: true, ticket, external_sync: 'NOT_CONNECTED' });
-});
+registerTicketWorkflowRoutes(app,db,{requireRole,csvRow,logAudit,belongsToCurrentTenant,validateCreate:validateBody(createTicketSchema)});
 
 // ---------------- GAP FULFILLMENT: CLOUD & HYBRID AUDIT ----------------
 // No Microsoft Graph/OAuth transport is implemented. Environment variable
@@ -3609,6 +3529,8 @@ app.get(['/api/v1/compliance/cloud-audit', '/api/compliance/cloud-audit'], async
 });
 
 // Serve portal static files
+const operationsStore=registerOperationsRoutes(app,db,{csvRow,logAudit});
+const operationMonitors=registerMonitorRoutes(app,operationsStore,{logAudit});
 const portalPath = path.join(__dirname, 'Enterprise', 'portal');
 app.use(express.static(portalPath));
 
@@ -3640,8 +3562,8 @@ if (!runningUnderVitest) {
       process.exit(1);
     }
   }
-  serverInstance = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`IT-Toolkit Enterprise Portal running on http://0.0.0.0:${PORT}`);
+  serverInstance = app.listen(PORT, process.env.SERVER_HOST || '127.0.0.1', () => {
+    console.log(`IT-Toolkit Enterprise Portal running on http://${process.env.SERVER_HOST || '127.0.0.1'}:${PORT}`);
   });
   if (!isProduction) {
     await initDbPool().catch(e => {
@@ -3652,9 +3574,11 @@ if (!runningUnderVitest) {
   db.initRetentionScheduler(3600000);
   // Each PM2 worker may poll; DB-atomic leases enforce one owner per job.
   const stopOutbox=isProduction?startNotificationOutboxWorker():async()=>{};
+  const stopReportSchedules=isProduction?startReportScheduleWorker(reportSchedules,{onError:code=>console.warn(code)}):async()=>{};
+  const stopOperations=isProduction?startOperationsWorker(operationsStore,operationMonitors,{onError:code=>console.warn(code)}):async()=>{};
   shutdownController=createRuntimeShutdown({
     stopAccepting:()=>new Promise((resolve,reject)=>{serverInstance.close(err=>err?reject(err):resolve());serverInstance.closeIdleConnections?.()}),
-    stopBackground:async()=>{await Promise.all([stopOutbox(),db.stopDatabaseBackgroundWork()])},
+    stopBackground:async()=>{await Promise.all([stopOutbox(),stopReportSchedules(),stopOperations(),db.stopDatabaseBackgroundWork()])},
     drain:async()=>{await httpWork.sealAndDrain();await auditTasks.drain();await db.drainDatabaseWork()},
     closeResources:()=>db.closeDatabaseResources()
   });

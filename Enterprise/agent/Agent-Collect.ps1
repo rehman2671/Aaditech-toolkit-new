@@ -23,19 +23,25 @@ if ($ElevatedOnce) {
     exit 3
 }
 
+# PS2EXE has no script file path; resolve its actual executable directory.
+$script:AgentScriptRoot = $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($script:AgentScriptRoot)) {
+    $script:AgentScriptRoot = Split-Path -Parent ([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName)
+}
+
 function Resolve-ToolkitRoot {
     # Installed layout:  <InstallRoot>\Scripts\Modules, <InstallRoot>\Config
     # Repo layout:       <repo>\Scripts\Modules,       <repo>\Config
     $candidates = @(
-        (Join-Path $PSScriptRoot 'Scripts\Modules'),
-        (Join-Path $PSScriptRoot '..\..\Scripts\Modules')
+        (Join-Path $script:AgentScriptRoot 'Scripts\Modules'),
+        (Join-Path $script:AgentScriptRoot '..\..\Scripts\Modules')
     )
     foreach ($c in $candidates) {
         if (Test-Path (Join-Path $c 'SanitizeEngine.psm1')) {
             return Split-Path (Split-Path $c -Parent) -Parent   # <root>\Scripts\Modules -> <root>
         }
     }
-    return $PSScriptRoot
+    return $script:AgentScriptRoot
 }
 $script:RepoRoot    = Resolve-ToolkitRoot
 $script:ModulesPath = Join-Path $script:RepoRoot 'Scripts\Modules'
@@ -60,6 +66,27 @@ function Test-IsElevated {
         return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     }
     catch { return $false }
+}
+
+function Get-AgentOsDescription {
+    # Environment.OSVersion in an unmanifested PS2EXE can report NT 6.2
+    # on newer Windows. Query the OS provider instead of the host manifest.
+    if ($script:AgentOsDescription) { return $script:AgentOsDescription }
+    try {
+        $os = Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop
+        if ($os.Caption -and $os.Version -and $os.BuildNumber) {
+            $script:AgentOsDescription = '{0} (version {1}, build {2})' -f ([string]$os.Caption).Trim(), $os.Version, $os.BuildNumber
+            return $script:AgentOsDescription
+        }
+    } catch { }
+    try {
+        $os = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction Stop
+        if ($os.CurrentBuildNumber) {
+            $script:AgentOsDescription = 'Windows (build {0}.{1})' -f $os.CurrentBuildNumber, $os.UBR
+            return $script:AgentOsDescription
+        }
+    } catch { }
+    return 'Windows (version unavailable)'
 }
 
 # Compatibility function: never stage or delegate any privileged work.
@@ -278,7 +305,7 @@ function Ensure-ClientCert {
             bootstrap_token = $Config.token
             hostname        = $hn
             device_uid      = "dev-uid-$($hn.ToLower())"
-            os_version      = [System.Environment]::OSVersion.VersionString
+            os_version      = Get-AgentOsDescription
             agent_version   = (Get-InstalledAgentVersion)
         } | ConvertTo-Json -Compress
 
@@ -364,7 +391,7 @@ function Add-BundledSqliteToPath {
     # stock Windows (no system-wide SQLite needed). Prepend that directory to
     # PATH so the shared ToolkitData module's `sqlite3` lookup finds it.
     $candidates = @(
-        $PSScriptRoot,
+        $script:AgentScriptRoot,
         (Join-Path $script:RepoRoot 'Scripts\Modules')
     ) | Select-Object -Unique
     foreach ($dir in $candidates) {
@@ -411,6 +438,22 @@ CREATE TABLE IF NOT EXISTS telemetry_outbox (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_telemetry_pending ON telemetry_outbox (status) WHERE status='pending';
+-- A single UPDATE of telemetry_outbox now atomically acknowledges associated rows.
+-- Upgrade-compatible: older versions could already acknowledge/prune some event rows.
+CREATE TRIGGER IF NOT EXISTS aaditech_atomic_telemetry_ack_v1
+AFTER UPDATE OF status ON telemetry_outbox
+WHEN OLD.status='pending' AND NEW.status='delivered'
+BEGIN
+  SELECT CASE WHEN json_valid(OLD.event_ids)<>1 THEN RAISE(ABORT,'Invalid stored event IDs') END;
+  SELECT CASE WHEN json_type(OLD.event_ids)<>'array' OR json_array_length(OLD.event_ids)>50
+    THEN RAISE(ABORT,'Invalid stored event IDs') END;
+  SELECT CASE WHEN EXISTS(SELECT 1 FROM json_each(OLD.event_ids) WHERE type<>'integer' OR value<=0)
+    OR (SELECT COUNT(DISTINCT value) FROM json_each(OLD.event_ids))<>json_array_length(OLD.event_ids)
+    THEN RAISE(ABORT,'Invalid stored event IDs') END;
+  SELECT CASE WHEN EXISTS(SELECT 1 FROM outbox WHERE id IN (SELECT value FROM json_each(OLD.event_ids))
+    AND status NOT IN ('pending','delivered')) THEN RAISE(ABORT,'Invalid queued event state') END;
+  UPDATE outbox SET status='delivered' WHERE status='pending' AND id IN (SELECT value FROM json_each(OLD.event_ids));
+END;
 CREATE TABLE IF NOT EXISTS executed_commands (
   command_id   INTEGER PRIMARY KEY,
   status       TEXT NOT NULL,
@@ -578,34 +621,86 @@ function Invoke-AgentScript {
     # Read-Host would block forever and stall the collection cycle. Run each
     # script in an isolated child PowerShell with stdin fed from NUL (EOF makes
     # any Read-Host return immediately) and a hard timeout, then return output.
-    $psExe = if ($PSVersionTable.PSEdition -eq 'Core') {
-        Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    } else {
-        (Get-Process -Id $PID).Path
+    # In a PS2EXE host the current process is the agent, not powershell.exe.
+    # Always invoke the Windows PowerShell engine explicitly. EncodedCommand
+    # preserves literal paths containing spaces/apostrophes across native argv.
+    $psExe = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    if (-not (Test-Path -LiteralPath $psExe -PathType Leaf)) { throw 'Windows PowerShell engine not found' }
+    $literalPath = $ScriptPath.Replace("'", "''")
+    $command = "[Console]::OutputEncoding = New-Object Text.UTF8Encoding; `$ProgressPreference='SilentlyContinue'; & '$literalPath' | Out-String; `$collectorOk=`$?; if (`$LASTEXITCODE -is [int] -and `$LASTEXITCODE -ne 0) { exit `$LASTEXITCODE }; if (-not `$collectorOk) { exit 1 }; exit 0"
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))
+    # Own the process handle: Windows PowerShell Start-Process can lose the
+    # ExitCode of a fast child, which must never become a false failure.
+    $info = New-Object Diagnostics.ProcessStartInfo
+    $info.FileName = $psExe
+    $info.Arguments = '-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -EncodedCommand ' + $encoded
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.RedirectStandardInput = $true
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $info.StandardOutputEncoding = [Text.Encoding]::UTF8
+    $p = New-Object Diagnostics.Process
+    $p.StartInfo = $info
+    try {
+        if (-not $p.Start()) { throw 'Collector process did not start' }
+        $p.StandardInput.Close()
+        $stdout = $p.StandardOutput.ReadToEndAsync()
+        $stderr = $p.StandardError.ReadToEndAsync()
+        if (-not $p.WaitForExit($TimeoutSeconds * 1000)) {
+            try { $p.Kill(); $p.WaitForExit() } catch { }
+            throw "Script timed out after ${TimeoutSeconds}s: $ScriptPath"
+        }
+        $out = $stdout.GetAwaiter().GetResult()
+        $err = $stderr.GetAwaiter().GetResult()
+        if ($p.ExitCode -ne 0) { throw "Script exited with code $($p.ExitCode): $ScriptPath" }
+        if ($out.Length -gt 1048576) { throw 'Collector output exceeds one megabyte' }
+        return $out
+    } finally { $p.Dispose() }
+}
+
+function Add-QueuedCollectorEvent {
+    param([string]$Kind, [string]$Payload)
+    if ($Kind -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$') { throw 'Invalid collector kind' }
+    $max = Get-MaxOutboxRows
+    $escaped = $Payload.Replace("'", "''")
+    # Check capacity and insert in the same statement, including concurrent workers.
+    $changed = Invoke-SQLite -Query "INSERT INTO outbox (kind, payload, sanitized) SELECT '$Kind', '$escaped', 1 WHERE (SELECT COUNT(*) FROM outbox) < $max; SELECT changes();" -DatabasePath $QueueDb
+    $count = ($changed -join '').Trim()
+    if ($count -notin @('0','1')) { throw 'Unconfirmed queue admission' }
+    return ($count -eq '1')
+}
+
+function Update-BuiltinCollectionPolicy {
+    param($Config)
+    # Fixed local files and event kinds. Remote policy can enable/disable a
+    # read-only collector, never choose a path, parameters or elevation.
+    $builtins = @{
+        disk_health = @{ name='diskhealth'; script='Enterprise/agent/collectors/Get-DiskHealth.ps1' }
+        software_inventory = @{ name='software'; script='Enterprise/agent/collectors/Get-SoftwareInventory.ps1' }
+        system_health = @{ name='health'; script='Enterprise/agent/collectors/Get-SystemHealth.ps1' }
+        windows_updates = @{ name='updatecompliance'; script='Enterprise/agent/collectors/Get-WindowsUpdateStatus.ps1' }
+        hardware_inventory = @{ name='hardware'; script='Enterprise/agent/collectors/Get-HardwareInventory.ps1' }
     }
-    $childArgs = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-        '-Command', "& `"$ScriptPath`" 2>&1 | Out-String")
-    # Start-Process requires the redirected stdin file to already exist (EOF
-    # means any Read-Host in the child returns immediately instead of hanging).
-    $stdinFile = Join-Path $env:TEMP 'itk-agent-stdin.txt'
-    $stdoutFile = Join-Path $env:TEMP 'itk-agent-stdout.txt'
-    $stderrFile = Join-Path $env:TEMP 'itk-agent-stderr.txt'
-    Set-Content -Path $stdinFile -Value '' -ErrorAction SilentlyContinue
-    $p = Start-Process -FilePath $psExe -ArgumentList $childArgs -NoNewWindow `
-        -RedirectStandardInput $stdinFile `
-        -RedirectStandardOutput $stdoutFile `
-        -RedirectStandardError $stderrFile -PassThru
-    if (-not $p.WaitForExit($TimeoutSeconds * 1000)) {
-        try { $p.Kill() } catch { }
-        throw "Script timed out after ${TimeoutSeconds}s: $ScriptPath"
-    }
-    $out = ''
-    if (Test-Path $stdoutFile) { $out = Get-Content $stdoutFile -Raw }
-    $err = ''
-    if (Test-Path $stderrFile) { $err = Get-Content $stderrFile -Raw }
-    Remove-Item $stdinFile, $stdoutFile, $stderrFile -Force -ErrorAction SilentlyContinue
-    if ($p.ExitCode -ne 0) { throw "Script exited with code $($p.ExitCode): $ScriptPath $err" }
-    return $out
+    try {
+        $hostname = [uri]::EscapeDataString((Get-AgentHostname))
+        $uri = "$(Get-CommandsApiRoot)/api/v1/agent/collection-policy?hostname=$hostname"
+        $token = Get-AgentToken -Config $Config
+        $args = @{ Uri=$uri; Method='Get'; Headers=@{ Authorization="Bearer $token"; 'X-Device-Token'=$token }; MaximumRedirection=0; TimeoutSec=15; ErrorAction='Stop' }
+        $cert = Get-RestCertificate -Config $Config
+        if ($cert) { $args.Certificate = $cert }
+        $policy = Invoke-RestMethod @args
+        if ($policy.version -ne 1 -or @($policy.features).Count -ne $builtins.Count) { throw 'Unsupported collection policy' }
+        $features = @(); $seen = @{}
+        foreach ($f in $policy.features) {
+            if ($f.name -isnot [string] -or -not $builtins.ContainsKey($f.name) -or $seen.ContainsKey($f.name) -or $f.enabled -isnot [bool]) { throw 'Invalid collection policy' }
+            $seen[$f.name] = $true
+            $local = $builtins[$f.name]
+            $features += [pscustomobject]@{ name=$local.name; script=$local.script; enabled=$f.enabled; requires_elevation=$false }
+        }
+        $Config | Add-Member -NotePropertyName features -NotePropertyValue $features -Force
+        Write-AgentLog 'Read-only built-in collection policy refreshed'
+    } catch { Write-AgentLog 'Collection policy unavailable; retaining locally configured collectors' }
 }
 
 function Invoke-AgentCollection {
@@ -635,14 +730,23 @@ function Invoke-AgentCollection {
             $output = Invoke-AgentScript -ScriptPath $scriptPath
             $structured = ConvertFrom-CollectorOutput -Raw $output
             $payload = ConvertTo-JsonPayload -Result $structured
-            Invoke-SQLite -Query "INSERT INTO outbox (kind, payload, sanitized) VALUES ('$($feature.name)', '$($payload.Replace("'","''"))', 1);" -DatabasePath $QueueDb | Out-Null
-            $results += $feature.name
+            if (Add-QueuedCollectorEvent -Kind $feature.name -Payload $payload) {
+                $results += $feature.name
+            } else {
+                Write-AgentLog 'Outbox full; retained pending evidence and deferred new collection'
+                break
+            }
         }
         catch {
             Write-AgentLog "Collection failed for $($feature.name): $($_.Exception.Message)"
             # Still queue the error so the server sees agent health issues.
             $err = @{ feature = $feature.name; error = $_.Exception.Message } | ConvertTo-Json -Compress
-            Invoke-SQLite -Query "INSERT INTO outbox (kind, payload, sanitized) VALUES ('agent-error', '$($err.Replace("'","''"))', 1);" -DatabasePath $QueueDb | Out-Null
+            # Keep detailed exception text in the local log, not in remote telemetry.
+            $safeError = @{ feature = $feature.name; error = 'COLLECTOR_FAILED' } | ConvertTo-Json -Compress
+            if (-not (Add-QueuedCollectorEvent -Kind 'agent-error' -Payload $safeError)) {
+                Write-AgentLog 'Outbox full; retained pending evidence and deferred new collection'
+                break
+            }
         }
     }
     return $results
@@ -690,7 +794,7 @@ function Send-AgentHeartbeat {
     # empty and there are no pending commands to poll.
     $body = @{
         hostname      = (Get-AgentHostname)
-        os            = [System.Environment]::OSVersion.VersionString
+        os            = Get-AgentOsDescription
         agent_version = (Get-InstalledAgentVersion)
         ip            = (Get-AgentIP)
     } | ConvertTo-Json -Compress
@@ -866,7 +970,7 @@ function Send-AgentBatch {
             $body = @{
                 batch_id      = $batchId
                 hostname      = (Get-AgentHostname)
-                os_version    = [System.Environment]::OSVersion.VersionString
+                os_version    = Get-AgentOsDescription
                 agent_version = (Get-InstalledAgentVersion)
                 ip_address    = (Get-AgentIP)
                 metrics       = $snapshot.metrics
@@ -910,11 +1014,9 @@ function Send-AgentBatch {
             throw "Server did not acknowledge batch $batchId and all $($ids.Count) events; retaining snapshot"
         }
 
-        if ($ids.Count -gt 0) {
-            $localIds = ($ids | ForEach-Object { [long]$_ }) -join ','
-            Invoke-SQLite -Query "UPDATE outbox SET status='delivered' WHERE status='pending' AND id IN ($localIds);" -DatabasePath $QueueDb | Out-Null
-        }
-        Invoke-SQLite -Query "UPDATE telemetry_outbox SET status='delivered' WHERE status='pending' AND batch_id='$batchId';" -DatabasePath $QueueDb | Out-Null
+        # The SQLite trigger acknowledges event rows in the same statement as the batch.
+        $changed = Invoke-SQLite -Query "UPDATE telemetry_outbox SET status='delivered' WHERE status='pending' AND batch_id='$batchId'; SELECT changes();" -DatabasePath $QueueDb
+        if (($changed -join '').Trim() -ne '1') { throw 'Local batch acknowledgement not confirmed' }
         $script:FlushBackoff = 0
         Write-AgentLog "Uploaded durable batch $batchId; acknowledged $accepted queued events"
         return $accepted
@@ -941,12 +1043,14 @@ function Get-QueueRetentionDays {
 }
 
 function Get-MaxOutboxRows {
-    if ($Config.max_outbox_rows) { return [int]$Config.max_outbox_rows }
-    return 5000
+    $max = 5000
+    if ($null -ne $Config.max_outbox_rows) { $max = [int]$Config.max_outbox_rows }
+    if ($max -lt 1 -or $max -gt 1000000) { throw 'Invalid outbox row cap' }
+    return $max
 }
 
 function Prune-Queue {
-    # E2: drop delivered rows past retention + cap total rows (oldest first).
+    # E2: only acknowledged rows may be pruned; reserve space for new collection.
     try {
         $retention = Get-QueueRetentionDays
         Invoke-SQLite -Query "DELETE FROM outbox WHERE status='delivered' AND created_at < datetime('now', '-$retention days');" -DatabasePath $QueueDb | Out-Null
@@ -954,10 +1058,11 @@ function Prune-Queue {
         $total = 0
         if ($count -and $count.Trim()) { $total = [int]((($count | ConvertFrom-Json) | Select-Object -First 1).n) }
         $max = Get-MaxOutboxRows
-        if ($total -gt $max) {
-            $excess = $total - $max
-            Invoke-SQLite -Query "DELETE FROM outbox WHERE id IN (SELECT id FROM outbox ORDER BY id ASC LIMIT $excess);" -DatabasePath $QueueDb | Out-Null
-            Write-AgentLog "Outbox size cap: pruned $excess oldest rows (total was $total)"
+        $target = [Math]::Max(0, $max - [Math]::Min(50, $max))
+        if ($total -gt $target) {
+            $excess = $total - $target
+            $removed = Invoke-SQLite -Query "DELETE FROM outbox WHERE id IN (SELECT id FROM outbox WHERE status='delivered' ORDER BY id ASC LIMIT $excess); SELECT changes();" -DatabasePath $QueueDb
+            Write-AgentLog "Outbox admission: removed $($removed -join '') acknowledged rows; pending rows retained"
         }
     }
     catch { Write-AgentLog "Queue prune skipped: $($_.Exception.Message)" }
@@ -1350,6 +1455,7 @@ do {
     }
 
     if (-not $FlushOnly) {
+        Update-BuiltinCollectionPolicy -Config $Config
         $ran = Invoke-AgentCollection -Config $Config
         Write-AgentLog "Collected: $($ran -join ', ')"
     }

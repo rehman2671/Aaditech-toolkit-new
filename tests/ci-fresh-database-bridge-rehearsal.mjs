@@ -102,9 +102,9 @@ try{
    const guard=async()=>{await assertHeld();assert.equal(observe(),'healthy');await storageCheck(assertHeld,false,storage.databaseVolumeIdentity);await assertHeld()};
    conn=await openPinnedFreshDatabaseConnection(pin.ip,env);
    const result=await initializeFreshMySqlSchema(conn,request,guard);
-   assert.equal(result.migrations_applied,24);assert.equal(result.bootstrap_ready,true);assert.equal(result.database_binding_verified,true);
+   assert.equal(result.migrations_applied,30);assert.equal(result.bootstrap_ready,true);assert.equal(result.database_binding_verified,true);
    const ready=await verifyInitializedFreshMySqlSchema(conn,readRequest,guard);
-   assert.equal(ready.migrations_verified,24);assert.equal(ready.clean_bootstrap_verified,true);assert.equal(ready.read_only,true);assert.equal(ready.api_activation_authorized,false);assert.equal(ready.installation_id,identity.installation_id);
+   assert.equal(ready.migrations_verified,30);assert.equal(ready.clean_bootstrap_verified,true);assert.equal(ready.read_only,true);assert.equal(ready.api_activation_authorized,false);assert.equal(ready.installation_id,identity.installation_id);
    const runtimeFiles=Array.from(files,([name,bytes])=>({name:name.slice('database/migrations/'.length),sql:bytes.toString('utf8')}));
    const runtimeEnv={AADITECH_BOUND_REPORTS:'enabled',AADITECH_IDENTITY_DIRECTORY:identityDirectory,AADITECH_INSTALLATION_ID:identity.installation_id,AADITECH_IDENTITY_SHA256:identity.identity_sha256};
    const runtime=await verifyBoundRuntimeHistory(conn,runtimeFiles,runtimeEnv);
@@ -112,7 +112,7 @@ try{
    await assert.rejects(()=>verifyBoundRuntimeHistory(conn,runtimeFiles,{...runtimeEnv,AADITECH_IDENTITY_SHA256:'0'.repeat(64)}));
    const [[row]]=await conn.query('SELECT installation_id,identity_sha256 FROM installation_database_identity');
    assert.equal(row.installation_id,identity.installation_id);assert.equal(row.identity_sha256,identity.identity_sha256);
-   const [[count]]=await conn.query('SELECT COUNT(*) AS n FROM schema_migrations');assert.equal(Number(count.n),24);
+   const [[count]]=await conn.query('SELECT COUNT(*) AS n FROM schema_migrations');assert.equal(Number(count.n),30);
    const [[users]]=await conn.query('SELECT COUNT(*) AS n FROM users');assert.equal(Number(users.n),0);
    await guard();await conn.end();conn=undefined;
   });
@@ -264,9 +264,9 @@ try{
   conn=undefined;
   assert.deepEqual(await readdir(lockRoot),['setup.lock']);
   conn=await openPinnedFreshDatabaseConnection(endpoint.ip,env);
-  const [[count]]=await conn.query('SELECT COUNT(*) AS n FROM schema_migrations');assert.equal(Number(count.n),24);
+  const [[count]]=await conn.query('SELECT COUNT(*) AS n FROM schema_migrations');assert.equal(Number(count.n),30);
   await conn.end();conn=undefined;
-  console.log('PASS: real disposable MySQL 8 container, private bridge endpoint, scoped account, signed 24 migrations, identity binding, read-only fresh admission, marker/history drift denial, occupied denial and retained lock; not signed runtime activation.');
+  console.log('PASS: real disposable MySQL 8 container, private bridge endpoint, scoped account, signed 30 migrations, identity binding, read-only fresh admission, marker/history drift denial, occupied denial and retained lock; not signed runtime activation.');
  },null,files);
 }finally{
  if(conn)conn.destroy();

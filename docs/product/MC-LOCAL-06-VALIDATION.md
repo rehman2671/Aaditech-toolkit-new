@@ -1,0 +1,35 @@
+# AadiTech — cumulative local completion MC-LOCAL-01 through MC-LOCAL-06
+
+**Status:** Local source implementation and component verification, not an applied repository or production acceptance. Exact base `bca2b9d864d77edca5216d29928b5d6d6cb85272` (PR #124). Prior base-only CI #1049: 3,759 tests in 152 files, 71.49% statements; MSI jobs skipped. No remote writes or CI triggers. The ZIP contains a cumulative changeset, not the full repository. The working package was recovered from the previous archive; a full persistent repository checkout remains unavailable.
+
+## MC-LOCAL-06 — product implementation
+
+Original requirement SRC1-L097 (PR-018) specifies six policy-weighted dimensions. Implemented `health-policy.js`, `health-policy-portal.txt`, server registration and fleet navigation. Other relevant original requirements: FE-15, PR-017, PR-021. No scope or dependency is removed.
+
+- Workspace administrator creates or updates a policy with six explicit integer weights totaling 100. Zero is a deliberate exclusion. No default policy is fabricated. Positive disk free-space target and latency zero-score threshold are configurable. Per-tenant durable JSON policy in `system_settings`; compare-and-set revision prevents lost concurrent updates. No change to the existing 24-migration manifest. No in-memory production fallback. A failed/ambiguous write returns unconfirmed; read current policy before retrying. No dedicated immutable policy change audit/history yet.
+- Score uses recent server receipts for CPU, memory, disk and network history; CPU/RAM score = 100 minus reported utilization; disk score = min(100,100 × free GB/target); battery score = 100 minus wear from valid measured capacity ratio; network score = max(0,100 × (1 - latency/threshold)); security score is equal share of three known reported encryption, antivirus and firewall states. Component scores rounded to two decimals; weighted score rounded to two decimals. CPU/RAM/disk/network receipt age <= 15 minutes and <= 5-minute skew from device telemetry receipt; hardware/posture receipt age <= 24 hours; future observations rejected. No overall score if any positively weighted component is missing, policy absent or device revoked. Each component includes source, weight and contribution. Existing collectors can omit network and battery; a desktop with no battery is not assumed healthy. All data is historical, not proof of current credential generation or actual capture time. Policy thresholds/freshness are implementation choices pending owner review/calibration. No dispatch, alert suppression or remediation is enabled by scoring.
+- API: GET/PUT `/api/v1/health-policy`, GET `/api/v1/health-scores`, GET `/api/v1/health-history/:id?range=...`; reads for workspace admin/operator/monitor, writes admin only. Tenant scopes and current device join enforced. Bounded device pagination and 1h, 24h, 7d, 30d history with fixed 60s, 30min, 3h, 12h receipt buckets respectively. Each metric has its own valid-sample count and average; missing buckets represented with null, not zero. History is raw historical receipt data, potentially including old credential generations or legacy data, not independently verified measurements. Portal policy editing, score breakdown, historical tables and four SVG plots; gaps not interpolated. Browser role controls mirror API, policy revision mismatch requests reload. No scheduled PDF/Excel reporting or performance/scale acceptance claimed.
+- Reviewed patch plan gains read-only GET `/api/v1/patch-maintenance/plans/:id/observations` and portal action. Uses latest tenant/device-scoped sanitized update collector receipt, database UTC clock and bounded age; differentiates pre-window, previously used receipt, KB listed in QFE, KB pending, conflicting evidence, KB absent in bounded report, missing or revoked device. Never records installation or changes plan state, never grants execution permission. A new receipt can still contain earlier data; no causation or independent postcondition claimed. Signed patch dispatch/Windows execution, consent, overlapping-window policy, rollback and post-install verification remain blocked by DEC-005 and physical acceptance. This increment deliberately advances independent non-privileged requirements rather than bypassing these gates.
+
+## Verification
+
+- Recovered MC-LOCAL-05 package rerun: 488 Node + 12 Python/SQLite checks passed (500). New: **82 health checks and 16 patch-receipt checks**. Six new real SQLite-backed lifecycle/queries (five health and one patch), plus route adapter and VM rendering tests. SQLite substitutes MySQL-specific UTC/date/JSON functions; live MySQL behavior is not verified. Local runtime Node 22.16.0, whereas repository requires Node 24.x. Final cumulative: **586 Node + 12 Python SQLite = 598 checks passed**; zero failed. Logs: `mc06-health-test-results.txt`, `mc06-patch-test-results.txt`, `mc06-cumulative-node-results.txt`, `mc06-cumulative-queue-results.txt`.
+- Read pinned original source requirement line, device/history schema, command signature protocol, server registration anchors and package runtime constraints. Integration edits build on previous validated anchors. Apply script and local JS/portal source syntax checked; full repository transform, full Express, MySQL, PowerShell, browser and Windows acceptance have not run. No new acceptance status or requirement completion percentage claimed. 50–100 independent development tasks not achieved; tests are not development tasks.
+- Five existing tracking documents receive additive evidence notes (PR-018, PR-017, FE-15, PR-021, FE-14). Existing IDs, edges, baseline history, owner decisions and unresolved criteria retained. Old validation reports retained as separate Markdown. Remote tracking documents unchanged.
+
+## Apply once to clean exact baseline
+
+This archive supersedes MC-LOCAL-01 through 05; do not apply on top of those changes. Do not reset or overwrite local work. `apply.mjs` performs no Git writes or network requests. It checks exact HEAD, original blob hashes and source anchors, transforms in memory, checks syntax and attempts restoration on normal write failure. Not crash atomic. Full checkout and Node 24 required before publishing.
+
+```powershell
+node .\aaditech-completion-code-06\apply.mjs "C:\Projects\AadiTech" --check
+node .\aaditech-completion-code-06\apply.mjs "C:\Projects\AadiTech"
+Set-Location "C:\Projects\AadiTech"
+git diff --check
+npm ci
+npx vitest run --coverage
+node --test tests/license-evidence-query.test.mjs tests/ticket-workflow-sql.test.mjs tests/fleet-evidence-local.test.mjs tests/patch-maintenance-local.test.mjs tests/health-policy-local.test.mjs
+python tests/agent-queue-completion.test.py
+```
+
+Before any consolidated publishing: actual applied-source integration, original scope signoff DEC-001–005, MySQL query plans and timestamp/locking behavior, policy governance and calibration, full API/browser, Windows signed MSI and WAN-off LAN acceptance. Do not present the previous green commit as CI for these changes.

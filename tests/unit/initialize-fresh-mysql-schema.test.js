@@ -1,7 +1,7 @@
 import {it,expect} from 'vitest';
 import {selectSignedMigrationEntries as select,verifyFactorySeedRows as seed,validateFreshSchemaRequest as policy,validateFreshMySqlSession as session} from '../../scripts/initialize-fresh-mysql-schema.mjs';
-const entries=Array.from({length:24},(_,i)=>({path:'database/migrations/'+String(i+1).padStart(3,'0')+'_fixture.sql',size:10,sha256:'a'.repeat(64)}));
-it('requires exactly 24 ordered signed migration entries',()=>expect(select([...entries].reverse()).map(e=>e.path)).toEqual(entries.map(e=>e.path)));
+const entries=Array.from({length:30},(_,i)=>({path:'database/migrations/'+String(i+1).padStart(3,'0')+'_fixture.sql',size:10,sha256:'a'.repeat(64)}));
+it('requires exactly 30 ordered signed migration entries',()=>expect(select([...entries].reverse()).map(e=>e.path)).toEqual(entries.map(e=>e.path)));
 it.each([entries.slice(1),[...entries,entries[0]],entries.map((e,i)=>i===3?{...e,path:'database/migrations/004_../x.sql'}:e),entries.map((e,i)=>i===3?{...e,size:0}:e),entries.map((e,i)=>i===3?{...e,sha256:'0'.repeat(64)}:e)].map(x=>[x]))('refuses missing or malformed signed migration sequence',v=>expect(()=>select(v)).toThrow());
 it('checks exact factory identity sets without permitting extra rows',()=>{expect(seed('users',[{id:3},{id:1},{id:2}])).toBe(3);expect(seed('devices',[{id:'1'},{id:'2'},{id:'3'}])).toBe(3)});
 it.each([[{id:1},{id:2},{id:4}],[{id:1},{id:2}],[{id:1},{id:2},{id:3},{id:4}],[{id:1},{id:2},{id:2}],[{id:1,x:true},{id:2},{id:3}],Array(3)].map(x=>[x]))('rejects unknown seed rows',rows=>expect(()=>seed('users',rows)).toThrow());

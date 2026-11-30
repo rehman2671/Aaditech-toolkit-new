@@ -454,6 +454,9 @@ jobs:
           VITEST: "true"
         run: npm run test:coverage
 
+      - name: Software policy, deployment and recovery behavior regressions
+        run: npm run test:software
+
       - name: Prepare compatible dependency upgrade candidate without modifying checkout
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         timeout-minutes: 6

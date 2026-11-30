@@ -1,59 +1,47 @@
-# Get-HardwareInventory.ps1 - fleet hardware collector (kind: hardware)
-# Enterprise/agent/collectors/ - runs on the client, emits one JSON object.
-# Zero changes to the existing toolkit Scripts/ tree.
-
+# Read-only hardware inventory. Unknown fields stay null; no serial numbers.
 [CmdletBinding()]
-$ErrorActionPreference = 'SilentlyContinue'
-
-function Get-BatteryWear {
-    $bat = Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity -ErrorAction SilentlyContinue |
-        Select-Object -First 1
-    if (-not $bat) { return $null }
-    $designed = Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData -ErrorAction SilentlyContinue |
-        Select-Object -First 1
-    $full = $bat.FullChargedCapacity
-    if ($designed -and $designed.DesignedCapacity -gt 0) {
-        $wear = [math]::Round((1 - $full / $designed.DesignedCapacity) * 100, 1)
-        return @{ designed_mwh = $designed.DesignedCapacity; current_mwh = $full; wear_percent = $wear }
-    }
-    return @{ current_mwh = $full }
+param()
+function Read-CimRows {
+    param([string]$Class,[string]$Namespace='root\cimv2')
+    try { Get-CimInstance -Namespace $Namespace -ClassName $Class -ErrorAction Stop } catch { }
 }
-
-function Get-BatteryInfo {
-    $info = Get-BatteryWear
-    $charge = Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($charge -and $charge.EstimatedChargeRemaining) {
-        $info.charge_percent = [int]$charge.EstimatedChargeRemaining
-        $info.status_code = $charge.BatteryStatus
-        $info.status = switch ([int]$charge.BatteryStatus) {
-            1 { 'discharging' } 2 { 'on-ac' } 3 { 'fully-charged' } 4 { 'low' } default { 'unknown' }
-        }
-    }
-    return $info
+function Limit-Text { param($Value,[int]$Max=128)
+    if ($Value -is [string] -and $Value.Trim() -and $Value.Length -le $Max) { return $Value.Trim() }
+    return $null
 }
-
-$cs    = Get-CimInstance Win32_ComputerSystem
-$bios  = Get-CimInstance Win32_BIOS
-$cpu   = Get-CimInstance Win32_Processor | Select-Object -First 1
-$os    = Get-CimInstance Win32_OperatingSystem
-$gpu   = Get-CimInstance Win32_VideoController | Select-Object -First 1
-$ram   = Get-CimInstance Win32_PhysicalMemory
-$ramGB = if ($ram) { [math]::Round((($ram | Measure-Object Capacity -Sum).Sum) / 1GB, 1) } else { 0 }
-$disks = Get-CimInstance Win32_DiskDrive |
-    Select-Object Model, SerialNumber, @{n = 'SizeGB'; e = { [math]::Round($_.Size / 1GB, 1) } }
-
+$cs = Read-CimRows Win32_ComputerSystem | Select-Object -First 1
+$bios = Read-CimRows Win32_BIOS | Select-Object -First 1
+$cpus = @(Read-CimRows Win32_Processor)
+$cpu = $cpus | Select-Object -First 1
+$os = Read-CimRows Win32_OperatingSystem | Select-Object -First 1
+$gpu = Read-CimRows Win32_VideoController | Select-Object -First 1
+$ram = @(Read-CimRows Win32_PhysicalMemory)
+$ramGB = $null
+if ($ram.Count -gt 0 -and @($ram | Where-Object { $null -eq $_.Capacity -or $_.Capacity -le 0 }).Count -eq 0) {
+    $ramGB = [math]::Round((($ram | Measure-Object Capacity -Sum).Sum) / 1GB, 2)
+}
+$cores = $null; $logical = $null
+if ($cpus.Count -gt 0 -and @($cpus | Where-Object { $null -eq $_.NumberOfCores -or $_.NumberOfCores -le 0 }).Count -eq 0) { $cores = ($cpus | Measure-Object NumberOfCores -Sum).Sum }
+if ($cpus.Count -gt 0 -and @($cpus | Where-Object { $null -eq $_.NumberOfLogicalProcessors -or $_.NumberOfLogicalProcessors -le 0 }).Count -eq 0) { $logical = ($cpus | Measure-Object NumberOfLogicalProcessors -Sum).Sum }
+$disks = @(Read-CimRows Win32_DiskDrive | Select-Object -First 16 | ForEach-Object {
+    @{ model = (Limit-Text $_.Model 256); size_gb = $(if ($_.Size -gt 0) { [math]::Round($_.Size / 1GB, 2) } else { $null }) }
+})
+$battery = $null
+$charge = Read-CimRows Win32_Battery | Select-Object -First 1
+$full = @(Read-CimRows BatteryFullChargedCapacity 'root\wmi')
+$design = @(Read-CimRows BatteryStaticData 'root\wmi')
+if ($charge -or $full.Count -gt 0 -or $design.Count -gt 0) {
+    $battery = @{ charge_percent=$null; designed_mwh=$null; current_mwh=$null }
+    if ($charge -and $null -ne $charge.EstimatedChargeRemaining -and $charge.EstimatedChargeRemaining -ge 0 -and $charge.EstimatedChargeRemaining -le 100) { $battery.charge_percent = [int]$charge.EstimatedChargeRemaining }
+    # Never pair unrelated battery capacities on a multi-battery machine.
+    if ($full.Count -eq 1 -and $design.Count -eq 1 -and $full[0].InstanceName -and $full[0].InstanceName -ceq $design[0].InstanceName -and $design[0].DesignedCapacity -gt 0 -and $null -ne $full[0].FullChargedCapacity) {
+        $battery.designed_mwh = $design[0].DesignedCapacity
+        $battery.current_mwh = $full[0].FullChargedCapacity
+    }
+}
 [pscustomobject]@{
-    manufacturer  = $cs.Manufacturer
-    model         = $cs.Model
-    serial        = $bios.SerialNumber
-    bios_version  = $bios.SMBIOSBIOSVersion
-    cpu           = $cpu.Name
-    cores         = $cpu.NumberOfCores
-    logical_cores = $cpu.NumberOfLogicalProcessors
-    ram_total_gb  = $ramGB
-    gpu           = $gpu.Name
-    os            = $os.Caption
-    os_version    = $os.Version
-    disks         = @($disks)
-    battery       = Get-BatteryInfo
+    schema_version=2; manufacturer=(Limit-Text $cs.Manufacturer); model=(Limit-Text $cs.Model)
+    bios_version=(Limit-Text $bios.SMBIOSBIOSVersion); cpu=(Limit-Text $cpu.Name 256); cores=$cores; logical_cores=$logical
+    ram_total_gb=$ramGB; gpu=(Limit-Text $gpu.Name 256); os=(Limit-Text $os.Caption 256); os_version=(Limit-Text $os.Version)
+    disks=$disks; battery=$battery
 } | ConvertTo-Json -Compress -Depth 6

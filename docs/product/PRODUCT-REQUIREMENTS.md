@@ -1,5 +1,7 @@
 # AadiTech Enterprise — master product requirements
 
+Consolidated planning entry point (30 November 2026): [Source of Truth](../SOURCE_OF_TRUTH.md). This PRD and its original-source obligations remain preserved. New phase ordering and evidence status are in the linked roadmap; historical labels are not current release acceptance.
+
 **Version:** Planning baseline v1.1, 2026-11-23. **Status:** Proposed for independent review; no new implementation implied.
 
 ## Product definition

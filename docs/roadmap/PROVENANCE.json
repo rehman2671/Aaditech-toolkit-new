@@ -1,0 +1,10 @@
+{
+  "baseline_date": "2026-11-30",
+  "source_document": "Enterprise_Platform_Source_of_Truth_v0.3.docx",
+  "source_sha256": "277a66c91e9f55c60debd28c15c537f4b3606b1e8bcd636a3bdafc0fda2d5f16",
+  "source_status": "Proposed v0.3; not architecture approval",
+  "review_scope": "Current fresh-server checkout and preserved original traceability; not exhaustive all-branch verification",
+  "requirement_rows": 90,
+  "accepted_rows": 0,
+  "atomic_decomposition": "Required per implementation slice; original lossless line register retained"
+}

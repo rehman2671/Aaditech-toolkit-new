@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-30",
+  "source_commit": "0b079c981fd9ac2ca94818431e9d9087c0bcacce",
+  "source_archive_sha256": "13651cad0c1689bea725a80efe8ced7a94c6056ff7f97deee9c472b02385f490",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "Linux container on Docker Desktop",
+    "image": "node:24-bookworm",
+    "image_id": "sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623",
+    "network": "none",
+    "source": "read-only archive extracted to disposable tmpfs",
+    "dependencies": "existing read-only cache; no npm install",
+    "constraints": "read-only rootfs, all capabilities dropped, no-new-privileges, no Docker socket, no DB connection, 1GiB RAM, 2 CPUs"
+  },
+  "result": {
+    "numTotalTests": 243,
+    "numPassedTests": 240,
+    "numFailedTests": 0,
+    "numPendingTests": 3,
+    "success": true
+  },
+  "windows_comparison": {
+    "numTotalTests": 243,
+    "numPassedTests": 213,
+    "numFailedTests": 0,
+    "numPendingTests": 30,
+    "success": true
+  },
+  "coverage_note": "All 243 corresponding assertions passed in at least one OS. Runs overlap; do not add test totals or infer physical deployment acceptance.",
+  "suites": [
+    {
+      "file": "tests/unit/fresh-runtime-storage.test.js",
+      "passed": 28,
+      "skipped": [
+        "refuses storage mutation on non-Linux before callbacks"
+      ]
+    },
+    {
+      "file": "tests/unit/initialize-fresh-compose-environment.test.js",
+      "passed": 33,
+      "skipped": [
+        "refuses environment mutation on non-Linux before filesystem access"
+      ]
+    },
+    {
+      "file": "tests/unit/initialize-fresh-mysql-schema.test.js",
+      "passed": 49,
+      "skipped": []
+    },
+    {
+      "file": "tests/unit/installation-identity.test.js",
+      "passed": 33,
+      "skipped": []
+    },
+    {
+      "file": "tests/unit/lan-host-preflight.test.js",
+      "passed": 66,
+      "skipped": []
+    },
+    {
+      "file": "tests/unit/provision-fresh-compose-resources.test.js",
+      "passed": 31,
+      "skipped": [
+        "refuses resource mutation on non-Linux before lock or Docker access"
+      ]
+    }
+  ],
+  "remaining": [
+    "Physical fresh server, TLS/service account, real database/bootstrap/restore and native signed agent acceptance pending",
+    "Target OS/distro matrix and independent publisher custody not accepted",
+    "Dependency cache was reused, not a new lockfile installation or supply-chain certification"
+  ]
+}

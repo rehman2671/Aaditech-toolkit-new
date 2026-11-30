@@ -38,8 +38,18 @@ Do not fix these by accepting arbitrary paths, weakening private-file checks or 
 2. Obtain DEC-001 architecture selection and DEC-002/003 scope/service design before architecture-dependent installer/native agent implementation. Existing options and impact are in the owner packet; no new approval is inferred.
 3. Implement and verify the minimal native service slice, then expand collectors/dossiers. A new physical deployment remains unaccepted until its separate matrix passes.
 
-No production date follows from this run. The initial three failures are fixed at targeted contract level; skipped platform coverage, architecture decisions and physical acceptance remain explicit open work.
+No production date follows from this run. The initial three failures are fixed at targeted contract level; Windows-skipped Linux fixture coverage is addressed by the follow-up below; architecture decisions and physical acceptance remain explicit open work.
 
 ## Corrected run
 
 After the fixes, reran the original five suites plus `tests/unit/provision-fresh-compose-resources.test.js`. Report: `regression-evidence/r0-foundation-vitest-final.json`. **243 total; 213 passed; 0 failed; 30 pending/skipped; exit 0.** Thirteen directly relevant source/test anchors match the handoff source, with hashes retained in the result summary. No coverage threshold was changed. This is a focused suite, not full CI, physical installation or native Windows server support. Raw initial failure evidence is retained.
+
+## Linux filesystem follow-up
+
+The same six suites were run from the exact committed source archive in a disposable `node:24-bookworm` Linux container (Node v24.22.3), network disabled, read-only source/dependencies/root filesystem, temporary working storage, all capabilities dropped and no Docker socket/database connection. Only the dedicated evidence directory was writable on the host. No dependencies were downloaded. The first launch failed because the dependency mount path did not preserve Node package resolution; that harness path was corrected without changing application code.
+
+**243 total; 240 passed; 0 failed; 3 skipped; exit 0.** The three skipped checks specifically reject non-Linux execution and passed on Windows. All 30 previously Windows-skipped Linux/POSIX assertions ran successfully here. Corresponding assertion identities/order were compared across both reports: every one of the 243 assertions passed in at least one OS. These overlapping runs are not 453 distinct tests.
+
+The passing Linux checks include private identity creation/persistence, corrupt/permission/symlink/hardlink rejection, bounded custody parsing and read-only host observation. They are isolated filesystem/contract fixtures, not an actual signed installer, Docker provisioning, database seed cleanup, backup restore or physical service deployment. Runtime storage/Compose assertions do not perform real privileged volume provisioning.
+
+Portable evidence: [R0-LINUX-RESULTS.json](R0-LINUX-RESULTS.json) records exact source commit/archive digest, image ID, environment, suite results and remaining limits. Local raw reports and runner remain under `regression-evidence/r0-linux/`. Architecture-dependent implementation still requires DEC-001/002/003; no production or full OS-matrix acceptance is promoted.

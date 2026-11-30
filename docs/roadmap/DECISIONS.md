@@ -1,10 +1,10 @@
 # Decision register
 
-30 November 2026. All entries below remain pending unless a linked signed owner decision explicitly resolves them. Planning permission is not architecture or production approval. Preserve DEC-001–005 in the [existing owner packet](../product/OWNER-DECISION-REVIEW-PACKET.md); new SOT IDs supplement them.
+30 November 2026. DEC-001B owner direction was selected on 1 December 2026; detailed design and cutover acceptance remain pending. Other entries remain pending unless an explicit owner decision resolves them. Planning permission is not architecture or production approval. Preserve DEC-001–005 in the [existing owner packet](../product/OWNER-DECISION-REVIEW-PACKET.md); new SOT IDs supplement them.
 
 | ID | Decision required | Recommendation / consequence | Gate |
 |---|---|---|---|
-| DEC-001 | Original Go/PostgreSQL lock versus implemented Node/MySQL | Choose explicitly using existing stack dossier; keep working source and contract tests while planning. No blind rewrite or live migration | R0 architecture-dependent implementation |
+| DEC-001 | **DEC-001B OWNER_OPTION_SELECTED: Go/PostgreSQL staged migration** | [Dated owner decision](../architecture/ADR-DEC-001-GO-POSTGRESQL.md); retain Node/MySQL until parity and cutover acceptance. Detailed review still pending | G0–G6 / R0–R8 |
 | DEC-002 | Endpoint OS delivery sequencing | Windows first versus all three endpoint OS for initial release; server host OS separate | R0/R1; SOT-D03 supplements |
 | DEC-003 | Signed tenant/group/policy package factory and Windows service versus task | Native service direction must resolve original package/profile and signing custody obligations | R1/R4; SOT-D01/D06 supplement |
 | DEC-004 | Original rich telemetry, reporting and HA delivery sequencing | Preserve full scope; record any narrower release boundary and parity plan | R0/R2/R8; SOT-D03/D10 supplement |

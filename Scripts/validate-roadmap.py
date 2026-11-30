@@ -1,5 +1,6 @@
 """Validate documentation traceability; does not certify implementation or release."""
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -49,6 +50,8 @@ def main():
         for item in mapped.values():
             check(all(p in {f"R{i}" for i in range(9)} for p in item["phases"]), "Invalid bridge phase")
     for relative in ["docs/SOURCE_OF_TRUTH.md", "docs/roadmap/IMPLEMENTATION-ROADMAP.md",
+                     "docs/architecture/ADR-DEC-001-GO-POSTGRESQL.md",
+                     "docs/architecture/GO-POSTGRESQL-MIGRATION-PLAN.md",
                      "docs/roadmap/DECISIONS.md", "docs/roadmap/RECONCILIATION-AUDIT.md"]:
         file = ROOT / relative
         text = file.read_text(encoding="utf-8")
@@ -70,8 +73,23 @@ def main():
         check(all(parent in by_id for parent in contract["parent_ids"].split()), "Unknown atomic parent")
         check(contract["status"] == "PLANNED" and contract["accepted_environment"] == "NONE", "Unevidenced atomic acceptance")
         check((ROOT / contract["source_or_evidence"]).is_file(), "Missing atomic source")
+    inventory = read_json("docs/architecture/GO-MIGRATION-INVENTORY.json")
+    check(inventory["migration_files"] == len(inventory["migrations"]) == 30, "Migration inventory drift")
+    for migration in inventory["migrations"]:
+        check(hashlib.sha256((ROOT / migration["file"]).read_bytes()).hexdigest() == migration["sha256"], "Source SQL checksum drift")
+    with (ROOT / "docs/architecture/GO-MIGRATION-STATIC-ROUTES.csv").open(encoding="utf-8", newline="") as stream:
+        route_rows = list(csv.DictReader(stream))
+    check(len(route_rows) == inventory["route_rows"], "Route inventory count drift")
+    for route in route_rows:
+        lines = (ROOT / route["file"]).read_text(encoding="utf-8-sig").splitlines()
+        check(route["path"] in lines[int(route["line"]) - 1], "Route source anchor drift")
+        check(route["accepted"] == "false", "Static route discovery is not acceptance")
+    tracker = read_json("docs/product/DELIVERY-TRACKER.json")
+    check(tracker["architecture_selection"]["option"] == "DEC-001B", "Owner stack selection drift")
+    check(tracker["architecture_selection"]["production_cutover"] == "NOT_APPROVED", "No cutover acceptance evidence")
     print(f"PASS: {len(rows)} requirement rows; 50 parent / 158 troubleshooting / 268 source / 5 directive mappings; priorities, phases, aliases and links.")
     print("PASS: 38 atomic foundation contracts; source parents and unaccepted status preserved.")
+    print(f"PASS: DEC-001B owner selection; {len(route_rows)} static route anchors; 30 unchanged MySQL migration digests.")
 
 
 if __name__ == "__main__":

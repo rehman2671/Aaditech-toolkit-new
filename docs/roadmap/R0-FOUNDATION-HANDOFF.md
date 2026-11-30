@@ -1,5 +1,7 @@
 # R0 foundation contract and targeted verification
 
+Decision update, 1 December 2026: DEC-001B owner direction is now selected. The request below to obtain a stack selection is historical; detailed design review, DEC-002/003 and physical acceptance remain pending. See [ADR](../architecture/ADR-DEC-001-GO-POSTGRESQL.md).
+
 30 November 2026. Foundation contracts, path-validation fixes and isolated tests. No host, live database, service, trust store or domain-policy changes.
 
 ## Deliverables

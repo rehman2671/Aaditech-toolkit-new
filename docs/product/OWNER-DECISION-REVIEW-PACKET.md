@@ -1,5 +1,7 @@
 # Proposed owner decision packet — release boundaries and acceptance
 
+**Update 1 December 2026:** owner selected DEC-001B, original Go/PostgreSQL via staged migration, in this Codex chat. [Decision record](../architecture/ADR-DEC-001-GO-POSTGRESQL.md). The packet below preserves historical options; its earlier NONE APPROVED / NOT SELECTED wording is superseded only for owner stack direction. Detailed design/security review, DEC-002–005 and release/cutover remain pending.
+
 **Status: DRAFT FOR PRODUCT OWNER, ARCHITECT AND SECURITY REVIEW. NONE APPROVED.**  
 **Baseline:** original DOCX texts verified against repository mirrors; existing code is Node.js/Express + MySQL 8, with a Windows scheduled-task agent, MySQL-backed APIs, signed-command capability and public DNS deployment.  
 **Goal:** approve decisions without accidentally waiving original requirements, exposing office data or claiming production acceptance. See [issue #79](https://github.com/rehman2671/Aaditech-toolkit-new/issues/79) and [original-scope crosswalk](ORIGINAL-REQUIREMENTS-TRACEABILITY.md).
@@ -37,7 +39,7 @@
 
 | Decision | Selected option | Owner, UTC/IST timestamp, approval link | Security/architecture review link |
 |---|---|---|---|
-| DEC-001 | **NOT SELECTED** | Pending | Pending |
+| DEC-001 | **B — Go/PostgreSQL staged migration** | Owner chat selection, 1 December 2026; linked ADR above | Detailed review pending |
 | DEC-002 | **NOT SELECTED** | Pending | Pending |
 | DEC-003 | **NOT SELECTED** | Pending | Pending |
 | DEC-004 | **NOT SELECTED** | Pending | Pending |

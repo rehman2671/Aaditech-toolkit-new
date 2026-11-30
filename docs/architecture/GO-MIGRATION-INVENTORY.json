@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-01",
+  "source_commit": "71503316928c6245de2f06a65ed7ac6fa37a76c7",
+  "scope": "Static app/router literal route extraction and ordered MySQL SQL inventory. Does not discover dynamic/mounted paths, all middleware, runtime aliases or complete DB queries. SQL token extraction is not an SQL parser.",
+  "route_rows": 81,
+  "unique_method_literal_path_pairs": 81,
+  "migration_files": 30,
+  "migrations": [
+    {
+      "file": "database/migrations/001_init_schema.sql",
+      "sha256": "9ce76b2bb26bd35012704059dd336570d48e1be2200128acbf9d01187e4795f0",
+      "create_table_identifiers": [
+        "tenants",
+        "companies",
+        "users",
+        "devices",
+        "device_processes",
+        "device_patches",
+        "command_queue",
+        "msi_packages",
+        "used_bootstrap_tokens",
+        "tickets",
+        "events",
+        "remediation_policies",
+        "remediation_logs",
+        "revoked_tokens",
+        "system_settings"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/002_partitioning.sql",
+      "sha256": "558dd901193535e69ab9431922ff1d621ddfb08477313bcb45e4e878bc345a43",
+      "create_table_identifiers": [
+        "telemetry_history"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/003_rbac_and_audit.sql",
+      "sha256": "da3812265f1fe9cdbff1cb9d42d801b2c9dd2491769ae6a5ca76885144921d31",
+      "create_table_identifiers": [
+        "audit_logs",
+        "alert_rules",
+        "alerts",
+        "groups",
+        "policies"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/004_workspace_memberships.sql",
+      "sha256": "0ee80da9d52318bd03e247c2c4ec2aa524f46dedb551164c7120c0c26cc6f327",
+      "create_table_identifiers": [
+        "user_workspace_memberships"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/005_remediation_tenant_logs.sql",
+      "sha256": "b41e05bb487135b330b81c84fb465b18295c785d2d7b533bb727b1e6f4ad1479",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/006_notification_outbox.sql",
+      "sha256": "882d00f4b58c17c6bedbdac66d0e3a16a4043e95ed4bdb1725ee5f56d79caa85",
+      "create_table_identifiers": [
+        "notification_outbox"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/007_scrub_legacy_github_pat.sql",
+      "sha256": "28e81b2f7af05deb07dd4834ba020d3922c1ec97e6bfe29e4b90aa3beba1e415",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/008_scrub_legacy_ticket_keys.sql",
+      "sha256": "8ce9f7c1af4de6dbaa1be1763d6a49d11ecfd5013ecc5663c29474d963c99875",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/009_notification_destination_binding.sql",
+      "sha256": "e16e1d09828ee5592f6e7ba4864cebfc32cb9d1adde59a923c7496423616dfc5",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/010_events_tenant_device_identity.sql",
+      "sha256": "a0a15e38aea7826b8638f95af1b5a437746846d5c46fdd0d0278f9f8ac665361",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/011_security_posture_provenance.sql",
+      "sha256": "6ef0570d8c248bafebf215ae3b69928c14554eaae592a16a4756219bfd147dc1",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/012_measured_device_telemetry.sql",
+      "sha256": "d168679457a92c9d71ca53b9ddb4a436c303f27ca837f097a4acd9650ab600ce",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/013_events_idempotency.sql",
+      "sha256": "62782f64b4747ff037991268bc09ba6560fc6a02e988fd37d8d0816be31cbde5",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/014_telemetry_batches.sql",
+      "sha256": "08ab8d220fd4be2760db8ab067b2b729b3e9a5b630ce47bbd8fea1077c7e1c1f",
+      "create_table_identifiers": [
+        "telemetry_batches"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/015_batch_receipt_retention_index.sql",
+      "sha256": "722ec5a5bb040205f65a1e4775150155e179fcddc5ffc08fa9ff6d73a7171e46",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/016_app_usage_snapshot.sql",
+      "sha256": "8846010bc4db5cf3baee88ec06f87adafd0bf1b140dcb03469eb07e4f357a8d1",
+      "create_table_identifiers": [
+        "device_app_usage_snapshots"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/017_device_recovery_reviews.sql",
+      "sha256": "ef55785beee4cf7c97057c572f588a57dec555154ded46173659432cdb29186e",
+      "create_table_identifiers": [
+        "device_recovery_reviews"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/018_troubleshooting_incidents.sql",
+      "sha256": "f298792a6a842e2374a47f5f008cbf5a01d904da22e4ae55841378cfb01ef662",
+      "create_table_identifiers": [
+        "troubleshooting_incidents"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/019_troubleshooting_diagnostic_plans.sql",
+      "sha256": "552e883bc36a6ef88868b016bae46997c2d2210004753d455697c408d412bf3f",
+      "create_table_identifiers": [
+        "troubleshooting_diagnostic_plans"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/020_troubleshooting_employee_bindings.sql",
+      "sha256": "04234f335dfc5535dd0cfb0e1082946b0f6c812b037b2ac5391b8cfa060dc393",
+      "create_table_identifiers": [
+        "troubleshooting_employee_bindings"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/021_installation_database_identity.sql",
+      "sha256": "29145fcc531ea31aa6d64e9f48b15ddbbeaacd633b0039fd246ba3b4f226c04e",
+      "create_table_identifiers": [
+        "installation_database_identity"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/022_troubleshooting_incident_reviews.sql",
+      "sha256": "3d18d46d0f92522cdcb17bacabc410793c096da979b610d005c7a8d50c8c4e22",
+      "create_table_identifiers": [
+        "troubleshooting_incident_reviews",
+        "troubleshooting_incident_review_events"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/023_troubleshooting_diagnostic_consent.sql",
+      "sha256": "a5b4f9821519c4ac334ee4966606777bedb76d57ee72379ebc47e064e352ba11",
+      "create_table_identifiers": [
+        "troubleshooting_diagnostic_consent",
+        "troubleshooting_diagnostic_consent_events"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/024_troubleshooting_hazard_assessments.sql",
+      "sha256": "d3234177ae1b650a865f5eb74f3c2b8c74d6b4e38da5ba4b3c7b7ba4100b6dcf",
+      "create_table_identifiers": [
+        "troubleshooting_hazard_assessments"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/025_ticket_description.sql",
+      "sha256": "9fca18b167b64bfe534c5fb89113c6531c24506cf620530b8563929a3276015d",
+      "create_table_identifiers": [],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/026_ticket_notes.sql",
+      "sha256": "a1afbf2ddd7ce3d6b5ae63ec272a8a3638818c80d3f7ec68839c5366dddece6c",
+      "create_table_identifiers": [
+        "ticket_notes"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/027_operations_center.sql",
+      "sha256": "5fecdd078351eadb3282c0b0905873e47ce1d925aba58a6911058a575a2482b6",
+      "create_table_identifiers": [
+        "operations_incidents",
+        "operations_incident_events",
+        "operations_resources"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/028_http_observation_checks.sql",
+      "sha256": "fd434964f8b21b42ad96ed3ed37ca7c89ca979b8a94c266346b8c473da340525",
+      "create_table_identifiers": [
+        "operations_http_monitors",
+        "operations_http_checks"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/029_software_policy.sql",
+      "sha256": "59646a371275feded35c3e592860a9cfebf5bc48d48bed6a3bf081a33ef15cd9",
+      "create_table_identifiers": [
+        "operations_software_policies",
+        "operations_software_policy_events"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    },
+    {
+      "file": "database/migrations/030_software_deployment.sql",
+      "sha256": "f8013fcd5071c38fcc986d2de4e333a1a181cb3f8e5e3864d946c10649504382",
+      "create_table_identifiers": [
+        "operations_software_packages",
+        "operations_software_package_events",
+        "operations_software_jobs",
+        "operations_software_job_events"
+      ],
+      "source_dialect": "MYSQL",
+      "postgresql_conversion": "NOT_IMPLEMENTED"
+    }
+  ],
+  "toolchain": {
+    "go": "NOT_FOUND_IN_LOCAL_PATH",
+    "postgresql_target_version": "PENDING_VERSION_SELECTION"
+  },
+  "owner_direction": "DEC-001B selected in chat 2026-12-01; no production cutover approval"
+}

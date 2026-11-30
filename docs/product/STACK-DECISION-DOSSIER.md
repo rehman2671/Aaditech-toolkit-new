@@ -1,6 +1,6 @@
 # DEC-001 architecture decision dossier — original Go/PostgreSQL mandate vs existing Node.js/MySQL
 
-**Decision state: OPEN — OWNER APPROVAL REQUIRED.**  
+**Decision state update, 1 December 2026: DEC-001B OWNER_OPTION_SELECTED.** Owner selected original Go/PostgreSQL staged migration in chat; [ADR](../architecture/ADR-DEC-001-GO-POSTGRESQL.md). Original analysis below is historical. Detailed architecture/security review, implementation parity and production cutover remain pending.  
 **Prepared:** 2026-11-23.  
 **Source:** `Aaditech_Master_Development_Directive_Go_Edition_updated.docx`, repository text mirror `doc2_full.txt` Part B (lines 33–46). The original DOCX Word-body text was independently extracted from GitHub's binary blob and matches `doc2_full.txt` after whitespace and typography normalization; human approval of the directive/architecture remains outstanding.  
 **Existing code evidence:** `server.js`, `db.js`, `package.json`, `database/migrations`, `Enterprise/docker-compose.yml`, `Enterprise/deploy/deploy-mysql.sh`.
@@ -47,4 +47,4 @@ User-approved **product direction**: intranet-first, independent office installs
 5. Minimum supported OS and original full scope delivery/phasing are accepted under separate DEC-002.
 6. Implementation tickets and tests cite the approved ADR; no production cutover based on the document alone.
 
-**Current result:** `DEC-001 = OPEN; status BLOCKED_FOR_OWNER_DECISION`. A green PR/CI does not close the decision.
+**Historical result (23 November):** `DEC-001 = OPEN; status BLOCKED_FOR_OWNER_DECISION`. Superseded for owner option selection by the 1 December update above. A green PR/CI does not close the decision.

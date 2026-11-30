@@ -1,0 +1,54 @@
+# Go/PostgreSQL staged migration plan
+
+1 December 2026. Authorized direction: [DEC-001B](ADR-DEC-001-GO-POSTGRESQL.md). Stage IDs G0–G6 are migration workstreams linked to R0–R8; they do not replace product phases or relax gates. No implementation date/effort is promised before a measured vertical slice.
+
+## Stages and promotion gates
+
+| Stage | Work | Observable exit gate | Product phase |
+|---|---|---|---|
+| G0 — Freeze contracts and inventory | Hash current source/migrations; enumerate static API surface, schemas, auth and DB semantics; define Go/PostgreSQL versions and topology | Reviewed contract fixtures for normal/negative responses, identity/tenancy and durable ACK; schema/type/transaction mapping; no live changes | R0 |
+| G1 — Isolated foundation | Go module/API process, configuration validation, readiness/liveness, structured redacted logs; PostgreSQL versioned migrations and dedicated identity binding | Reproducible build/tests, wrong config/DB fail closed, migration lock/checksum behavior, zero business/sample rows, TLS and scoped setup acceptance | R0/R1 |
+| G2 — First end-to-end vertical slice | Authenticated enrollment → heartbeat → durable telemetry batch → device read API → existing UI | Tenant/device credential fence, replay/duplicate/different-content conflict, commit-before-ACK, reconnect/crash and actual UI readback pass against disposable PostgreSQL | R1/R2 |
+| G3 — Functional parity by domain | Users/workspaces/roles; inventory/history; alerts/outbox; incidents/tickets; policy/software jobs, receipts/recovery; reports/audit | Domain-specific positive/negative contract and real-PostgreSQL tests; unsupported actions remain disabled; frontend behavior/role parity verified | R2/R3/R4/R6 |
+| G4 — Controlled comparison | Disposable fixture replay against Node/MySQL reference and Go/PostgreSQL; sampled read-only comparisons if separately authorized | Explain every response/count/state difference; no automatic write mirroring; quarantined legacy ownership preserved; baseline security/performance parity reviewed | R0/R8 |
+| G5 — Fresh target acceptance | New Go/PostgreSQL server, new secrets/storage/workspace and one authorized new endpoint; supported signed agent | Zero old/sample systems before enrollment; exact one afterward; WAN-off, TLS, upgrade/offline queue, signed software/repair scope, backup and isolated restore evidence | R0/R1/R8 |
+| G6 — Optional existing-install cutover | Separately authorized export/import rehearsal, write quiescence, final validated transfer, routing switch and monitored stabilization | Signed migration/reconciliation evidence; owner/security cutover approval; explicit rollback boundary; no double execution/delivery; retained immutable source backup | R8 |
+
+Fresh deployment follows G0–G5 and **does not import previous MySQL business data**. G6 is unnecessary for the owner's new server unless separately requested. The current lab keeps working during G0–G4; do not reset it for an empty target test.
+
+## Database translation contracts
+
+| MySQL source behavior | PostgreSQL target work and required test |
+|---|---|
+| AUTO_INCREMENT and mixed numeric/string IDs | Explicit identity strategy and stable external IDs; preserve same-install IDs only in authorized transfer, reset/import sequences safely |
+| DATETIME/NOW(3), local timestamps | UTC `timestamptz` policy and precision; distinguish collection/receipt time; sort/window/cutoff boundary tests |
+| TINYINT/ENUM/JSON and nullable provenance | Explicit boolean/check constraints/JSONB decisions; preserve missing versus false/null and typed receipt states; canonical digest computed from protocol bytes/contracts, not changed DB JSON formatting |
+| Collations and case-insensitive matching | Explicit normalization/collation per field; unique identity/email/software policy comparisons; no accidental tenant/name collisions |
+| TO_DAYS partitions and composite keys | Native PostgreSQL range partitions with retention/job locking; unique-key limitations and cross-partition idempotency must be proven |
+| GET_LOCK and startup migration journal | PostgreSQL advisory/transaction locking design, exactly-once version/checksum tracking and failed-migration recovery; don't reuse MySQL SQL files as PostgreSQL migrations |
+| INSERT IGNORE / ON DUPLICATE KEY / winner nonce | Explicit ON CONFLICT target and transaction return semantics; duplicate same digest versus conflicting digest, unique scope and concurrency tests |
+| Queue claims, outbox leases, receipts and product holds | Atomic lease/claim/expiry/revision state machine with appropriate row locks; crash/replay/rotation/review and at-least-once delivery preserved |
+| User/tenant/device joins and NULL legacy ownership | Server-derived scope on every query/foreign key; unowned rows remain quarantined, never assigned by hostname/IP |
+| Foreign-key deletion, archive and audit semantics | Explicit FK actions, transaction boundaries, immutable failure evidence, privacy retention and tenant-scoped exports |
+| Factory seeds and migration hygiene | PostgreSQL fresh schema has no demo users/devices/history; isolated fixtures are separate; zero-count acceptance before browser setup |
+| Backup, identity binding and credentials | PostgreSQL encrypted backup/restore rehearsal; protected key/config custody; same-install restore versus clone tested separately |
+
+Inventory is a static discovery aid, not a full schema conversion. Review actual `db.js` SQL, dynamic statements, migration runner, isolation levels, deadlocks, affected-row expectations, ordering, pagination and query plans. Preserve migration checksums of the current MySQL source; create a separate PostgreSQL migration lineage. Do not mechanically rewrite SQL tokens and call it equivalent.
+
+## API and security compatibility
+
+Versioned Go APIs initially preserve reviewed `/api/v1/*` contracts or supply an explicit compatibility layer. Proposed `/agent/v1/*` naming is not a reason to break deployed agents. Compare success/error codes, schema/content-type/size bounds, auth/role/tenant/workspace/device checks, credential fencing, canonical signing/digests, CSRF/cookies/CSP, rate limits and stale/unknown states. New canonical OpenAPI and agent schemas must represent actual tested behavior; static route extraction cannot prove coverage or middleware enforcement.
+
+No endpoint token or private key is printed into inventory. Preserve credential hashing/protected storage, rotation/revocation, admin authentication and package signing separation. Cross-tenant access, malicious payloads, clock skew, replay, oversized bodies and forged software outcomes are negative parity gates. Go endpoints do not gain arbitrary shell or privileged repair permission.
+
+## Data transfer and rollback boundaries
+
+Only for a separately approved existing installation: take encrypted backup, prove restore into an isolated target, classify tables/ownership/retention, export a consistent snapshot, transform with an auditable mapping and reconcile tenant-scoped counts, canonical digests, referential integrity and current queue/job states. Quiesce writers and drain/hold queues before final transfer. Do not allow two executors to claim the same device job or two outbox dispatchers to send from independently copied state.
+
+Before Go writes: rollback can restore routing to untouched Node/MySQL after validating no new target-only writes/actions occurred. After Go accepts writes or endpoint actions: routing back alone loses data or repeats actions. Rollback then requires an explicitly designed/rehearsed reverse reconciliation, or a controlled stop and forward recovery. Do not promise lossless rollback without that evidence. Retain action/receipt IDs and immutable failure/reboot history; no re-execution from a lost response.
+
+Fresh target rollback never restores the previous office's database or identities. Preserve/quarantine the failed fresh installation for analysis and follow the approved fresh recovery procedure.
+
+## Current status and next concrete slice
+
+Owner direction selected; **Go backend/PostgreSQL implementation not started**. Local Go toolchain was not found during this review. No toolchain was installed, network dependency fetched, DB provisioned or live routing changed by this planning step. Select a supported pinned Go/PostgreSQL toolchain and approved dependencies, then implement G1 with disposable test storage. This is an implementation prerequisite, not another request to approve the already selected stack.

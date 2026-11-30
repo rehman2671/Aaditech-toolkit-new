@@ -1,5 +1,7 @@
 # Database Migrations Architecture
 
+**Transition notice, 1 December 2026:** these are preserved MySQL source migrations. The owner selected staged Go/PostgreSQL migration; see [ADR](../../docs/architecture/ADR-DEC-001-GO-POSTGRESQL.md). The engine statement below describes the legacy source, not the selected target. Do not alter existing SQL checksums or run these SQL files against PostgreSQL. MariaDB equivalence is not accepted by this handoff.
+
 **Engine**: MySQL 8.0+ / MariaDB 10.4+ (Authoritative Single Database Engine)
 
 This directory contains ordered, idempotent, versioned schema migrations managed by the enterprise migration runner in `db.js`.

@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Baseline 1.1 · 30 November 2026. Read [Source of Truth](../SOURCE_OF_TRUTH.md) first. Phase IDs R0–R8 replace no legacy M/FE/PR/TR obligation. Dates and estimates require the chosen architecture, staffing and measured pilot throughput; no unsupported production-ready date is promised.
+Baseline 1.2 · 1 December 2026. Read [Source of Truth](../SOURCE_OF_TRUTH.md) first. Phase IDs R0–R8 replace no legacy M/FE/PR/TR obligation. Dates and estimates require the chosen architecture, staffing and measured pilot throughput; no unsupported production-ready date is promised.
 
 `source_priority` preserves the v0.3 priority; `priority` is the consolidated proposed delivery urgency. In particular FR-11 and FR-16 are source P3, NFR-03/04 are source P2. Moving controlled software work earlier reflects owner goals and remains a proposed sequence, not a source amendment. Phase order is a dependency plan; P0 release gates run continuously and are not nine sequential priority levels. Source T-01–T-18 and roadmap T01–T18 are aliases for the same tests, not duplicate suites. G-D gate IDs are unchanged.
 
@@ -60,7 +60,7 @@ Also run the preserved [acceptance matrix](../product/ACCEPTANCE-TEST-MATRIX.md)
 
 ## First implementation batch
 
-1. R0: reconcile DEC-001–005 with SOT decisions, select supported pilot hosts/scale and record decisions. Complete atomic child requirements for R1 before coding.
+1. R0: DEC-001B owner direction is selected: staged Go/PostgreSQL migration. Follow G0–G6 in the [migration plan](../architecture/GO-POSTGRESQL-MIGRATION-PLAN.md); complete detailed design/security review and reconcile DEC-002–005. Select supported pilot hosts/scale and record decisions. Complete atomic child requirements for R1 before coding.
 2. R0: build repeatable non-destructive fresh-deployment acceptance on isolated resources, including no old data and restore verification; do not reuse the previous lab identity.
 3. R1: implement the approved native service's minimal signed install/enroll/heartbeat/queue/telemetry path, then test under PowerShell restrictions. Preserve protocol compatibility and current worker rollback until parity is accepted.
 4. R2/R3: implement boot/crash evidence and deterministic restart dossier end to end; use this vertical slice to validate UI clarity, evidence fidelity and verified recovery before broadening rules.

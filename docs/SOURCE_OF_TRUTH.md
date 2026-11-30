@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.1 · 30 November 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.2 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -22,7 +22,7 @@ Precedence: explicit owner decisions > preserved approved requirements > this co
 
 | Area | Observed foundation | Remaining obligation |
 |---|---|---|
-| Server | Node 24, Express, MySQL 8; migrations and scoped APIs | Original Go/PostgreSQL lock unresolved; no accepted production topology |
+| Server | Node 24, Express, MySQL 8; migrations and scoped APIs | Go/PostgreSQL staged migration selected by owner (DEC-001B); implementation/design acceptance pending |
 | Endpoint | PowerShell worker, packaged EXE, scheduled NETWORK SERVICE lab task | Native signed service; blocked-PowerShell compatibility; full lifecycle and OS matrix |
 | Identity/ingest | Enrollment, per-device credentials, queue and durable batch acknowledgment | Rotation/revocation/replay, resource bounds and physical outage/lifecycle acceptance |
 | Inventory | Windows hardware/software, disks, KB and posture collectors | Field accuracy, provenance/freshness, rich telemetry, identity reconciliation and other OS parity |
@@ -65,7 +65,7 @@ Every capability below has a row in REQUIREMENTS.csv. Original PR-001–027 and 
 | FR-11 | Typed least-privilege repair catalog, policy/approval/expiry, idempotency, rollback and independent post-check |
 | FR-12 | Boot/crash/restart and change timelines; preserve time gaps, missing sources and contradictory evidence |
 | FR-13 | Automatic diagnostic cases and evidence dossiers with ranked hypotheses, blast radius and safe verification |
-| FR-14 | Adaptive baselines/anomalies and evaluated forecasts with horizon, uncertainty, freshness and actionable lead time |
+| FR-14 | Adaptive baselines/anomalies and evaluated forecasts with horizon, uncertainty, freshness and actionable lead time|
 | FR-15 | Driver/KB/software/config cohort regression, unaffected controls and dependency grouping; correlation distinguished from cause |
 | FR-16 | Local AI with scoped retrieval, redaction, verified-resolution memory, evidence citations and deterministic fallback |
 | FR-17 | Case lifecycle, ticket/email links, bounded read-only diagnostic jobs, recovery/reopen and evidence exports |
@@ -100,7 +100,7 @@ Initial rule backlog: REL-001 restart, REL-002 recurrent unplanned restart (prop
 
 ## 6. Architecture and security constraints
 
-Current Node/MySQL and proposed Go/PostgreSQL are distinct states. DEC-001 must resolve the original lock. Proposed native Go agent, modular-monolith API/ingest workers, VictoriaMetrics, optional OpenSearch, NATS JetStream and Keycloak are decision candidates, not mandatory dependencies already adopted. Define contracts first and migrate incrementally only after the relevant decision. Keep ingest independent of model/queue/feed failures. Kubernetes is not a pilot prerequisite. Optional Zabbix/Wazuh/OpenTelemetry bridges need measured parity and declared deployment requirements.
+Current Node/MySQL and proposed Go/PostgreSQL are distinct states. Owner selected DEC-001B on 1 December 2026: staged Go/PostgreSQL migration, recorded in [the ADR](architecture/ADR-DEC-001-GO-POSTGRESQL.md). Proposed native Go agent, modular-monolith API/ingest workers, VictoriaMetrics, optional OpenSearch, NATS JetStream and Keycloak are decision candidates, not mandatory dependencies already adopted. Define contracts first and migrate incrementally only after the relevant decision. Keep ingest independent of model/queue/feed failures. Kubernetes is not a pilot prerequisite. Optional Zabbix/Wazuh/OpenTelemetry bridges need measured parity and declared deployment requirements.
 
 Separate enrollment PKI, agent trust, admin authentication and update signing. Per-device protected keys, short-lived credentials/rotation/revocation, replay protection, rate/size limits, signed policy expiry/anti-rollback and protected update manifests are required. Outbound endpoint connections only by default. Tenant scope applies to DB, queues, caches, indexes, exports and AI retrieval. Isolate parsing/scanning workers; defend paths, symlinks and SSRF. No secrets in command lines, exports, logs or model context.
 
@@ -125,3 +125,7 @@ Before each slice: select requirement IDs, atomize multi-part source lines into 
 After each slice: record exact commit, environment/OS/policy, tests and commands, actual versus fixture evidence, failures/unknowns, acceptance reviewer/date and rollback. Update the register, roadmap and affected original trackers in the same change. Use statuses PLANNED, PARTIAL, IMPLEMENTED_UNACCEPTED, ACCEPTED, BLOCKED or DEFERRED_OWNER_DECISION. ACCEPTED requires retained evidence for the specified environment; a green unit suite is insufficient. Never silently mark an optional connector operational.
 
 For every release, reconcile all rows including deferred ones, review negative/security cases and independent physical acceptance. Keep bug severity, owner, reproduction and verification linked to requirement IDs. No issue may disappear by renaming a milestone. Scope/architecture decisions need owner/date/rationale, affected IDs, compatibility and migration consequences. This baseline documents planned coverage; it does not claim every historical source sentence has already been atomized or every branch audited.
+
+## 9. Selected migration direction
+
+The [Go/PostgreSQL migration plan](architecture/GO-POSTGRESQL-MIGRATION-PLAN.md) defines G0–G6, compatibility and rollback. [Static route inventory](architecture/GO-MIGRATION-STATIC-ROUTES.csv) and [schema/source inventory](architecture/GO-MIGRATION-INVENTORY.json) are discovery aids, not complete contract coverage. Fresh target defaults to no old-data import. Native agent, topology, OS/phasing, ancillary engines and cutover acceptance are separate decisions.

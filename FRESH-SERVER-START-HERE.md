@@ -1,5 +1,7 @@
 # Fresh server deployment: AI agent entry point
 
+Target architecture update, 1 December 2026: owner selected [staged Go/PostgreSQL migration](docs/architecture/ADR-DEC-001-GO-POSTGRESQL.md). The Node/MySQL sequence below is the preserved transitional reference, not an implemented Go/PostgreSQL installer. New target installation must have zero old data; do not run PostgreSQL with these MySQL adapters.
+
 Canonical planning baseline: [Source of Truth](docs/SOURCE_OF_TRUTH.md) and [priority roadmap](docs/roadmap/IMPLEMENTATION-ROADMAP.md). This deployment checklist remains mandatory; planning does not approve production release or a stack migration.
 
 Owner requirement, 30 November 2026: deploy on a different server as a completely new installation. Preserve source fixes, never restore the previous installation or its three old device records. Read this file before any deployment action.

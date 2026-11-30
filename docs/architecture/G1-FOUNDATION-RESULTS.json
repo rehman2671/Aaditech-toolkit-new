@@ -65,19 +65,24 @@
     "windows_cross_build_exit": 0,
     "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance.",
     "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation",
-    "skipped_test_cases": 0,
+    "skipped_test_cases": 1,
     "package_without_tests": "backend/cmd/aaditech (Go JSON package skip; no skipped assertions)",
-    "raw_log_sha256": "3ec535c8ace27e0b808ed2e2960b014c96cd7856b4e3312ead408f2f60903487"
+    "raw_log_sha256": "d7761293bb2176bcfd8ab18e8f5b52b78adcbe184840250501322f9f00e954bf",
+    "skip_note": "TestFoundationRestore skips in Go-only container; executed separately from race-enabled binary in PostgreSQL-tools fixture and passed. No test remains unexecuted across these two runs."
   },
   "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
   "source_files": [
     {
       "path": "backend/cmd/aaditech/main.go",
-      "sha256_lf": "31d4f1bb10663caeb231aecdb603574c030eb775cda7d3e9c260a7fddccfb7ab"
+      "sha256_lf": "51c89c28847961bf0f3ee333b49aa6b62837589ed01e150197c20a2f958aa555"
     },
     {
       "path": "backend/database/postgresql/001_foundation.sql",
       "sha256_lf": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a"
+    },
+    {
+      "path": "backend/database/postgresql/RESTORE-REHEARSAL.md",
+      "sha256_lf": "009034a2ad2fb07d05395eff61bc110fb44b3c2ec7b3ac2eb87dcc29147cd732"
     },
     {
       "path": "backend/database/postgresql/RUNTIME-ROLE.md",
@@ -120,6 +125,10 @@
       "sha256_lf": "8c1001c644cf0ea426997547284462278972dd9f8a58cd8fb813a1a718fbabed"
     },
     {
+      "path": "backend/internal/foundation/restore_integration_test.go",
+      "sha256_lf": "dbc787ecd0819b6f5500f549177db280384c0337e3140ab51e2dd08be0ca52f0"
+    },
+    {
       "path": "backend/internal/foundation/store.go",
       "sha256_lf": "44eb2460ea7c8e5a987786149fa54713fbdbfd7e7f86f02e45abd513237569a6"
     },
@@ -137,7 +146,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "47239e3ec05c4938c7eedec8c8c80527c9f4003270e9123edadbf58893d1fa47"
+      "sha256_lf": "1af45f502072759007fa944572758b061efddb9a18b35807e6a7bda96a5a7a3a"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -154,7 +163,7 @@
     "No trusted production TLS/role provisioning, secret custody, supported OS matrix or independent security approval",
     "Initial migration only; full G1 migration/restore lifecycle still open"
   ],
-  "previous_test_note": "Prior TLS run had 42 overlapping parent/subtest pass events. Current recovery regression run supersedes it; counts are not additive.",
+  "previous_test_note": "Prior recovery run had 45 overlapping parent/subtest pass events. Current regression repeats those 45; restore is one separately executed test case, not additive platform acceptance.",
   "runtime_policy": {
     "version": "foundation_readonly_v1",
     "checks": [
@@ -209,6 +218,12 @@
       "parent": "NFR-03 PR-007",
       "requirement": "Bounded migration transactions with atomic failure and safe retry",
       "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-REC-02",
+      "parent": "NFR-03 PR-007",
+      "requirement": "Isolated same-install foundation restore rehearsal and read-only metadata verification CLI",
+      "status": "IMPLEMENTED_UNACCEPTED"
     }
   ],
   "migration_digest_policy": {
@@ -253,9 +268,38 @@
     ],
     "limits": [
       "Initial version-1 schema only",
-      "No actual backup/restore or RPO/RTO evidence",
+      "Only foundation-schema restore rehearsed; no full-platform encrypted backup or RPO/RTO evidence",
       "No process-kill, disk-full or lost commit-response test",
       "Protected secret/identity custody pending"
+    ]
+  },
+  "restore_rehearsal": {
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "scope": "Same-install version-1 aaditech schema only; trusted test-generated archive",
+    "race_enabled_binary": true,
+    "test_case": "TestFoundationRestore",
+    "passed": true,
+    "tools": "PostgreSQL 16 pg_dump custom format; pg_restore single-transaction exit-on-error no-owner no-privileges",
+    "checks": [
+      "Restored identity/checksum/version/timestamps match",
+      "Wrong expected identity rejected",
+      "Tampered restored journal rejected",
+      "Truncated archive rejected without target aaditech schema",
+      "Source remains verifiable"
+    ],
+    "cli_checks": [
+      "Empty database rejected",
+      "Initialized metadata accepted",
+      "Wrong identity rejected",
+      "Original identity still accepted after rejection"
+    ],
+    "raw_log_sha256": "e1db690b6a0d342c635378169b8baa4142b48b3a705984b7417f7a2860755883",
+    "cli_log_sha256": "0874156eed621d08585417e82c622e457b3077a6b5bd700bf60a5aac25240ee8",
+    "limits": [
+      "No production restore runner or untrusted archive admission",
+      "No encrypted full-platform backup/key custody/RPO/RTO",
+      "No role/ACL reconstruction or business schema parity",
+      "Metadata verification is not full schema fingerprint or readiness"
     ]
   }
 }

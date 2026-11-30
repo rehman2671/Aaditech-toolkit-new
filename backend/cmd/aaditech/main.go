@@ -21,7 +21,7 @@ func main() {
 }
 func run() error {
 	if len(os.Args) != 2 {
-		return fmt.Errorf("expected_serve_or_init_empty_or_new_id")
+		return fmt.Errorf("expected_serve_init_empty_verify_foundation_or_new_id")
 	}
 	if os.Args[1] == "new-id" {
 		b := make([]byte, 16)
@@ -33,7 +33,7 @@ func run() error {
 		fmt.Printf("%x-%x-%x-%x-%x\n", b[:4], b[4:6], b[6:8], b[8:10], b[10:])
 		return nil
 	}
-	if os.Args[1] != "serve" && os.Args[1] != "init-empty" {
+	if os.Args[1] != "serve" && os.Args[1] != "init-empty" && os.Args[1] != "verify-foundation" {
 		return fmt.Errorf("unsupported_mode")
 	}
 	c, e := foundation.LoadConfig(os.Getenv)
@@ -52,6 +52,13 @@ func run() error {
 			return e
 		}
 		slog.Info("foundation_initialized", "scope", "empty_postgresql_only")
+		return nil
+	}
+	if os.Args[1] == "verify-foundation" {
+		if e = store.Verify(ctx); e != nil {
+			return e
+		}
+		slog.Info("foundation_verified", "scope", "metadata_only_not_runtime_readiness")
 		return nil
 	}
 	server := &http.Server{Addr: c.Address, Handler: foundation.Handler(store), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 * 1024}

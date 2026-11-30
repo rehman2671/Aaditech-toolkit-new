@@ -1,0 +1,4883 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "meaning": "Coverage mapping only; preserves source states without promoting acceptance. Original sections and lines still require atomic child requirements.",
+  "parent_entries": [
+    {
+      "source_id": "M0",
+      "title": "Product documents and evidence baseline",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M0A",
+      "title": "Original-source reconciliation and independent architecture/scope decision signoff",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M1",
+      "title": "Intranet one-click server deployment (backend stack pending DEC-001)",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M2",
+      "title": "Browser setup integrated with machine installer",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-004",
+      "title": "Persistent installation identity, restore versus clone",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M3",
+      "title": "Air-gapped multi-device office E2E acceptance",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-005",
+      "title": "Generic signed MSI and local enrollment",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-006",
+      "title": "Tenant isolation, workspace selection and invitation",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-01",
+      "title": "Node.js Express, MySQL migrations and backend",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-08",
+      "title": "Device telemetry, security posture and provenance",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-09",
+      "title": "Signed commands, durable queue and result ACK",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-SEC-02",
+      "title": "Retire public legacy standalone agent remote command executor",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-SEC-03",
+      "title": "Default-deny unapproved reboot and unsigned elevated MSI self-update",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-SEC-04",
+      "title": "UUID command claims and exact durable server-result receipts",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-SEC-05",
+      "title": "Persistent identity-bound agent command-result recovery",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-007",
+      "title": "Encrypted offsite/air-gap restore",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-SEC-01",
+      "title": "Private LAN TLS/CA and agent trust",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R0",
+        "R1"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-17",
+      "title": "Diagnostic agent MSI, upgrade, setup wizard",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-18",
+      "title": "N74 safe-before-write credential ACL patch",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R1",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-19",
+      "title": "N73 GitHub ruleset integrity patch",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "AT-OPS-01",
+      "title": "Independent signed release/publisher/branch protection",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-14",
+      "title": "Patch approval to actual safe deployment",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-15",
+      "title": "Predictive risk using measured trends",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R5"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-16",
+      "title": "End-to-end verified remediation",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M4",
+      "title": "26-issue self-service troubleshooting framework",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M5",
+      "title": "Verified resolution analytics and audit",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-23",
+      "title": "Local ticketing versus external ITSM",
+      "source_state": "CODE_COMPLETE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-24",
+      "title": "M365/Azure/Intune integration",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-25",
+      "title": "License compliance with evidence",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M6",
+      "title": "Optional tool.aaditechs.in control service",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "DEC-001",
+      "title": "Go/PostgreSQL source lock versus implemented Node.js/MySQL",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "DEC-002",
+      "title": "Phased release Windows-first versus all three endpoint operating systems",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "DEC-003",
+      "title": "First-class signed per-tenant MSI factory and Windows service versus scheduled task",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "M7",
+      "title": "Original mandatory full telemetry, multi-OS, MSI, reports and SRE parity",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-015",
+      "title": "Windows macOS Linux agent parity",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R1",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-016",
+      "title": "In-platform signed per-tenant MSI factory",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-017",
+      "title": "Real full multi-OS hardware metrics/history",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R2"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-018",
+      "title": "Policy-configurable weighted device health score",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R2"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-019",
+      "title": "Agent lifecycle service/tamper/rotation/updates",
+      "source_state": "IN_DEVELOPMENT",
+      "phases": [
+        "R1"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-020",
+      "title": "Full asset/site/policy and fine-grained roles",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R2",
+        "R3",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-021",
+      "title": "Tamper-resistant audit, retention and scheduled PDF/Excel reporting",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R3",
+        "R6",
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-022",
+      "title": "Platform observability, HA, backpressure and DR",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R8"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-023",
+      "title": "Privacy-safe application/process usage",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-024",
+      "title": "Full alerts and maintenance suppression",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-025",
+      "title": "Approved AI tooling, never uncontrolled agent privilege",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R4",
+        "R7"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-026",
+      "title": "Atomic original requirements traceability and ADR",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "PR-027",
+      "title": "Windows service vs task scheduling original requirement",
+      "source_state": "NOT_STARTED",
+      "phases": [
+        "R1"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "FE-38",
+      "title": "Stop false-positive cloud/security compliance badges",
+      "source_state": "CI_VERIFIED",
+      "phases": [
+        "R3"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "DEC-004",
+      "title": "Original feature and telemetry/reporting sequencing",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    },
+    {
+      "source_id": "DEC-005",
+      "title": "Auto-healing D0-D3 risk/consent/approval and verified outcomes",
+      "source_state": "BLOCKED",
+      "phases": [
+        "R0"
+      ],
+      "source": "docs/product/DELIVERY-TRACKER.json",
+      "acceptance": "REASSESS_CURRENT_SNAPSHOT"
+    }
+  ],
+  "troubleshooting_tasks": [
+    {
+      "source_id": "TR-01-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-01-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-01-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-02-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-02-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-02-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-03-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-03-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-03-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-04-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-04-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-04-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-05-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-05-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-05-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-06-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-06-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-06-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-07-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-07-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-07-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-08-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-08-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-08-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-09-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-09-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-09-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-10-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-10-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-10-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-11-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-11-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-11-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-12-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-12-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-12-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-13-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-13-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-13-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-14-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-14-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-14-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-15-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-15-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-15-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-16-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-16-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+"acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-16-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-17-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-17-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-17-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-18-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-18-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-18-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-19-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-19-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-19-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-20-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-20-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-20-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-21-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-21-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-21-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-22-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-22-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-22-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-23-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-23-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-23-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-24-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-24-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-24-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-25-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-25-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-25-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-26-GUIDE",
+      "parent": "M4",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-26-INTAKE",
+      "parent": "M4",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "TR-26-OUTCOME",
+      "parent": "M5",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-RESOURCE_PRESSURE-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-RESOURCE_PRESSURE-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-RESOURCE_PRESSURE-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-RESOURCE_PRESSURE-MACOS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-RESOURCE_PRESSURE-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_NETWORK_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_NETWORK_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_NETWORK_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_NETWORK_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_NETWORK_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-UPDATE_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-UPDATE_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-UPDATE_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-UPDATE_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-UPDATE_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-DISK_CAPACITY_HEALTH-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-DISK_CAPACITY_HEALTH-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-DISK_CAPACITY_HEALTH-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-DISK_CAPACITY_HEALTH-MACOS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-DISK_CAPACITY_HEALTH-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-AUDIO_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-AUDIO_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-AUDIO_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-AUDIO_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-AUDIO_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BLUETOOTH_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BLUETOOTH_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BLUETOOTH_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BLUETOOTH_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BLUETOOTH_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-PRINT_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-PRINT_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-PRINT_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-PRINT_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-PRINT_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BOOT_TIMING-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BOOT_TIMING-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BOOT_TIMING-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BOOT_TIMING-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BOOT_TIMING-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPLICATION_HEALTH-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPLICATION_HEALTH-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPLICATION_HEALTH-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPLICATION_HEALTH-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPLICATION_HEALTH-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-SHELL_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-SHELL_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-SHELL_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-SHELL_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-SHELL_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BATTERY_HEALTH-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BATTERY_HEALTH-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BATTERY_HEALTH-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BATTERY_HEALTH-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-BATTERY_HEALTH-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-MANAGED_POLICY_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-MANAGED_POLICY_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-MANAGED_POLICY_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-MANAGED_POLICY_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-MANAGED_POLICY_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_SOFTWARE_INVENTORY-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_SOFTWARE_INVENTORY-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_SOFTWARE_INVENTORY-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_SOFTWARE_INVENTORY-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-APPROVED_SOFTWARE_INVENTORY-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-OS_SHELL_CONFIGURATION-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-OS_SHELL_CONFIGURATION-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-OS_SHELL_CONFIGURATION-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-OS_SHELL_CONFIGURATION-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-OS_SHELL_CONFIGURATION-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-POWER_PLAN_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-POWER_PLAN_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-POWER_PLAN_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-POWER_PLAN_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-POWER_PLAN_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-FIREWALL_STATUS-CONTRACT",
+      "parent": "FE-16",
+      "source_state": "IMPLEMENTED_PENDING_COMBINED_CI",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-FIREWALL_STATUS-LINUX",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-FIREWALL_STATUS-WINDOWS",
+      "parent": "PR-015",
+      "source_state": "PARTIAL_REFERENCE_ONLY",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-FIREWALL_STATUS-MACOS",
+      "parent": "PR-015",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    },
+    {
+      "source_id": "DIAG-FIREWALL_STATUS-CUSTODY",
+      "parent": "FE-16",
+      "source_state": "PENDING",
+      "phases": [
+        "R3",
+        "R4"
+      ],
+      "source": "docs/product/TROUBLESHOOTING-WORK-REGISTER.json",
+      "acceptance": "NOT_ACCEPTED"
+    }
+  ],
+  "source_lines": [
+    {
+      "source_id": "SRC1-L004",
+      "section": "OR-01",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L005",
+      "section": "OR-01",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L006",
+      "section": "OR-02",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L007",
+      "section": "OR-02",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L008",
+      "section": "OR-03",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L009",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L010",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L011",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L012",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L013",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L014",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L015",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L016",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L017",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L018",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L019",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L020",
+      "section": "OR-03",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L021",
+      "section": "OR-04",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L022",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L023",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L024",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L025",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L026",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L027",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L028",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L029",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L030",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L031",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L032",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L033",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L034",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L035",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L036",
+      "section": "OR-04",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L037",
+      "section": "OR-05",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L038",
+      "section": "OR-05",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L039",
+      "section": "OR-05",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L040",
+      "section": "OR-05",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L041",
+      "section": "OR-05",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L042",
+      "section": "OR-05",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L043",
+      "section": "OR-06",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L044",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L045",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L046",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L047",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L048",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L049",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L050",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L051",
+      "section": "OR-06",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L052",
+      "section": "OR-07",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L053",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L054",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L055",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L056",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L057",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L058",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L059",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L060",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L061",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L062",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L063",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L064",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L065",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L066",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L067",
+      "section": "OR-07",
+      "kind": "TABLE_CELL_FRAGMENT",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L068",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L069",
+      "section": "OR-07",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L070",
+      "section": "OR-08",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L071",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L072",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L073",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L074",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L075",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L076",
+      "section": "OR-08",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R5"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L077",
+      "section": "OR-09",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L078",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L079",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L080",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L081",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L082",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L083",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L084",
+      "section": "OR-09",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L085",
+      "section": "OR-10",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L086",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L087",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L088",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L089",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L090",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L091",
+      "section": "OR-10",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L092",
+      "section": "OR-11",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L093",
+      "section": "OR-11",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L094",
+      "section": "OR-11",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L095",
+      "section": "OR-11",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L096",
+      "section": "OR-12",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L097",
+      "section": "OR-12",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L098",
+      "section": "OR-13",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L099",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L100",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L101",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L102",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L103",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L104",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L105",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L106",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L107",
+      "section": "OR-13",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L108",
+      "section": "OR-14",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L109",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L110",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L111",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L112",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+  "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L113",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L114",
+      "section": "OR-14",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L115",
+      "section": "OR-15",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L116",
+      "section": "OR-15",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L117",
+      "section": "OR-16",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L118",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L119",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L120",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L121",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L122",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L123",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L124",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L125",
+      "section": "OR-16",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1",
+        "R2"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L126",
+      "section": "OR-17",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L127",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L128",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L129",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L130",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L131",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L132",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L133",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L134",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L135",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L136",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L137",
+      "section": "OR-17",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L138",
+      "section": "OR-18",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L139",
+      "section": "OR-18",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L140",
+      "section": "OR-18",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L141",
+      "section": "OR-18",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L142",
+      "section": "OR-18",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L143",
+      "section": "OR-18",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R4"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L144",
+      "section": "OR-19",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L145",
+      "section": "OR-19",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L146",
+      "section": "OR-20",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L147",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L148",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L149",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L150",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L151",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L152",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L153",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L154",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L155",
+      "section": "OR-20",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L156",
+      "section": "OR-21",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L157",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L158",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L159",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L160",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L161",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L162",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L163",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L164",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L165",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L166",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L167",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L168",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L169",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L170",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L171",
+      "section": "OR-21",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R1",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L172",
+      "section": "OR-22",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L173",
+      "section": "OR-22",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L174",
+      "section": "OR-23",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L175",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L176",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L177",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L178",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L179",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L180",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L181",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L182",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L183",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L184",
+      "section": "OR-23",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R1"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L185",
+      "section": "OR-24",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L186",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L187",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L188",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L189",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L190",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L191",
+      "section": "OR-24",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L192",
+      "section": "OR-25",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L193",
+      "section": "OR-25",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L194",
+      "section": "OR-26",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L195",
+      "section": "OR-26",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L196",
+      "section": "OR-26",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L197",
+      "section": "OR-26",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L198",
+      "section": "OR-26",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R3",
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L199",
+      "section": "OR-27",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L200",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L201",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L202",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L203",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L204",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L205",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L206",
+      "section": "OR-27",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R6"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L207",
+      "section": "OR-28",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L208",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L209",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L210",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L211",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L212",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L213",
+      "section": "OR-28",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R2",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L214",
+      "section": "OR-29",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L215",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L216",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L217",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L218",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L219",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L220",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L221",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L222",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L223",
+      "section": "OR-29",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L224",
+      "section": "OR-30",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L225",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L226",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L227",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L228",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L229",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L230",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L231",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L232",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L233",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L234",
+      "section": "OR-30",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L235",
+      "section": "OR-31",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L236",
+      "section": "OR-31",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L237",
+      "section": "OR-31",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L238",
+      "section": "OR-31",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L239",
+      "section": "OR-31",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L240",
+      "section": "OR-32",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L241",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L242",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L243",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L244",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L245",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L246",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L247",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L248",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L249",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L250",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L251",
+      "section": "OR-32",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L252",
+      "section": "OR-33",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L253",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L254",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L255",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L256",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L257",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L258",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L259",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L260",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L261",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L262",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L263",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L264",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L265",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L266",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L267",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L268",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L269",
+      "section": "OR-33",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L270",
+      "section": "OR-34",
+      "kind": "SECTION_HEADING",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC1-L271",
+      "section": "OR-34",
+      "kind": "SOURCE_LINE",
+      "phases": [
+        "R0",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    }
+  ],
+  "directive_lines": [
+    {
+      "source_id": "SRC2-DIR-A1",
+      "phases": [
+        "R0",
+       "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC2-DIR-A2",
+      "phases": [
+        "R0",
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC2-DIR-A3",
+      "phases": [
+        "R0",
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC2-DIR-B",
+      "phases": [
+        "R0",
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    },
+    {
+      "source_id": "SRC2-DIR-SCOPE",
+      "phases": [
+        "R0",
+        "R1",
+        "R8"
+      ],
+      "atomic_contract": "PENDING_PER_SLICE"
+    }
+  ]
+}

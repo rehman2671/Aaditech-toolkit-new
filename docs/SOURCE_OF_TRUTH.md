@@ -1,12 +1,14 @@
 # AadiTech — Source of Truth
 
-Version 1.0 · 30 November 2026 · Planning baseline; production acceptance pending.
+Version 1.1 · 30 November 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
 Build an intranet-first platform that monitors system, software and hardware health, detects actionable precursors, explains problems using evidence, and performs policy-authorized troubleshooting and repairs with independent verification. Administrators must manage software allowlists and remotely install/uninstall approved software. A successful command is an attempt; a healthy post-check is evidence of recovery.
 
 This is the canonical entry point for implementation planning. The [implementation roadmap](roadmap/IMPLEMENTATION-ROADMAP.md) supplies ordering and exit gates; the [requirement register](roadmap/REQUIREMENTS.csv) supplies traceability. Neither a roadmap row nor a test fixture grants production acceptance.
+
+The [reconciliation audit](roadmap/RECONCILIATION-AUDIT.md) records conflicts and corrections. The [legacy crosswalk](roadmap/LEGACY-CROSSWALK.json) maps all 50 parent tracker entries, 158 troubleshooting tasks, 268 original source lines and five directive anchors without promoting historical states. These are separate coverage levels, not additive completed-feature counts. REQUIREMENTS.csv contains 97 high-level rows, not 97 atomic accepted requirements.
 
 Preserve the original [product requirements](product/PRODUCT-REQUIREMENTS.md), [34-section crosswalk](product/ORIGINAL-REQUIREMENTS-TRACEABILITY.md), [lossless source register](product/ORIGINAL-REQUIREMENTS-LINE-REGISTER.json), [26-case troubleshooting catalog](product/TROUBLESHOOTING-AUTOHEALING.md), and [fresh-server requirements](deployment/FRESH-SERVER-REQUIREMENTS.md). Existing FE/PR/TR trackers remain detailed historical evidence; their old completion labels must be reassessed against this baseline before release. No requirement is waived by a new phase name.
 
@@ -37,6 +39,8 @@ Historical separate runs included 4,039 Vitest checks, 669 Node checks, 232 isol
 ## 3. Product boundaries
 
 Self-hosted LAN operation is the default. WAN loss must not disable enrollment, local telemetry, diagnostics, local reports or authorized local actions. Public/cloud synchronization and external integrations are opt-in. One primary persistent agent per endpoint; bounded helpers are allowed with documented privileges and custody. Windows first is a proposed delivery sequence; Linux and original macOS obligations remain tracked until an explicit scope decision.
+
+The v0.3 proposal specifies no mandatory paid subscription for the self-hosted core; infrastructure, operations, signing, optional feeds and support may cost money. Distribution/licensing requires an owner decision. Software-license compliance is a separate feature: discover installation evidence, reconcile authorized entitlements and report unknowns; installed software alone proves neither entitlement nor violation. Optional site relays require store-and-forward, per-site quotas and authorized connectivity.
 
 No full EDR/AV replacement, unauthorized discovery, unrestricted shell, silent privileged changes, or claims of universal vulnerability coverage. An initial release does not grant autonomous production remediation. Policy-authorized low-risk automation and approval-required actions are separate requirements, using the preserved D0–D3 model. Hardware damage and data-loss risks escalate to people.
 
@@ -82,6 +86,8 @@ Software ecosystems require separately verified coverage: OS packages, Python, P
 
 Record installation/tenant/asset/device identity, event/batch ID, source provider and record ID, collection and receipt UTC times, boot/session ID, schema/rule version, freshness and capability limitations. Derive tenant from authenticated credentials. Acknowledge only durable committed input; preserve bounded partial errors and duplicate semantics. Version compatibility before changing existing `/api/v1/agent/*` routes to proposed `/agent/v1/*` contracts.
 
+Maintain versioned OpenAPI and machine-readable agent schemas, a server/agent compatibility matrix, backward-compatible additions within a major version, migration/deprecation policy and contract tests. Handle clock skew and ordering explicitly; collection time is not receipt time. Legacy documentation proposing generic signed MSI and tenant-aware package factories must converge on a non-secret generic binary plus separately scoped short-lived enrollment/profile delivery, or an explicitly approved equivalent: never embed a permanent token or signing key.
+
 Windows collection uses native event APIs/bookmarks, System/Application providers, WER metadata, bugcheck, WHEA, service/storage/thermal evidence and KB/driver/config changes. Linux uses boot IDs, journal, panic/OOM/systemd and package changes. Log-clear and collection gaps are facts. Event 41/6008 indicates an unclean restart, not a proven root cause. Match provider as well as event ID; distinguish planned restart, bugcheck, power-loss hypothesis and unknown. Never force a crash to collect evidence.
 
 Each dossier contains identity, timing, impact/recurrence, linked source evidence, primary and alternative hypotheses, contrary evidence, confidence rationale, unknowns, affected scope, safe next steps, owner, recovery predicate, revision and rule/model provenance. Never turn an LLM score into a calibrated probability or present an unsupported definitive cause.
@@ -103,6 +109,8 @@ Proposed policy defaults, pending resource/privacy acceptance: heartbeat 30s/off
 ## 7. Release and operational gates
 
 Lab: reproducible isolated fresh install, no carried-over data, declared unsigned/policy limitations, real telemetry and retained redacted evidence. Pilot: signed service/packages, supported policy/OS matrix, durable identity/offline behavior, usable scoped UI, scanner coverage and recovery tests. Production: all release-scoped requirements accepted, physical install/upgrade/uninstall/rollback, independent security, delivery/privacy/license approval, load/soak and restored backups. Open mandatory scope prevents a claim of complete platform delivery even if a narrower pilot is accepted.
+
+An **intelligent production** label additionally requires FR-12–20 and their diagnostic tests; deterministic fallback does not waive those capabilities. A single-enterprise pilot is distinct from separately certified multi-tenant production, even though isolation is designed and tested from day one. Operational runbooks must cover enrollment failures, offline agents, stale feeds, queue overload, gateway failover, restore, key compromise and emergency release rollback.
 
 Proposed scale profiles are 100 lab, 1,000 first production, 10,000 enterprise; 100,000 is future research, not a launch promise. At 100 samples/device/minute, 10,000 devices generate about 16,667 samples/s. Size logs from measured bytes, indexing/replica overhead and retention. Proposed enterprise checks: p95 critical ingest <=10s, dashboard <=2s, 3x burst, 72h soak, RPO 15m/RTO 60m. Pilot case/dossier targets <60s/<2m apply only after evidence ingestion. Metrics/log retention 90d and audit 365d require owner/privacy approval.
 

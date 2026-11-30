@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "scope": "Six source anchors compared with AadiTech-source; LF normalization only. Does not prove installed binary or live process identity.",
+  "files": [
+    {
+      "path": "operations-center.js",
+      "handoff_normalized_sha256": "50231746a0110948bbf1a2752daed38b5aac049e90676ffcb42c2bb0656abbda",
+      "active_source_normalized_sha256": "50231746a0110948bbf1a2752daed38b5aac049e90676ffcb42c2bb0656abbda",
+      "same_normalized_content": true
+    },
+    {
+      "path": "software-deployment.js",
+      "handoff_normalized_sha256": "0d6cfb4b71f7b2bea47e2f2886546e534c2e9b9f048b035c3bf82d06de42464f",
+      "active_source_normalized_sha256": "0d6cfb4b71f7b2bea47e2f2886546e534c2e9b9f048b035c3bf82d06de42464f",
+      "same_normalized_content": true
+    },
+    {
+      "path": "software-deployment-recovery.js",
+      "handoff_normalized_sha256": "378503a862ae92557fc5e0f946f589828237e4271de459450c88518324b3aa17",
+      "active_source_normalized_sha256": "378503a862ae92557fc5e0f946f589828237e4271de459450c88518324b3aa17",
+      "same_normalized_content": true
+    },
+    {
+      "path": "Enterprise/agent/Agent-Collect.ps1",
+      "handoff_normalized_sha256": "6b156b5916be2ee6d1856171b75ccddb39c6d43ce455304b19131081cf90d463",
+      "active_source_normalized_sha256": "6b156b5916be2ee6d1856171b75ccddb39c6d43ce455304b19131081cf90d463",
+      "same_normalized_content": true
+    },
+    {
+      "path": "Enterprise/portal/operations-center.js",
+      "handoff_normalized_sha256": "6f838821e22ffaa9c8fdd4aad4bd7653df0c0d21783982bc54ea68434322f396",
+      "active_source_normalized_sha256": "6f838821e22ffaa9c8fdd4aad4bd7653df0c0d21783982bc54ea68434322f396",
+      "same_normalized_content": true
+    },
+    {
+      "path": "troubleshooting-guidance.js",
+      "handoff_normalized_sha256": "906b362e2104ae8884eb3c8d50313abc833222ff8aaaad684f93f43dcfe35fb1",
+      "active_source_normalized_sha256": "906b362e2104ae8884eb3c8d50313abc833222ff8aaaad684f93f43dcfe35fb1",
+      "same_normalized_content": true
+    }
+  ]
+}

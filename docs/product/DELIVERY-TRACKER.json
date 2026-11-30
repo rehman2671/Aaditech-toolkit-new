@@ -1113,7 +1113,7 @@
     },
     {
       "key": "PR-019",
-      "title": "Agent lifecycle service/tamper/rotation/updates",
+   "title": "Agent lifecycle service/tamper/rotation/updates",
       "priority": "P1",
       "state": "IN_DEVELOPMENT",
       "owner": "product_owner",
@@ -1453,5 +1453,8 @@
       "Full portal, Windows, signed MSI, LAN and deployment acceptance",
       "DEC-001 through DEC-005"
     ]
-  }
+  },
+  "planning_entry_point": "docs/SOURCE_OF_TRUTH.md",
+  "consolidated_crosswalk": "docs/roadmap/LEGACY-CROSSWALK.json",
+  "authority_note": "Original source scope remains controlling; this tracker retains historical detailed states. New roadmap phases do not promote acceptance; resolve conflicts via explicit owner decision."
 }

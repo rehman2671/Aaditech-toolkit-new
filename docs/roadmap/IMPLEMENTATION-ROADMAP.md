@@ -1,6 +1,8 @@
 # Implementation roadmap
 
-Baseline 1.0 · 30 November 2026. Read [Source of Truth](../SOURCE_OF_TRUTH.md) first. Phase IDs R0–R8 replace no legacy M/FE/PR/TR obligation. Dates and estimates require the chosen architecture, staffing and measured pilot throughput; no unsupported production-ready date is promised.
+Baseline 1.1 · 30 November 2026. Read [Source of Truth](../SOURCE_OF_TRUTH.md) first. Phase IDs R0–R8 replace no legacy M/FE/PR/TR obligation. Dates and estimates require the chosen architecture, staffing and measured pilot throughput; no unsupported production-ready date is promised.
+
+`source_priority` preserves the v0.3 priority; `priority` is the consolidated proposed delivery urgency. In particular FR-11 and FR-16 are source P3, NFR-03/04 are source P2. Moving controlled software work earlier reflects owner goals and remains a proposed sequence, not a source amendment. Phase order is a dependency plan; P0 release gates run continuously and are not nine sequential priority levels. Source T-01–T-18 and roadmap T01–T18 are aliases for the same tests, not duplicate suites. G-D gate IDs are unchanged.
 
 ## Ordered delivery slices
 
@@ -19,6 +21,8 @@ Baseline 1.0 · 30 November 2026. Read [Source of Truth](../SOURCE_OF_TRUTH.md) 
 R6 security work need not wait for R5 or R4 completion once its R2 contracts are accepted. Security, UI usability, migrations, observability and negative tests run throughout. Native agent and deterministic evidence come before an advanced chatbot. Production approval is separate from a narrower lab/pilot milestone.
 
 ## Mapping the v0.3 slices
+
+The next paragraph maps **v0.3 M identifiers only**. Existing repository M0–M7 use different meanings. Their exact mapping, including M3 air-gapped multi-device acceptance and M4 troubleshooting, is in [LEGACY-CROSSWALK.json](LEGACY-CROSSWALK.json). Do not merge work by unqualified M number. New work uses R phase IDs and namespaced source references.
 
 M0 → R0; M1 → R0/R1; M2 → R2/R3; M3 → R6 vulnerability; M4 → R5/R6/R8; M5 → R7 plus R4 governed remediation; M6 → R8. Diagnostic D0 → R2, D1 → R3, D2 → R5, D3 → R3/R4/R6, D4 → R7, D5 → R5/R8. These mappings preserve the document's content without creating competing phase numbering.
 

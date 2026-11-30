@@ -4,7 +4,14 @@
   "source_sha256": "277a66c91e9f55c60debd28c15c537f4b3606b1e8bcd636a3bdafc0fda2d5f16",
   "source_status": "Proposed v0.3; not architecture approval",
   "review_scope": "Current fresh-server checkout and preserved original traceability; not exhaustive all-branch verification",
-  "requirement_rows": 90,
+  "requirement_rows": 97,
   "accepted_rows": 0,
-  "atomic_decomposition": "Required per implementation slice; original lossless line register retained"
+  "atomic_decomposition": "Required per implementation slice; original lossless line register retained",
+  "baseline_revision": "1.1",
+  "legacy_parent_entries": 50,
+  "legacy_troubleshooting_tasks": 158,
+  "original_source_lines": 268,
+  "additional_directive_lines": 5,
+  "reviewed_local_commit": "387756a",
+  "code_evidence_scope": "Source inspection, not fresh runtime acceptance"
 }

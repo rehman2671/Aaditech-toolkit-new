@@ -11,9 +11,10 @@
   "tests": {
     "race_enabled": true,
     "real_postgresql": true,
-    "passed_test_events_including_parent_and_subtests": 21,
+    "passed_test_events_including_parent_and_subtests": 27,
     "failed": 0,
     "test_names": [
+      "TestMigrationChecksumPortable",
       "TestConfig/AADITECH_GO_INSTALLATION_IDbad",
       "TestConfig/AADITECH_GO_INSTALLATION_ID12345678-1234-4234-8234-123456789abc_",
       "TestConfig/AADITECH_GO_LISTEN0.0.0.0:8081",
@@ -28,18 +29,24 @@
       "TestConfig/AADITECH_GO_DATABASE_URLpostgresql://app:private-password@127.0.0.1/db?sslmode=verify-full&sslmode=disable",
       "TestConfig",
       "TestLabTLSBoundary",
+      "TestHealthResponseContract//health/live200",
+      "TestHealthResponseContract//health/ready200",
+      "TestHealthResponseContract//health/ready503",
+      "TestHealthResponseContract",
       "TestHealthBoundary",
       "TestPostgreSQLFoundation/empty_initialization_and_identity_fencing",
       "TestPostgreSQLFoundation/refuse_occupied_database_without_mutation",
       "TestPostgreSQLFoundation/refuse_non-system_pg-prefixed_schema",
       "TestPostgreSQLFoundation/checksum_tamper_refuses_readiness_and_rerun",
       "TestPostgreSQLFoundation/concurrent_initialization_creates_one_identity",
+      "TestPostgreSQLFoundation/restricted_runtime_role_and_privilege_drift",
       "TestPostgreSQLFoundation"
     ],
     "vet_exit": 0,
     "linux_build_exit": 0,
     "windows_cross_build_exit": 0,
-    "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance."
+    "note": "Parent/subtest events overlap; not a feature count. Windows build is not Windows execution/service acceptance.",
+    "contract_scope": "Three documented health response cases validated against root contracts/openapi/go-foundation.json; not full generic OpenAPI validation"
   },
   "isolation": "Disposable PostgreSQL with no published ports, temporary data, random credentials; Go test container shares only its loopback network; no live MySQL mount or routing change. Dependencies fetched before offline integration run.",
   "source_files": [
@@ -52,8 +59,16 @@
       "sha256_lf": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a"
     },
     {
+      "path": "backend/database/postgresql/RUNTIME-ROLE.md",
+      "sha256_lf": "1aeec968e6816c6639165e8dc13300d565f9d622b05c8e86002cafe5c2430d31"
+    },
+    {
       "path": "backend/database/postgresql/schema.go",
-      "sha256_lf": "b7fe8d4b7859152df8b1eb43239d38300ea0b62958aa3d5c518ac1863497b363"
+      "sha256_lf": "d10b486eadf9fcef1e834f041b5cbe8ac4421297f72645180c77474c34dc11e8"
+    },
+    {
+      "path": "backend/database/postgresql/schema_test.go",
+      "sha256_lf": "1afdb6e88f76fefcc0013c126fcf8248d35bae63169cbded4b3da4475b96ca8b"
     },
     {
       "path": "backend/go.mod",
@@ -72,8 +87,12 @@
       "sha256_lf": "14d32b6457d646db6d080d0616f7e77e8792c74c045a4d507994954cd41f8212"
     },
     {
+      "path": "backend/internal/foundation/contract_test.go",
+      "sha256_lf": "87fbd03af0431b77b8617c99f29c130e08c46e536e024a1d786ea0fbe74fa34d"
+    },
+    {
       "path": "backend/internal/foundation/http.go",
-      "sha256_lf": "214a788177ecd89e5466cc949d275cc440e0f627fafadf38ba92b2d3efddd365"
+      "sha256_lf": "108cff8ef9dad2b47e87d0e17b5db09751fc02a7c74c7f587f9e59baecafe242"
     },
     {
       "path": "backend/internal/foundation/http_test.go",
@@ -81,15 +100,19 @@
     },
     {
       "path": "backend/internal/foundation/store.go",
-      "sha256_lf": "3ebfd95d12c60b7788c6c3699f05145703fe6c87a6a94b2bd75347d9433eaef8"
+      "sha256_lf": "e91319a87b074e56674a8abd06552e2954fcdc0185df98b8340b92c706502bc2"
     },
     {
       "path": "backend/internal/foundation/store_integration_test.go",
-      "sha256_lf": "f168fb0418bda90f8281db94987cdcabc57a044e1c578a8a6ef051df0813c5c4"
+      "sha256_lf": "a4b3dc4adfe399ca735c2e3912670c1fd3c1b648e2e79446638d88128e4c542d"
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "4b3fb3e9aaa85c3add96dfa2647d61b8a276bc5cb4d153d9855be3b47ef8d23a"
+      "sha256_lf": "57aab6f5eb7f4cb54855faa987a9ef81d035d31010b954f6c2b67e37e813f120"
+    },
+    {
+      "path": "contracts/openapi/go-foundation.json",
+      "sha256_lf": "900390bd711e1bb17dd3bb6e63c6313525e435d3d50f9e3d22209dc03fe2ebe2"
     }
   ],
   "limits": [
@@ -97,5 +120,55 @@
     "No signed installer, native endpoint agent or Windows runtime acceptance",
     "No trusted production TLS/role provisioning, secret custody, supported OS matrix or independent security approval",
     "Initial migration only; full G1 migration/restore lifecycle still open"
-  ]
+  ],
+  "previous_test_note": "Initial foundation run had 21 parent/subtest pass events; follow-up adds restricted runtime role and health response contract coverage.",
+  "runtime_policy": {
+    "version": "foundation_readonly_v1",
+    "checks": [
+      "Owner/admin capability rejection",
+      "No role memberships",
+      "No database CREATE/TEMPORARY or schema CREATE",
+      "Foundation SELECT required; table and column mutation grants rejected",
+      "Init-empty requires separate CREATE-capable initialization role"
+    ],
+    "actual_denied_statements": [
+      "CREATE TABLE public",
+      "CREATE TABLE aaditech",
+      "UPDATE installation identity",
+      "DELETE migration journal",
+      "TRUNCATE installation identity",
+      "CREATE TEMP TABLE"
+    ],
+    "grant_drift_tests": [
+      "Column-only UPDATE",
+      "TEMPORARY",
+      "pg_read_all_data membership"
+    ],
+    "production_role_provisioning": "NOT_IMPLEMENTED"
+  },
+  "capability_contracts": [
+    {
+      "id": "G1-SEC-01",
+      "parent": "NFR-01 PR-006",
+      "requirement": "Separate initialization and restricted runtime roles",
+      "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-SEC-02",
+      "parent": "NFR-01",
+      "requirement": "Fail readiness on observed privilege drift",
+      "status": "IMPLEMENTED_UNACCEPTED"
+    },
+    {
+      "id": "G1-API-01",
+      "parent": "SUP-02",
+      "requirement": "Health response contract subset checked in tests",
+      "status": "IMPLEMENTED_UNACCEPTED"
+    }
+  ],
+  "migration_digest_policy": {
+    "normalization": "CRLF to LF before execution/checksum",
+    "canonical_version_1_sha256": "d53e5a5780f6585917f918209e43f6359d82c2a946fe4b52590e8ed4aaa62f2a",
+    "regression": "TestMigrationChecksumPortable"
+  }
 }

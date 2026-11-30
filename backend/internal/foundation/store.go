@@ -59,6 +59,10 @@ func (s *Store) Initialize(ctx context.Context) error {
 	if e = serverVersion(ctx, tx); e != nil {
 		return e
 	}
+	var mayInitialize bool
+	if e = tx.QueryRow(ctx, "SELECT has_database_privilege(current_database(), 'CREATE')").Scan(&mayInitialize); e != nil || !mayInitialize {
+		return errors.New("initialization_role_required")
+	}
 	if _, e = tx.Exec(ctx, "SELECT pg_advisory_xact_lock(1647329011)"); e != nil {
 		return errors.New("migration_lock_unavailable")
 	}
@@ -117,7 +121,15 @@ func (s *Store) verify(ctx context.Context, tx pgx.Tx) error {
 	return nil
 }
 
-func (s *Store) Ready(ctx context.Context) error {
+// Verify checks foundation metadata for operator tooling, not runtime permissions.
+func (s *Store) Verify(ctx context.Context) error {
+	return s.check(ctx, false)
+}
+
+// Ready additionally enforces the read-only, non-owner foundation runtime role.
+func (s *Store) Ready(ctx context.Context) error { return s.check(ctx, true) }
+
+func (s *Store) check(ctx context.Context, runtime bool) error {
 	tx, e := s.pool.BeginTx(ctx, pgx.TxOptions{AccessMode: pgx.ReadOnly})
 	if e != nil {
 		return errors.New("database_unavailable")
@@ -129,8 +141,31 @@ func (s *Store) Ready(ctx context.Context) error {
 	if e = s.verify(ctx, tx); e != nil {
 		return e
 	}
+	if runtime {
+		if e = verifyRuntimeRole(ctx, tx); e != nil {
+			return e
+		}
+	}
 	if e = tx.Commit(ctx); e != nil {
 		return fmt.Errorf("database_read_unconfirmed")
+	}
+	return nil
+}
+
+// Runtime has only CONNECT, schema USAGE and SELECT on foundation tables.
+// This deliberately conservative first-slice policy rejects role memberships.
+func verifyRuntimeRole(ctx context.Context, tx pgx.Tx) error {
+	var unsafe bool
+	const roleQuery = `SELECT r.rolsuper OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication OR r.rolbypassrls OR EXISTS(SELECT 1 FROM pg_auth_members WHERE member=r.oid) OR has_database_privilege(current_database(),'CREATE,TEMPORARY') OR has_schema_privilege('public','CREATE') OR has_schema_privilege('aaditech','CREATE') FROM pg_roles r WHERE r.rolname=current_user`
+	if e := tx.QueryRow(ctx, roleQuery).Scan(&unsafe); e != nil || unsafe {
+		return errors.New("runtime_role_not_restricted")
+	}
+	for _, table := range []string{"aaditech.schema_migrations", "aaditech.installation_identity"} {
+		const privileges = `SELECT has_table_privilege($1,'SELECT'), has_table_privilege($1,'INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_any_column_privilege($1,'INSERT,UPDATE,REFERENCES')`
+		var readable, writable bool
+		if e := tx.QueryRow(ctx, privileges, table).Scan(&readable, &writable); e != nil || !readable || writable {
+			return errors.New("runtime_role_not_restricted")
+		}
 	}
 	return nil
 }

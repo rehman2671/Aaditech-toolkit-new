@@ -1,6 +1,6 @@
 # AadiTech — Source of Truth
 
-Version 1.3 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
+Version 1.4 · 1 December 2026 · Reconciled planning baseline; production acceptance pending.
 
 ## 1. Purpose and authority
 
@@ -131,3 +131,5 @@ For every release, reconcile all rows including deferred ones, review negative/s
 The [Go/PostgreSQL migration plan](architecture/GO-POSTGRESQL-MIGRATION-PLAN.md) defines G0–G6, compatibility and rollback. [Static route inventory](architecture/GO-MIGRATION-STATIC-ROUTES.csv) and [schema/source inventory](architecture/GO-MIGRATION-INVENTORY.json) are discovery aids, not complete contract coverage. Fresh target defaults to no old-data import. Native agent, topology, OS/phasing, ancillary engines and cutover acceptance are separate decisions.
 
 G1 progress, 1 December 2026: [Go foundation](../backend/README.md) implements loopback health/config and explicit empty PostgreSQL identity/schema initialization. [Results](architecture/G1-FOUNDATION-RESULTS.json) record race-enabled real-PostgreSQL tests and cross-builds. This does not implement enrollment, telemetry parity, native agent or production deployment. Node/MySQL remains the active platform.
+
+G1 runtime-role follow-up: readiness now additionally requires the [restricted foundation role](../backend/database/postgresql/RUNTIME-ROLE.md). Real PostgreSQL tests verify denied writes, initialization fencing and privilege drift; health response contract is tracked separately from legacy API parity. Production role provisioning, TLS/custody and service/deployment acceptance remain open.

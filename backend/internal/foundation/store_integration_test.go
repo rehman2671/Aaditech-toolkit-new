@@ -56,13 +56,13 @@ func TestPostgreSQLFoundation(t *testing.T) {
 	}
 	t.Run("empty initialization and identity fencing", func(t *testing.T) {
 		s := fresh(t)
-		if s.Ready(ctx) == nil {
+		if s.Verify(ctx) == nil {
 			t.Fatal("uninitialized database ready")
 		}
 		if e := s.Initialize(ctx); e != nil {
 			t.Fatal(e)
 		}
-		if e := s.Ready(ctx); e != nil {
+		if e := s.Verify(ctx); e != nil {
 			t.Fatal(e)
 		}
 		if e := s.Initialize(ctx); e != nil {
@@ -73,7 +73,7 @@ func TestPostgreSQLFoundation(t *testing.T) {
 			t.Fatal("wrong identity accepted", e)
 		}
 		s.identity = testID
-		if e := s.Ready(ctx); e != nil {
+		if e := s.Verify(ctx); e != nil {
 			t.Fatal("original identity changed", e)
 		}
 		var n int
@@ -116,7 +116,7 @@ func TestPostgreSQLFoundation(t *testing.T) {
 		if _, e := s.pool.Exec(ctx, "UPDATE aaditech.schema_migrations SET checksum='tampered'"); e != nil {
 			t.Fatal(e)
 		}
-		if s.Ready(ctx) == nil || s.Initialize(ctx) == nil {
+		if s.Verify(ctx) == nil || s.Initialize(ctx) == nil {
 			t.Fatal("tampered journal accepted")
 		}
 	})
@@ -135,8 +135,93 @@ func TestPostgreSQLFoundation(t *testing.T) {
 				t.Fatal(e)
 			}
 		}
-		if e := s.Ready(ctx); e != nil {
+		if e := s.Verify(ctx); e != nil {
 			t.Fatal(e)
 		}
 	})
+	t.Run("restricted runtime role and privilege drift", func(t *testing.T) {
+		b := make([]byte, 12)
+		if _, e := rand.Read(b); e != nil {
+			t.Fatal(e)
+		}
+		role := fmt.Sprintf("aaditech_runtime_%x", b)
+		password := fmt.Sprintf("%x", b)
+		quoted := pgx.Identifier{role}.Sanitize()
+		if _, e := admin.Exec(ctx, "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '"+password+"'"); e != nil {
+			t.Fatal("test role setup failed")
+		}
+		t.Cleanup(func() {
+			if _, e := admin.Exec(ctx, "DROP ROLE "+quoted); e != nil {
+				t.Error("test role cleanup failed")
+			}
+		})
+		s := fresh(t)
+		if e := s.Initialize(ctx); e != nil {
+			t.Fatal(e)
+		}
+		if e := s.Ready(ctx); e == nil || e.Error() != "runtime_role_not_restricted" {
+			t.Fatal("owner considered runtime-ready", e)
+		}
+		database := pgx.Identifier{s.pool.Config().ConnConfig.Database}.Sanitize()
+		for _, sql := range []string{"REVOKE ALL ON DATABASE " + database + " FROM PUBLIC", "REVOKE CREATE ON SCHEMA public FROM PUBLIC", "GRANT CONNECT ON DATABASE " + database + " TO " + quoted, "GRANT USAGE ON SCHEMA aaditech TO " + quoted, "GRANT SELECT ON aaditech.schema_migrations,aaditech.installation_identity TO " + quoted} {
+			if _, e := s.pool.Exec(ctx, sql); e != nil {
+				t.Fatal("runtime grant setup failed")
+			}
+		}
+		u, _ := url.Parse(raw)
+		u.Path = "/" + s.pool.Config().ConnConfig.Database
+		u.User = url.UserPassword(role, password)
+		runtime, e := Open(ctx, Config{DatabaseURL: u.String(), InstallationID: testID})
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer runtime.Close()
+		if e := runtime.Ready(ctx); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Initialize(ctx); e == nil || e.Error() != "initialization_role_required" {
+			t.Fatal("runtime initialization not fenced", e)
+		}
+		for _, sql := range []string{"CREATE TABLE public.forbidden(id integer)", "CREATE TABLE aaditech.forbidden(id integer)", "UPDATE aaditech.installation_identity SET installation_id=installation_id", "DELETE FROM aaditech.schema_migrations", "TRUNCATE aaditech.installation_identity", "CREATE TEMP TABLE forbidden(id integer)"} {
+			if _, e := runtime.pool.Exec(ctx, sql); e == nil {
+				t.Fatal("runtime mutation permitted")
+			}
+		}
+		// A column-only UPDATE grant must also be detected, not only table grants.
+		if _, e := s.pool.Exec(ctx, "GRANT UPDATE(installation_id) ON aaditech.installation_identity TO "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Ready(ctx); e == nil || e.Error() != "runtime_role_not_restricted" {
+			t.Fatal("column write privilege not detected", e)
+		}
+		if _, e := s.pool.Exec(ctx, "REVOKE UPDATE(installation_id) ON aaditech.installation_identity FROM "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Ready(ctx); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := s.pool.Exec(ctx, "GRANT TEMPORARY ON DATABASE "+database+" TO "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Ready(ctx); e == nil {
+			t.Fatal("temporary table permission not detected")
+		}
+		if _, e := s.pool.Exec(ctx, "REVOKE TEMPORARY ON DATABASE "+database+" FROM "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if _, e := s.pool.Exec(ctx, "GRANT pg_read_all_data TO "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Ready(ctx); e == nil {
+			t.Fatal("role membership escalation not detected")
+		}
+		if _, e := s.pool.Exec(ctx, "REVOKE pg_read_all_data FROM "+quoted); e != nil {
+			t.Fatal(e)
+		}
+		if e := runtime.Ready(ctx); e != nil {
+			t.Fatal(e)
+		}
+
+	})
+
 }

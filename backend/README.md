@@ -4,12 +4,12 @@ Engineering slice under DEC-001B, 1 December 2026. This is a **loopback-only fou
 
 ## Implemented boundary
 
-- Standard Go HTTP service: GET `/health/live` reports process liveness; GET `/health/ready` verifies PostgreSQL 16, migration journal checksum/version and configured installation identity. Both explicitly report `foundation_only`. Unknown APIs return 404 `not_implemented`; other methods return 405. Readiness failures return categorical 503 without DB credentials.
-- Explicit `init-empty` command takes a PostgreSQL transaction advisory lock, rejects pre-existing non-system schema/data objects, creates only a schema journal and singleton installation identity, and commits them atomically. No demo tenants/users/devices/secrets are seeded. Same-identity repeat verifies existing metadata; wrong identity/checksum fails. Serving never initializes a database.
+- Standard Go HTTP service: GET `/health/live` reports process liveness; GET `/health/ready` verifies PostgreSQL 16, migration journal checksum/version and configured installation identity, plus the restricted read-only runtime role. Both explicitly report `foundation_only`. Unknown APIs return 404 `not_implemented`; other methods return 405. Readiness failures return categorical 503 without DB credentials.
+- Explicit `init-empty` command takes a PostgreSQL transaction advisory lock, rejects pre-existing non-system schema/data objects, creates only a schema journal and singleton installation identity, and commits them atomically. No demo tenants/users/devices/secrets are seeded. Same-identity repeat verifies existing metadata under the initialization role; wrong identity/checksum fails. The runtime role cannot initialize, including a same-identity rerun. Serving never initializes a database.
 - UUIDv4 `new-id` command uses cryptographic randomness. Configuration requires a dedicated database name, password-bearing PostgreSQL URL, strict installation UUID and loopback listener. Database TLS defaults to required `sslmode=verify-full`. An explicit `AADITECH_GO_LAB=true` permits `sslmode=disable` only for a numeric loopback DB host, solely for isolated lab tests.
 - Connection pool bound to four connections, bounded readiness/connect/header/request timeouts and graceful shutdown. Logs are categorical and do not include the database URL or password. No endpoint action/repair executor or unrestricted shell exists.
 
-The canonical first PostgreSQL SQL artifact is `database/postgresql/001_foundation.sql` within this Go module, embedded by its adjacent Go package; there is no duplicate SQL string to maintain. Existing repository-root MySQL SQL files are untouched. This initial journal supports exactly version 1; future migration/version compatibility must be implemented before adding further target schemas.
+The canonical first PostgreSQL SQL artifact is `database/postgresql/001_foundation.sql` within this Go module, embedded by its adjacent Go package; there is no duplicate SQL string to maintain. SQL CRLF is normalized to LF before execution/checksum so Windows/Linux checkout conventions do not change journal identity; a pinned version-1 digest regression test protects this lineage. Existing repository-root MySQL SQL files are untouched. This initial journal supports exactly version 1; future migration/version compatibility must be implemented before adding further target schemas.
 
 ## Engineering dependency baseline
 
@@ -25,7 +25,7 @@ Version metadata sources: [official Go downloads](https://go.dev/dl/?mode=json),
 
 ## Local use contract
 
-Use a separately provisioned **empty dedicated PostgreSQL 16 database** under operator custody; never the old lab database or PostgreSQL system database. Set secrets through the protected process environment or future protected launcher, never CLI flags/logs. This slice does not yet implement an encrypted secret store, guided installer, operator artifact custody or role provisioning.
+Use a separately provisioned **empty dedicated PostgreSQL 16 database** under operator custody; never the old lab database or PostgreSQL system database. Set secrets through the protected process environment or future protected launcher, never CLI flags/logs. This slice does not yet implement an encrypted secret store, guided installer, operator artifact custody or production role provisioning. The runtime role requirements and manual operator boundaries are in [RUNTIME-ROLE.md](database/postgresql/RUNTIME-ROLE.md).
 
 Required environment:
 
@@ -36,9 +36,11 @@ Required environment:
 | AADITECH_GO_LISTEN | Optional numeric loopback address/port; default 127.0.0.1:8081; no direct LAN exposure |
 | AADITECH_GO_LAB | Explicit `true` only for disposable loopback DB TLS-disabled tests; absent otherwise |
 
-Commands from this module: `go run ./cmd/aaditech new-id`, `go run ./cmd/aaditech init-empty`, `go run ./cmd/aaditech serve`. Do not run against an existing environment merely because these commands are documented. This module supplies no production service installer, trusted gateway or publisher-signed binary.
+Commands from this module: `go run ./cmd/aaditech new-id`, `go run ./cmd/aaditech init-empty`, `go run ./cmd/aaditech serve`. Use initialization credentials only for init-empty, then replace the protected process connection with the restricted runtime credentials for serve; leaving an owner/admin connection makes readiness fail. Do not run against an existing environment merely because these commands are documented. This module supplies no production service installer, trusted gateway or publisher-signed binary.
 
 ## Verification and remaining work
+
+Health responses have a separate checked-in contract at repository-root `contracts/openapi/go-foundation.json`; this supplements the preserved legacy OpenAPI file without claiming its API parity. Contract tests check implemented response bodies/headers/statuses, not generic full OpenAPI conformance. Run tests from the complete checkout so this contract is available (a container must mount repository contracts read-only).
 
 Unit tests: `go test ./...`; integration tests require a protected `AADITECH_TEST_DATABASE_URL` for an isolated PostgreSQL administrator capable of creating/dropping **randomly named test databases**. Never provide production credentials. `go test -race -count=1 ./...` covers real DB fixture behavior when that variable is supplied; otherwise the DB suite explicitly skips. `go vet ./...` is an additional check. Test binaries/unsigned diagnostic builds stay outside the handoff source archive.
 

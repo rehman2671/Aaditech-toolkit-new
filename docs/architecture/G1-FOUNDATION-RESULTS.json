@@ -103,11 +103,11 @@
   "source_files": [
     {
       "path": "backend/cmd/aaditech/main.go",
-      "sha256_lf": "c2fbccd55d068e06961d517f0592e74c9b8c8c00bd70d3d42ab6513e6447fde4"
+      "sha256_lf": "d3ba514bbf4f4242fa037a0ded660532b8e6093764cbf977a59e1ba7057f71d4"
     },
     {
       "path": "backend/cmd/aaditech/main_test.go",
-      "sha256_lf": "9b6e35866874cee603fdb88150502cd89b2a3f71ef2f46c460e25f364fc575ae"
+      "sha256_lf": "d3d7139a51960b3e6e8c447ee3b97d96cf0d50b0f9b85e72350e68679b4aec44"
     },
     {
       "path": "backend/database/postgresql/001_foundation.sql",
@@ -227,7 +227,7 @@
     },
     {
       "path": "backend/README.md",
-      "sha256_lf": "dac30cbc5ee59245b560ab492d29cc799dcc1e85b4069e9372b830c89164014c"
+      "sha256_lf": "3a825684c60094cd82a49ddd4e69a10550ac417a0b4722222990baf032d5b446"
     },
     {
       "path": "backend/testdata/tls-fixtures/main.go",
@@ -649,5 +649,17 @@
     ],
     "windows_fault_runtime": "Not rerun; cross-compiled only; graceful Windows service remains pending",
     "raw_log_sha256": "16b46cde11eacae0012852cfe2cbdde3a95a2d92aac016e53d675466ebab1607"
+  },
+  "configuration_preflight": {
+    "date": "2026-12-04",
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "command": "check-config",
+    "tests": [
+      "Linux race-enabled CLI suite passed",
+      "Native Windows TestCheckConfigNoDatabase passed",
+      "Valid unreachable DB config accepted without connectivity",
+      "Unsafe listener rejected"
+    ],
+    "limits": "Syntax/private-file custody only; no CA bundle content, connectivity, DB identity, privileges, service or production acceptance"
   }
 }

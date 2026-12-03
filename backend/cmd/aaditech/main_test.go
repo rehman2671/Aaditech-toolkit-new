@@ -4,6 +4,7 @@ import (
 	"context"
 	"net"
 	"net/http"
+	"os"
 	"testing"
 	"time"
 )
@@ -91,5 +92,25 @@ func TestServeDrain(t *testing.T) {
 				<-requestDone
 			}
 		})
+	}
+}
+
+func TestCheckConfigNoDatabase(t *testing.T) {
+	previous := os.Args
+	defer func() { os.Args = previous }()
+	os.Args = []string{"aaditech", "check-config"}
+	t.Setenv("AADITECH_GO_CONFIG_FILE", "")
+	t.Setenv("AADITECH_GO_DATABASE_URL", "postgresql://fixture:secret@127.0.0.1:1/fixture?sslmode=disable")
+	t.Setenv("AADITECH_GO_INSTALLATION_ID", "12345678-1234-4234-8234-123456789abc")
+	t.Setenv("AADITECH_GO_LISTEN", "127.0.0.1:8081")
+	t.Setenv("AADITECH_GO_LAB", "true")
+	t.Setenv("AADITECH_GO_DATABASE_CA_FILE", "")
+	t.Setenv("AADITECH_GO_DATABASE_CA_SHA256", "")
+	if err := run(); err != nil {
+		t.Fatal("configuration check attempted connectivity or rejected valid configuration", err)
+	}
+	t.Setenv("AADITECH_GO_LISTEN", "0.0.0.0:8081")
+	if err := run(); err == nil {
+		t.Fatal("invalid listener accepted")
 	}
 }

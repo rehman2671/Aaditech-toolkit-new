@@ -22,7 +22,7 @@ func main() {
 }
 func run() error {
 	if len(os.Args) != 2 {
-		return fmt.Errorf("expected_serve_init_empty_verify_foundation_or_new_id")
+		return fmt.Errorf("expected_serve_init_empty_verify_foundation_check_config_or_new_id")
 	}
 	if os.Args[1] == "new-id" {
 		b := make([]byte, 16)
@@ -34,12 +34,16 @@ func run() error {
 		fmt.Printf("%x-%x-%x-%x-%x\n", b[:4], b[4:6], b[6:8], b[8:10], b[10:])
 		return nil
 	}
-	if os.Args[1] != "serve" && os.Args[1] != "init-empty" && os.Args[1] != "verify-foundation" {
+	if os.Args[1] != "serve" && os.Args[1] != "init-empty" && os.Args[1] != "verify-foundation" && os.Args[1] != "check-config" {
 		return fmt.Errorf("unsupported_mode")
 	}
 	c, e := foundation.LoadConfig(os.Getenv)
 	if e != nil {
 		return e
+	}
+	if os.Args[1] == "check-config" {
+		slog.Info("foundation_configuration_valid", "scope", "configuration_only_no_database_or_tls_connectivity_check")
+		return nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

@@ -143,15 +143,15 @@
     },
     {
       "path": "backend/internal/foundation/cli_integration_linux_test.go",
-      "sha256_lf": "7eaca0a3462564b8ecb9956591f1094db824ec4a5e008787f612b03d0fbad8dd"
+      "sha256_lf": "92170c3bb21fff5c9d201c4112681f4e300727a5d6deae414a0ca1eb97dca29e"
     },
     {
       "path": "backend/internal/foundation/cli_integration_windows_test.go",
-      "sha256_lf": "417808391e7f334a83c89569e7f0a4aa025fc30085dfef1ad26fcc16fa1f675d"
+      "sha256_lf": "9ceaa38aa95f479e55fd32fb721af4ac7a1f32b7151ccb5c78092eca28da8f09"
     },
     {
       "path": "backend/internal/foundation/cli_process_integration_test.go",
-      "sha256_lf": "9c39c32c2531706fa381131f827819be14f235d18ac75597f4fdb0f8f4637ee8"
+      "sha256_lf": "1e7c1cd574293f792aa9f93e685038365a71b347d48c19bfb115cede1bc44ff9"
     },
     {
       "path": "backend/internal/foundation/config.go",
@@ -629,5 +629,25 @@
       "Signed installer and production secret/PKI provisioning",
       "Product API parity and production acceptance"
     ]
+  },
+  "active_request_drain_followup": {
+    "date": "2026-12-04",
+    "status": "IMPLEMENTED_UNACCEPTED",
+    "linux_parent_race_enabled": true,
+    "pass_events": 3,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      "Observed real child query blocked on fixture table lock",
+      "Liveness remains 200 while readiness waits",
+      "Readiness deadline returns 503; unlock restores 200",
+      "Linux SIGTERM waits for in-flight readiness response then exits cleanly"
+    ],
+    "fixture_corrections": [
+      "Release fixture lock before final verification",
+      "Regenerate expired test-only TLS certificates after calendar change"
+    ],
+    "windows_fault_runtime": "Not rerun; cross-compiled only; graceful Windows service remains pending",
+    "raw_log_sha256": "16b46cde11eacae0012852cfe2cbdde3a95a2d92aac016e53d675466ebab1607"
   }
 }

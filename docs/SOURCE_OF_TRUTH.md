@@ -173,3 +173,7 @@ A fresh isolated Linux PostgreSQL SCRAM/TLS fixture now exercises private-file C
 ### Native Windows CLI process follow-up — 1 December 2026
 
 Actual Windows diagnostic CLI now passes private-ACL initialization, identity refusal, restricted runtime HTTP, occupied-port refusal, and permission-loss/recovery on an isolated PostgreSQL SCRAM/TLS fixture. Cleanup force-stops only its owned child and checks listener closure; this is not graceful Windows service shutdown. Linux real SIGTERM regression also passes. These are current interactive-account lab results, not installer, service-account or production acceptance.
+
+### Active request drain — 4 December 2026
+
+Linux actual CLI fault rehearsal passed: observed PostgreSQL lock wait, independent liveness, bounded readiness failure/recovery and SIGTERM drain of the in-flight request. Test-only expired TLS certificates were regenerated; live portal certificates unchanged. Windows fault runtime/service and production acceptance remain pending.
